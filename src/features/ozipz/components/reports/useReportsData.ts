@@ -2,22 +2,19 @@ import { useState, useMemo, useEffect, useRef, useCallback } from "react";
 import { toast } from "sonner";
 import { OzipzDbService } from "../../../../db/client";
 import type { OzipzAction } from "../../types/ozipz.types";
-import { isProgramAction } from "../../utils/ozipzCalculations";
+import { buildReportAnnexRows, buildReportHierarchy } from "../../utils/reportAnnex";
+import { buildVacationSummary } from "../../utils/vacationReporting";
+import { emptyMetricPlan, type MetricPlanState } from "./components/reportConstants";
 import {
-  aggregateActionsToProgramsData,
-  buildReportAnnexRows,
-  buildReportHierarchy,
-} from "../../utils/reportAnnex";
-import { buildVacationSummary, isVacationAction } from "../../utils/vacationReporting";
-import {
-  monthLabels,
-  emptyMetricPlan,
-  recipientCount,
-  materialCount,
-  type MetricPlanState,
-} from "./components/reportConstants";
-import { safeParseDate } from "../../utils/dateUtils";
-import { isActionCountedInReports } from "../../utils/calculators/actionMetrics";
+  selectYearActions,
+  selectReportActions,
+  summarizeActions,
+  buildMonthlyRows,
+  buildStatisticsRows,
+  buildMetricSummary,
+  selectVacationActions,
+  summarizeVacationActions,
+} from "../../utils/reportPeriod";
 import { useReportExports } from "./useReportExports";
 
 import { useDictionaries } from "../../store/useOzipzDbStore";
@@ -139,78 +136,15 @@ export function useReportsData({
     };
   }, [metricPlan, year]);
 
-  // Helper do bezpiecznego wyciągania roku i miesiąca
-  const getActionYearMonth = (dateStr?: string) => {
-    if (!dateStr) return null;
-    const parsed = safeParseDate(dateStr);
-    if (!parsed) return null;
-    return {
-      year: parsed.getFullYear(),
-      month: parsed.getMonth() + 1,
-    };
-  };
+  // Obliczenia okresu: czyste funkcje z utils/reportPeriod (te same dla ekranu, eksportu i VoiceDock).
+  const yearActions = useMemo(() => selectYearActions(allActions, year), [allActions, year]);
 
-  // Filtrowanie działań
-  const yearActions = useMemo(() => {
-    return allActions.filter((a) => {
-      const ym = getActionYearMonth(a.date);
-      return ym !== null && ym.year === year;
-    });
-  }, [allActions, year]);
-
-  const filteredActions = useMemo(() => {
-    return yearActions.filter((a) => {
-      const ym = getActionYearMonth(a.date);
-      return isActionCountedInReports(a) && ym !== null && months.includes(ym.month);
-    });
-  }, [yearActions, months]);
+  const filteredActions = useMemo(() => selectReportActions(yearActions, months), [yearActions, months]);
 
   // Podsumowanie roczne i miesięczne
-  const summary = useMemo(() => {
-    return {
-      tasks: filteredActions.length,
-      actions: filteredActions.reduce((sum, a) => sum + (Number(a.numberOfActions) || 1), 0),
-      recipients: filteredActions.reduce((sum, a) => sum + recipientCount(a), 0),
-      materials: filteredActions.reduce((sum, a) => sum + materialCount(a), 0),
-    };
-  }, [filteredActions]);
+  const summary = useMemo(() => summarizeActions(filteredActions), [filteredActions]);
 
-  const monthlyRows = useMemo(() => {
-    const map = new Map<
-      number,
-      {
-        tasks: number;
-        actions: number;
-        recipients: number;
-        materials: number;
-      }
-    >();
-
-    for (let m = 1; m <= 12; m++) {
-      map.set(m, { tasks: 0, actions: 0, recipients: 0, materials: 0 });
-    }
-
-    for (const a of filteredActions) {
-      const ym = getActionYearMonth(a.date);
-      if (!ym) continue;
-      const current = map.get(ym.month);
-      if (current) {
-        current.tasks += 1;
-        current.actions += Number(a.numberOfActions) || 1;
-        current.recipients += recipientCount(a);
-        current.materials += materialCount(a);
-      }
-    }
-
-    return months.map((m) => {
-      const data = map.get(m) || { tasks: 0, actions: 0, recipients: 0, materials: 0 };
-      return {
-        month: m,
-        label: monthLabels[m - 1],
-        ...data,
-      };
-    });
-  }, [filteredActions, months]);
+  const monthlyRows = useMemo(() => buildMonthlyRows(filteredActions, months), [filteredActions, months]);
 
   const maxMonthlyActions = useMemo(() => {
     let max = 1;
@@ -221,95 +155,16 @@ export function useReportsData({
   }, [monthlyRows]);
 
   // Statystyki programowe
-  const statisticsRows = useMemo(() => {
-    const map = new Map<
-      number,
-      {
-        programActions: number;
-        otherActions: number;
-        programRecipients: number;
-        otherRecipients: number;
-      }
-    >();
-
-    for (let m = 1; m <= 12; m++) {
-      map.set(m, {
-        programActions: 0,
-        otherActions: 0,
-        programRecipients: 0,
-        otherRecipients: 0,
-      });
-    }
-
-    for (const a of filteredActions) {
-      const ym = getActionYearMonth(a.date);
-      if (!ym) continue;
-      const current = map.get(ym.month);
-      if (current) {
-        const isProg = isProgramAction(a, effectiveKindMap);
-        const actCount = Number(a.numberOfActions) || 1;
-        const rec = recipientCount(a);
-        if (isProg) {
-          current.programActions += actCount;
-          current.programRecipients += rec;
-        } else {
-          current.otherActions += actCount;
-          current.otherRecipients += rec;
-        }
-      }
-    }
-
-    return months.map((m) => {
-      const data = map.get(m) || {
-        programActions: 0,
-        otherActions: 0,
-        programRecipients: 0,
-        otherRecipients: 0,
-      };
-      return {
-        month: m,
-        label: monthLabels[m - 1],
-        programActions: data.programActions,
-        otherActions: data.otherActions,
-        totalActions: data.programActions + data.otherActions,
-        programRecipients: data.programRecipients,
-        otherRecipients: data.otherRecipients,
-        totalRecipients: data.programRecipients + data.otherRecipients,
-      };
-    });
-  }, [filteredActions, months, effectiveKindMap]);
+  const statisticsRows = useMemo(
+    () => buildStatisticsRows(filteredActions, months, effectiveKindMap),
+    [filteredActions, months, effectiveKindMap]
+  );
 
   // Miernik – te same reguły co w pliku załącznika (jedna funkcja agregująca).
-  const metricSummary = useMemo(() => {
-    const { aggregated, allActions: totalActions, allPeople: totalPeople } =
-      aggregateActionsToProgramsData(filteredActions, undefined, effectiveKindMap, effectiveNamesMap);
-    let programoweActions = 0;
-    let programowePeople = 0;
-    for (const actions of Object.values(aggregated.PROGRAMOWE ?? {})) {
-      for (const { actionNumber, people } of Object.values(actions)) {
-        programoweActions += actionNumber;
-        programowePeople += people;
-      }
-    }
-
-    const calcPct = (actual: number, planVal: number | null) => {
-      if (planVal === null || planVal <= 0 || !Number.isFinite(planVal)) return null;
-      return (actual / planVal) * 100;
-    };
-
-    return {
-      totalActions,
-      totalPeople,
-      programoweActions,
-      programowePeople,
-      otherActions: Math.max(0, totalActions - programoweActions),
-      otherPeople: Math.max(0, totalPeople - programowePeople),
-      totalActionsPercent: calcPct(totalActions, metricPlan.razemDzialania),
-      totalPeoplePercent: calcPct(totalPeople, metricPlan.razemUczestnicy),
-      programActionsPercent: calcPct(programoweActions, metricPlan.programyDzialania),
-      programPeoplePercent: calcPct(programowePeople, metricPlan.programyUczestnicy),
-    };
-  }, [filteredActions, metricPlan, effectiveKindMap, effectiveNamesMap]);
+  const metricSummary = useMemo(
+    () => buildMetricSummary(filteredActions, metricPlan, effectiveKindMap, effectiveNamesMap),
+    [filteredActions, metricPlan, effectiveKindMap, effectiveNamesMap]
+  );
 
   // Annex Data
   const annexRows = useMemo(() => {
@@ -320,26 +175,9 @@ export function useReportsData({
     return buildReportHierarchy(annexRows);
   }, [annexRows]);
 
-  const vacationFilteredActions = useMemo(() => {
-    return filteredActions.filter(isVacationAction);
-  }, [filteredActions]);
+  const vacationFilteredActions = useMemo(() => selectVacationActions(filteredActions), [filteredActions]);
 
-  const vacationActionSummary = useMemo(() => {
-    let actions = 0;
-    let recipients = 0;
-    let materials = 0;
-    for (const a of vacationFilteredActions) {
-      actions += Number(a.numberOfActions) || 1;
-      recipients += Number(a.participantsCount) || 0;
-      materials += Number(a.materialsDistributedCount) || 0;
-    }
-    return {
-      tasks: vacationFilteredActions.length,
-      actions,
-      recipients,
-      materials,
-    };
-  }, [vacationFilteredActions]);
+  const vacationActionSummary = useMemo(() => summarizeVacationActions(vacationFilteredActions), [vacationFilteredActions]);
 
   const vacationSummary = useMemo(() => {
     return buildVacationSummary(vacationFilteredActions);
