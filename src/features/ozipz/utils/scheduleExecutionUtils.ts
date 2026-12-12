@@ -40,6 +40,15 @@ export function getEventMonth(event: OzipzScheduleEvent): number | null {
 
 
 /**
+ * Lata do wyboru w harmonogramie: bieżący, następny (żeby w grudniu dało się
+ * przygotować plan na kolejny rok) oraz wszystkie lata, w których są zadania.
+ * Malejąco.
+ */
+export function scheduleYearOptions(currentYear: number, events: OzipzScheduleEvent[]): number[] {
+  return Array.from(new Set([currentYear, currentYear + 1, ...events.map(getEventYear)])).sort((a, b) => b - a);
+}
+
+/**
  * Zwraca rok z zadania harmonogramu
  */
 export function getEventYear(event: OzipzScheduleEvent): number {

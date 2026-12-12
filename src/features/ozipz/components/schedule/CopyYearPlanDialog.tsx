@@ -21,14 +21,15 @@ type CopyYearPlanFormOutput = z.output<typeof CopyYearPlanSchema>;
 interface CopyYearPlanDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
-  currentYear: number;
+  /** Rok oglądany w harmonogramie – domyślny rok docelowy; źródłowy to rok wcześniej. */
+  targetYear: number;
   onCopyYear: (fromYear: number, toYear: number) => Promise<{ copiedCount: number }> | void;
 }
 
 export function CopyYearPlanDialog({
   open,
   onOpenChange,
-  currentYear,
+  targetYear,
   onCopyYear,
 }: CopyYearPlanDialogProps) {
   const [saving, setSaving] = useState(false);
@@ -42,20 +43,20 @@ export function CopyYearPlanDialog({
   } = useForm<CopyYearPlanFormInput, undefined, CopyYearPlanFormOutput>({
     resolver: zodResolver(CopyYearPlanSchema),
     defaultValues: {
-      fromYear: currentYear - 1,
-      toYear: currentYear,
+      fromYear: targetYear - 1,
+      toYear: targetYear,
     },
   });
 
   useEffect(() => {
     if (open) {
       reset({
-        fromYear: currentYear - 1,
-        toYear: currentYear,
+        fromYear: targetYear - 1,
+        toYear: targetYear,
       });
       setSubmitError("");
     }
-  }, [open, currentYear, reset]);
+  }, [open, targetYear, reset]);
 
   const onSubmit = async (data: CopyYearPlanFormOutput) => {
     setSaving(true);

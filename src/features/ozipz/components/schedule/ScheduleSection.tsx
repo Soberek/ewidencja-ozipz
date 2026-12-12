@@ -12,6 +12,7 @@ import {
   enrichScheduleEvents,
   getEventMonth,
   getEventYear,
+  scheduleYearOptions,
 } from "../../utils/scheduleExecutionUtils";
 import { ScheduleStatsHeader } from "./components/ScheduleStatsHeader";
 import { ScheduleFilterBar, type ScheduleFilterMode } from "./components/ScheduleFilterBar";
@@ -104,10 +105,7 @@ export function ScheduleSection(props: ScheduleSectionProps) {
     return enrichScheduleEvents(scheduleEvents, actions, programs);
   }, [scheduleEvents, actions, programs]);
 
-  const availableYears = useMemo(() =>
-    Array.from(new Set([currentYear, ...scheduleEvents.map(getEventYear)])).sort((a, b) => b - a),
-    [currentYear, scheduleEvents]
-  );
+  const availableYears = useMemo(() => scheduleYearOptions(currentYear, scheduleEvents), [currentYear, scheduleEvents]);
 
   // Filtrowanie zadań
   const filteredEvents = useMemo(() => {
@@ -297,7 +295,7 @@ export function ScheduleSection(props: ScheduleSectionProps) {
       <CopyYearPlanDialog
         open={isCopyPlanOpen}
         onOpenChange={setIsCopyPlanOpen}
-        currentYear={currentYear}
+        targetYear={selectedYear}
         onCopyYear={async (fromYear, toYear) => {
           const fromEvents = scheduleEvents.filter((event) => getEventYear(event) === fromYear);
           if (fromEvents.length === 0) throw new Error(`Brak zadań w planie na rok ${fromYear}.`);
