@@ -59,6 +59,8 @@ export function ReportHeaderCard({
   onExportWorkbook,
   onExportAnnex,
 }: ReportHeaderCardProps) {
+  // Bez sztywnej granicy: można wybrać do następnego roku (plan mierników przygotowywany z wyprzedzeniem).
+  const maxReportYear = new Date().getFullYear() + 1;
   const staffStore = useStaff();
   const dbStaff = staffStore?.staff || EMPTY_LIST;
 
@@ -175,11 +177,11 @@ export function ReportHeaderCard({
               <Input
                 type="number"
                 min={2020}
-                max={2035}
+                max={maxReportYear}
                 value={year}
                 onChange={(e) => {
                   const val = Number(e.target.value);
-                  if (Number.isInteger(val) && val >= 2020 && val <= 2035) {
+                  if (Number.isInteger(val) && val >= 2020 && val <= maxReportYear) {
                     onYearChange(val);
                   }
                 }}

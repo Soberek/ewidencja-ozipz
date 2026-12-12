@@ -102,7 +102,8 @@ export function ReportMiernikTab({
         aggregatedData,
         buildReportFileName("Zalacznik_nr_1", year, selectedMonths),
         preparedBy,
-        effectiveHeaderTitleZal1
+        effectiveHeaderTitleZal1,
+        year
       );
       if (ok) toast.success("Pobrano plik Załącznika nr 1 (.xlsx)");
       else toast.error("Błąd podczas generowania Załącznika nr 1");
@@ -120,7 +121,8 @@ export function ReportMiernikTab({
         aggregatedData,
         buildReportFileName("Zalacznik_nr_2", year, selectedMonths),
         preparedBy,
-        customHeaderTitle.trim() || buildDefaultHeaderTitle(2, stationName, selectedMonths, year)
+        customHeaderTitle.trim() || buildDefaultHeaderTitle(2, stationName, selectedMonths, year),
+        year
       );
       if (ok) toast.success("Pobrano plik Załącznika nr 2 (.xlsx)");
       else toast.error("Błąd podczas generowania Załącznika nr 2");

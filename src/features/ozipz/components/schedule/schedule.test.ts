@@ -40,3 +40,16 @@ describe("Ewidencja OZiPZ - Harmonogram i plan pracy", () => {
     expect(getEventMonth(eventWithoutDate)).toBe(4);
   });
 });
+
+describe("Harmonogram – lata do wyboru", () => {
+  it("pokazuje bieżący i następny rok, nawet bez zadań w następnym", async () => {
+    const { scheduleYearOptions } = await import("../../utils/scheduleExecutionUtils");
+    expect(scheduleYearOptions(2026, [])).toEqual([2027, 2026]);
+  });
+
+  it("dokłada lata, w których są zadania, malejąco i bez powtórzeń", async () => {
+    const { scheduleYearOptions } = await import("../../utils/scheduleExecutionUtils");
+    const events = [{ year: 2024 }, { year: 2026 }, { eventDate: "2025-03-10" }] as never[];
+    expect(scheduleYearOptions(2026, events)).toEqual([2027, 2026, 2025, 2024]);
+  });
+});

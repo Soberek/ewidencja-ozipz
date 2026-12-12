@@ -141,6 +141,28 @@ export function assertAnnexFitsTemplate(data: AggregatedMiernikData, templatePat
   }
 }
 
+const TEMPLATE_YEAR_PATTERN = /\b(w roku|za rok)(\s+)(20\d{2})\b/g;
+
+/**
+ * Szablony WSSE mają wpisany rok w tekstach (legenda, „Planowana wartość … w roku 2026”).
+ * Podmienia go na rok sprawozdawczy, żeby załącznik za 2027 nie mówił o 2026.
+ */
+export function applyReportYearToWorksheet(worksheet: ExcelJS.Worksheet, year: number): void {
+  const swap = (text: string) => text.replace(TEMPLATE_YEAR_PATTERN, (_m, phrase: string, space: string) => `${phrase}${space}${year}`);
+  worksheet.eachRow({ includeEmpty: false }, (row) => {
+    row.eachCell({ includeEmpty: false }, (cell) => {
+      const value = cell.value;
+      if (typeof value === "string") {
+        const next = swap(value);
+        if (next !== value) cell.value = next;
+      } else if (value && typeof value === "object" && "richText" in value && Array.isArray(value.richText)) {
+        const richText = value.richText.map((part) => ({ ...part, text: swap(part.text) }));
+        if (richText.some((part, i) => part.text !== value.richText[i].text)) cell.value = { ...value, richText };
+      }
+    });
+  });
+}
+
 const ANNEX_TEMPLATES = {
   1: { path: "/generate-templates/zalnr1.xlsx", preparedByCell: "B131" },
   2: { path: "/generate-templates/zalnr2.xlsx", preparedByCell: "B165" },
@@ -151,7 +173,8 @@ async function exportToTemplateGeneric(
   annexNum: 1 | 2,
   customFileName?: string,
   preparedBy: string = "",
-  headerTitle?: string
+  headerTitle?: string,
+  year?: number
 ): Promise<boolean> {
   const { path: templatePath, preparedByCell } = ANNEX_TEMPLATES[annexNum];
   assertAnnexFitsTemplate(data, templatePath);
@@ -183,6 +206,8 @@ async function exportToTemplateGeneric(
     fillSection(worksheet, programoweData, COLUMN_CONFIG.programowe);
     fillSection(worksheet, nieprogramoweData, COLUMN_CONFIG.nieprogramowe);
 
+    if (year) applyReportYearToWorksheet(worksheet, year);
+
     if (finalHeaderTitle) {
       worksheet.getCell("A1").value = finalHeaderTitle;
     }
@@ -212,13 +237,14 @@ export async function exportToTemplate(
   data: AggregatedMiernikData | readonly OzipzAction[],
   customFileName?: string,
   preparedBy: string = "",
-  headerTitle?: string
+  headerTitle?: string,
+  year?: number
 ): Promise<boolean> {
   const aggregatedData: AggregatedMiernikData = Array.isArray(data)
     ? aggregateActionsToProgramsData(data)
     : (data as AggregatedMiernikData);
 
-  return exportToTemplateGeneric(aggregatedData, 1, customFileName, preparedBy, headerTitle);
+  return exportToTemplateGeneric(aggregatedData, 1, customFileName, preparedBy, headerTitle, year);
 }
 
 /**
@@ -228,13 +254,14 @@ export async function exportToAnnex2Template(
   data: AggregatedMiernikData | readonly OzipzAction[],
   customFileName?: string,
   preparedBy: string = "",
-  headerTitle?: string
+  headerTitle?: string,
+  year?: number
 ): Promise<boolean> {
   const aggregatedData: AggregatedMiernikData = Array.isArray(data)
     ? aggregateActionsToProgramsData(data)
     : (data as AggregatedMiernikData);
 
-  return exportToTemplateGeneric(aggregatedData, 2, customFileName, preparedBy, headerTitle);
+  return exportToTemplateGeneric(aggregatedData, 2, customFileName, preparedBy, headerTitle, year);
 }
 
 /**
@@ -269,6 +296,6 @@ export async function downloadAnnexReportExcel(
     mockAggregated.allPeople += r.people || 0;
   });
 
-  const exported = await exportToTemplateGeneric(mockAggregated, annexNumber, fileName, preparedBy, headerTitle);
+  const exported = await exportToTemplateGeneric(mockAggregated, annexNumber, fileName, preparedBy, headerTitle, year);
   if (!exported) throw new Error(`Nie udało się wygenerować Załącznika nr ${annexNumber}`);
 }
