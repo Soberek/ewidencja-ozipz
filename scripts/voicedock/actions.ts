@@ -36,6 +36,7 @@ import { isDistributionActionType } from "../../src/features/ozipz/components/ac
 import { generateNextJrwaSign } from "../../src/features/ozipz/utils/jrwaNumberingUtils";
 import { getProgramJrwaSymbol } from "../../src/features/ozipz/utils/programJrwaUtils";
 import { isMonthClosed } from "../../src/features/ozipz/utils/dateUtils";
+import { PUBLICATION_DEFAULTS } from "../../src/features/ozipz/constants";
 import { CliError } from "./database";
 
 /** Dane od użytkownika (VoiceDock) – naturalne nazwy, rozwiązywane według słowników i rejestru. */
@@ -288,7 +289,8 @@ export async function previewAction(service: IOzipzDatabaseService, req: ActionR
       date,
       facilityId: facility?.id ?? "",
       facilityName: facility?.name ?? "",
-      municipality: facility?.municipality ?? "",
+      // Publikacja nie ma placówki – gmina jak w formularzu i imporcie publikacji (PUBLICATION_DEFAULTS).
+      municipality: facility?.municipality ?? (isPublication ? PUBLICATION_DEFAULTS.municipality : ""),
       programId: program?.id ?? "",
       programName: program?.name ?? "",
       campaignId: req.kampania ?? "",

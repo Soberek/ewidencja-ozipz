@@ -200,6 +200,30 @@ describe("dystrybucja", () => {
   });
 });
 
+describe("publikacja", () => {
+  it("bez placówki i odbiorców: gmina z ustawień publikacji, 0 odbiorców, 1 działanie, bez sprawy JRWA", async () => {
+    const raw = new DatabaseSync(dbPath);
+    await new SqliteDatabaseService(adapt(raw)).addDictionaryItem({ dictType: "activityType", code: "publikacja_fb", label: "Publikacja media (Facebook)" } as never);
+    raw.close();
+    const req: ActionRequest = { data: "2026-10-17", forma: "Publikacja media (Facebook)", program: "trzymaj formę", tytul: "Post o aktywności", liczbaDzialan: 1 };
+    const p = await preview(req);
+    expect(p.problems).toEqual([]);
+    expect(p.autoCreateJrwa).toBeUndefined();
+    expect(p.payload).toMatchObject({
+      facilityName: "PSSE Myślibórz (media / publikacja internetowa)",
+      municipality: "Myślibórz",
+      participantsCount: 0,
+      numberOfActions: 1,
+      ezdStatus: "nie_dotyczy",
+      jrwaSign: "966.1",
+    });
+    expect(p.payload.jrwaCaseId).toBeUndefined();
+    const { result } = await save(req, p.code);
+    expect(result.action).toMatchObject({ municipality: "Myślibórz", participantsCount: 0, numberOfActions: 1 });
+    expect(result.jrwaCase).toBeUndefined();
+  });
+});
+
 describe("prelekcja z materiałami", () => {
   it("zapisuje prelekcję i powiązaną dystrybucję jak formularz", async () => {
     const req = { ...lecture, materialy: [{ material: "czerniak", liczba: 30 }] };
