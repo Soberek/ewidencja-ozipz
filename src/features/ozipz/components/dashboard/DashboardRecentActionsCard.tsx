@@ -1,14 +1,15 @@
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { FileCheck, ChevronRight } from "lucide-react";
 import { EmptyState } from "@/components/ui/empty-state";
+import { formatDatePl } from "../../utils/dateUtils";
 import type { HealthPromotionTab, OzipzAction } from "../../types/ozipz.types";
 
 interface DashboardRecentActionsCardProps {
   actionsCount: number;
   recentActions: OzipzAction[];
   onNavigateTab: (tab: HealthPromotionTab) => void;
+  onOpenAction: (action: OzipzAction) => void;
   onOpenAddAction: () => void;
 }
 
@@ -16,14 +17,15 @@ export function DashboardRecentActionsCard({
   actionsCount,
   recentActions,
   onNavigateTab,
+  onOpenAction,
   onOpenAddAction,
 }: DashboardRecentActionsCardProps) {
   return (
     <Card className="p-3.5 bg-card border border-border rounded-[3px] shadow-none space-y-2.5">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <h3 className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
           <FileCheck className="size-3.5 text-primary" />
-          Ostatnio Zarejestrowane Działania Edukacyjne
+          Ostatnie działania
         </h3>
         <Button
           variant="ghost"
@@ -38,45 +40,38 @@ export function DashboardRecentActionsCard({
       {recentActions.length === 0 ? (
         <EmptyState
           title="Brak zarejestrowanych działań"
-          description="Kliknij 'Nowe Działanie', aby dodać pierwsze przedsięwzięcie."
-          actionLabel="Nowe Działanie"
+          description="Dodaj pierwsze działanie, aby zobaczyć je tutaj."
+          actionLabel="Nowe działanie"
           onAction={onOpenAddAction}
         />
       ) : (
-        <div className="space-y-1.5">
+        <ul className="divide-y divide-border/70">
           {recentActions.map((act) => {
-            const topicLabel = act.programName || act.topic || "OZiPZ";
+            const topic = act.programName || act.topic;
+            const details = [act.facilityName, act.municipality, topic !== act.title && topic].filter(Boolean).join(" · ");
             return (
-              <div
-                key={act.id}
-                className="relative p-2.5 rounded-[3px] border border-border bg-card hover:bg-muted/40 transition-colors flex items-center justify-between gap-2 text-xs"
-              >
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5">
-                    <span className="font-bold text-foreground truncate">{act.title}</span>
-                    <Badge
-                      variant="outline"
-                      className="text-[9.5px] py-0 px-1.5 rounded-[2px] font-mono border-border text-foreground bg-muted/30"
-                    >
-                      {topicLabel}
-                    </Badge>
-                  </div>
-                  <p className="text-[11px] text-muted-foreground truncate mt-0.5">
-                    {act.facilityName} • {act.municipality} • Edukator: {act.leadEducator}
-                  </p>
-                </div>
-
-                <div className="text-right shrink-0 flex flex-col items-end">
-                  <span className="font-mono font-bold text-xs text-foreground">
-                    {act.participantsCount} os.
+              <li key={act.id}>
+                <button
+                  type="button"
+                  aria-label={`Otwórz działanie: ${act.title}`}
+                  onClick={() => onOpenAction(act)}
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[3px] px-1.5 py-2 text-left text-xs transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate font-bold text-foreground" title={act.title}>{act.title}</span>
+                    <span className="block truncate text-[11px] text-muted-foreground" title={details}>{details}</span>
                   </span>
-                  <span className="text-[10px] text-muted-foreground font-mono">{act.date}</span>
-                </div>
-                <button type="button" aria-label={`Otwórz rejestr działań: ${act.title}`} onClick={() => onNavigateTab("dzialania")} className="absolute inset-0 cursor-pointer rounded-[3px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" />
-              </div>
+                  <span className="shrink-0 text-right tabular-nums">
+                    <span className="block text-foreground">{formatDatePl(act.date)}</span>
+                    {act.participantsCount > 0 && (
+                      <span className="block text-[11px] text-muted-foreground">{act.participantsCount.toLocaleString("pl-PL")} os.</span>
+                    )}
+                  </span>
+                </button>
+              </li>
             );
           })}
-        </div>
+        </ul>
       )}
     </Card>
   );

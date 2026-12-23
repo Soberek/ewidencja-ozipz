@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { vacationJrwaSymbols } from "../../../utils/vacationReporting";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
@@ -55,7 +56,7 @@ export function ReportWakacjeTab({
                     variant="outline"
                     className="rounded-[2px] border-primary/25 bg-primary/10 font-mono text-[10px] font-bold text-primary"
                   >
-                    JRWA 966.14
+                    JRWA {vacationJrwaSymbols().join(", ")}
                   </Badge>
                 </div>
                 <p className="text-[11px] text-muted-foreground">

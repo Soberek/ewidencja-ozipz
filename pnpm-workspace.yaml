@@ -3,3 +3,5 @@ allowBuilds:
 overrides:
   # exceljs zależy od uuid 8 (GHSA-w5hq-g745-h8pq); API v4 jest zgodne.
   uuid: ">=11.1.1"
+  # exceljs używa unzipper tylko w czytniku strumieniowym, którego aplikacja nie używa; 0.12.5 usuwa lukę Zip Slip.
+  unzipper: "^0.12.5"

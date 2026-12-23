@@ -31,7 +31,8 @@ import {
 } from "../../src/features/ozipz/components/actions/editor/editorUtils";
 import { formatAudienceString, calculateTotalParticipants } from "../../src/features/ozipz/components/actions/editor/audienceUtils";
 import type { AudienceGroupBlock } from "../../src/features/ozipz/components/actions/editor/editor.types";
-import { buildLinkedDistribution, DEFAULT_DISTRIBUTION_ACTION_TYPE } from "../../src/features/ozipz/utils/linkedDistribution";
+import { formLabelForKind } from "../../src/features/ozipz/utils/actionForms";
+import { buildLinkedDistribution } from "../../src/features/ozipz/utils/linkedDistribution";
 import { isDistributionActionType } from "../../src/features/ozipz/components/actions/editor/editorUtils";
 import { generateNextJrwaSign } from "../../src/features/ozipz/utils/jrwaNumberingUtils";
 import { getProgramJrwaSymbol } from "../../src/features/ozipz/utils/programJrwaUtils";
@@ -114,7 +115,7 @@ function wordMatches(q: string, h: string): boolean {
   return h.startsWith(stem) || q.startsWith(h.slice(0, Math.max(4, h.length - 2)));
 }
 
-function fuzzyPick<T>(items: T[], query: string, names: (t: T) => string[]): { hit?: T; candidates: T[] } {
+function fuzzyPick<T>(items: T[], query: string, names: (t: T) => string[]): { hit?: T; candidates: T[]; allWords?: boolean } {
   const q = norm(query);
   if (!q) return { candidates: [] };
   const exact = items.filter((t) => names(t).some((n) => norm(n) === q));
@@ -132,7 +133,7 @@ function fuzzyPick<T>(items: T[], query: string, names: (t: T) => string[]): { h
   const best = scored[0].score;
   const top = scored.filter((x) => x.score === best).map((x) => x.t);
   const allWords = best === qWords.length;
-  return { hit: top.length === 1 && allWords ? top[0] : undefined, candidates: top.slice(0, 5) };
+  return { hit: top.length === 1 && allWords ? top[0] : undefined, candidates: top, allWords };
 }
 
 function resolveDate(value: string): string {
@@ -154,7 +155,7 @@ function resolveActionType(value: string, dict: OzipzDictionaryItem[], history: 
     ...dict.filter((d) => d.dictType === "activityType").map((d) => d.label || d.code),
     ...history.map((a) => a.actionType),
   ].filter(Boolean)));
-  const normalized = normalizeActionType(value);
+  const normalized = known.includes(value.trim()) ? value.trim() : normalizeActionType(value.trim().toLowerCase());
   if (known.includes(normalized)) return { label: normalized, candidates: [] };
   const { hit, candidates } = fuzzyPick(known, value, (t) => [t]);
   return { label: hit, candidates };
@@ -182,7 +183,7 @@ export async function previewAction(service: IOzipzDatabaseService, req: ActionR
 
   const date = resolveDate(req.data);
   const type = resolveActionType(req.forma, dict, actions);
-  if (!type.label) problems.push(`Nieznana forma „${req.forma}”${type.candidates.length ? `; pasują: ${type.candidates.join(", ")}` : ""}.`);
+  if (!type.label) problems.push(`Nieznana forma „${req.forma}”${type.candidates.length ? `; pasują: ${type.candidates.slice(0, 5).join(", ")}` : ""}.`);
   const actionType = type.label ?? req.forma;
   const isPublication = isPublicationActionType(actionType);
   const isNoJrwa = isNoJrwaActionType(actionType);
@@ -196,7 +197,7 @@ export async function previewAction(service: IOzipzDatabaseService, req: ActionR
       if (!facility) {
         problems.push(
           r.candidates.length
-            ? `Placówka „${req.placowka}” niejednoznaczna: ${r.candidates.map((f) => `${f.name} (${f.city || f.municipality})`).join("; ")}.`
+            ? `Placówka „${req.placowka}” niejednoznaczna: ${r.candidates.slice(0, 5).map((f) => `${f.name} (${f.city || f.municipality})`).join("; ")}.`
             : `Nie ma placówki „${req.placowka}” w bazie. Dodaj ją w aplikacji.`
         );
       }
@@ -212,7 +213,7 @@ export async function previewAction(service: IOzipzDatabaseService, req: ActionR
     if (!program) {
       problems.push(
         r.candidates.length
-          ? `Program „${req.program}” niejednoznaczny: ${r.candidates.map((p) => p.name).join("; ")}.`
+          ? `Program „${req.program}” niejednoznaczny: ${r.candidates.slice(0, 5).map((p) => p.name).join("; ")}.`
           : `Nie ma programu „${req.program}”.`
       );
     }
@@ -226,10 +227,16 @@ export async function previewAction(service: IOzipzDatabaseService, req: ActionR
     if (!req.odbiorcy?.length) problems.push("Brak odbiorców (grupa i liczba).");
     for (const [i, o] of (req.odbiorcy ?? []).entries()) {
       const r = fuzzyPick(groupsDict, o.grupa, (d) => [d.label, d.code]);
+      // Skrót pasuje do grupy ogólnej i szczegółowych (np. pojedynczych klas) – wygrywa najkrótsza nazwa, jeśli jest jedna.
+      if (!r.hit && r.allWords) {
+        const shortest = Math.min(...r.candidates.map((d) => words(d.label).length));
+        const general = r.candidates.filter((d) => words(d.label).length === shortest);
+        if (general.length === 1) r.hit = general[0];
+      }
       if (!r.hit) {
         problems.push(
           r.candidates.length
-            ? `Grupa odbiorców „${o.grupa}” niejednoznaczna: ${r.candidates.map((d) => d.label).join("; ")}.`
+            ? `Grupa odbiorców „${o.grupa}” niejednoznaczna: ${r.candidates.slice(0, 5).map((d) => d.label).join("; ")}.`
             : `Grupy „${o.grupa}” nie ma w słowniku „Kto?”. Dodaj ją w aplikacji albo wybierz istniejącą.`
         );
         continue;
@@ -268,7 +275,7 @@ export async function previewAction(service: IOzipzDatabaseService, req: ActionR
     if (!r.hit) {
       problems.push(
         r.candidates.length
-          ? `Materiał „${m.material}” niejednoznaczny: ${r.candidates.map((x) => x.title).join("; ")}.`
+          ? `Materiał „${m.material}” niejednoznaczny: ${r.candidates.slice(0, 5).map((x) => x.title).join("; ")}.`
           : `Nie ma materiału „${m.material}” w bazie materiałów.`
       );
       continue;
@@ -323,8 +330,7 @@ export async function previewAction(service: IOzipzDatabaseService, req: ActionR
   // trafiają do powiązanego wpisu „Dystrybucja” (1 działanie, 1 odbiorca), nie do działania głównego.
   let companionDistribution: Preview["companionDistribution"];
   if (!isPublication && !isDistributionActionType(actionType) && materialsCount > 0) {
-    const distributionType = dict.find((d) => d.dictType === "activityType" && isDistributionActionType(d.label))?.label
-      ?? DEFAULT_DISTRIBUTION_ACTION_TYPE;
+    const distributionType = formLabelForKind("dystrybucja", dict);
     companionDistribution = buildLinkedDistribution(payload, {
       actionType: distributionType,
       materialId: distributionMaterials[0]?.materialId,

@@ -12,10 +12,18 @@
   line-height: 1.3;
 }
 .actions-register table td {
-  padding: 5px 8px;
+  padding: 5px 6px;
 }
 .actions-register table th {
-  padding: 7px 8px;
+  padding: 7px 6px;
+  letter-spacing: normal;
+}
+/* Przyklejona kolumna akcji ma krycie, więc powtarza kolor parzystego wiersza. */
+.actions-register tbody tr:nth-child(even):not(:hover) td.sticky {
+  background: #f6faff;
+}
+.dark .actions-register tbody tr:nth-child(even):not(:hover) td.sticky {
+  background: var(--card);
 }
 .dark .actions-register table :is(th, td) {
   border-color: #64748b;

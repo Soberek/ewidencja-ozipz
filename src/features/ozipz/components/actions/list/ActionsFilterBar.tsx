@@ -108,7 +108,7 @@ export function ActionsFilterBar({
         value={search}
         onValueChange={onSearchChange}
         aria-label="Szukaj działań"
-        placeholder="Szukaj po zadaniu, szkole, gminie, JRWA, edukatorze..."
+        placeholder="Szukaj w działaniach..."
       />
 
       {onYearChange && (

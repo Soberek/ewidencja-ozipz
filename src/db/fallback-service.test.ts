@@ -18,8 +18,8 @@ describe("FallbackDatabaseService (LocalStorage & In-Memory Fallback)", () => {
       expect(await empty.getActions()).toEqual([]);
       expect(await empty.getScheduleEvents()).toEqual([]);
       expect(await empty.getStaff()).toEqual([]);
-      // Brak wbudowanych słowników – także JRWA pochodzi wyłącznie z danych
-      expect(await empty.getDictionaryItems()).toEqual([]);
+      // Wbudowany jest tylko stały katalog grup odbiorców – JRWA i pozostałe słowniki pochodzą wyłącznie z danych
+      expect([...new Set((await empty.getDictionaryItems()).map((d) => d.dictType))]).toEqual(["recipientGroup"]);
     });
 
     it("reads a stored dataset", async () => {

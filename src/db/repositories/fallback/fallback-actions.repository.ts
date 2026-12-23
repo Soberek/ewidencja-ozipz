@@ -1,4 +1,4 @@
-import type { OzipzAction, OzipzDistribution, OzipzJrwaCase, OzipzScheduleEvent, OzipzPublication } from "../../../features/ozipz/types/ozipz.types";
+import type { OzipzAction, OzipzDictionaryItem, OzipzDistribution, OzipzJrwaCase, OzipzScheduleEvent, OzipzPublication } from "../../../features/ozipz/types/ozipz.types";
 import type { IActionsRepository, IJrwaRepository, IScheduleRepository, IMaterialsRepository } from "../interfaces";
 import type { CompanionDistributionPayload, SaveActionWithRelationsParams, SaveActionWithRelationsResult } from "../../types";
 import { generateId } from "../id-generator";
@@ -8,6 +8,7 @@ import { FallbackScheduleRepository } from "./fallback-schedule.repository";
 import { FallbackMaterialsRepository } from "./fallback-materials.repository";
 import { getTodayIsoDate, getStoredClosedMonths, isMonthClosed } from "../../../features/ozipz/utils/dateUtils";
 import { matchActionDistributions } from "../action-distribution-match";
+import { linkedActionFormId } from "../../../features/ozipz/utils/actionForms";
 import { isActionCancelled } from "../../../features/ozipz/utils/calculators/actionMetrics";
 import { linkedDistributionUpdates } from "../../../features/ozipz/utils/linkedDistribution";
 import { actionDistributionData, type ActionDistributionItem } from "../action-distribution-data";
@@ -37,7 +38,7 @@ export class FallbackActionsRepository implements IActionsRepository {
     const list = await this.getActions();
     const id = generateId("act");
     const now = new Date().toISOString();
-    const created: OzipzAction = { ...action, id, createdAt: now, updatedAt: now };
+    const created: OzipzAction = { ...action, actionTypeId: linkedActionFormId(action.actionType, loadFromStorage("dictionaries", [])), id, createdAt: now, updatedAt: now };
     saveToStorage("actions", [created, ...list]);
     return created;
   }
@@ -50,7 +51,10 @@ export class FallbackActionsRepository implements IActionsRepository {
       assertMonthOpen(updates.date ?? current.date);
     }
     const now = new Date().toISOString();
-    saveToStorage("actions", list.map((a) => (a.id === id ? { ...a, ...updates, updatedAt: now } : a)));
+    const forms = loadFromStorage<OzipzDictionaryItem[]>("dictionaries", []);
+    saveToStorage("actions", list.map((a) => (a.id === id
+      ? { ...a, ...updates, actionTypeId: linkedActionFormId(updates.actionType ?? a.actionType, forms, a), updatedAt: now }
+      : a)));
   }
 
   async deleteAction(id: string): Promise<void> {

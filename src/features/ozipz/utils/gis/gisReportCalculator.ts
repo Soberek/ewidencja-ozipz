@@ -1,9 +1,9 @@
 import type { GisCategory, OzipzAction, OzipzFacility } from "../../types/ozipz.types";
 import { isProgramAction } from "../calculators/jrwaClassification";
 import { isActionCountedInReports } from "../calculators/actionMetrics";
-import { getNormalizedActionType } from "../annex/annexAggregation";
+import { resolveGisForm } from "../actionForms";
 import { GIS_REPORT_CATEGORIES, resolveActionGisCategory } from "./gisCategories";
-import { classifyGisForm, mapToStandardGroups } from "./gisClassification";
+import { mapToStandardGroups } from "./gisClassification";
 import type {
   GisProgramType,
   GisReportData,
@@ -90,7 +90,7 @@ export function calculateGisReportData(
     result.liczbaDzialan += count;
     result.liczbaOdbiorcow += recipients;
 
-    switch (classifyGisForm(getNormalizedActionType(action))) {
+    switch (resolveGisForm(action)) {
       case "wizytacja":
         result.liczbaWizytacji += count;
         break;

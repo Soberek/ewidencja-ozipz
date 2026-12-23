@@ -1,3 +1,4 @@
+import type { MonthClassifications } from "../../utils/monthClassification";
 import type { StateCreator } from "zustand";
 import type {
   OzipzAction,
@@ -145,10 +146,14 @@ export interface PublicationsSlice {
 export interface CoreSlice {
   monthlyTargets: OzipzMonthlyTarget[];
   closedMonths: string[];
+  /** Klasyfikacja JRWA/GIS zamrożona przy zamknięciu miesiąca (klucz „RRRR-MM”). */
+  monthClassifications: MonthClassifications;
   isLoading: boolean;
   isInitialized: boolean;
   loadError: string | null;
   loadAll: () => Promise<void>;
+  /** Wczytuje dane ponownie po zmianie, którą baza sama przepisała na inne rekordy (np. nowa nazwa w słowniku). */
+  reloadRecords: () => Promise<void>;
   refreshClosedMonths: () => Promise<void>;
   setMonthClosed: (monthKey: string, closed: boolean) => Promise<void>;
   saveMonthlyTargets: (year: number, targets: OzipzYearlyMonthlyTargets) => Promise<OzipzMonthlyTarget[]>;

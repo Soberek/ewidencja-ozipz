@@ -1,3 +1,4 @@
+import { RegisterFooterCard } from "./components/RegisterFooterCard";
 import { useState, useMemo, useCallback } from "react";
 import { ClipboardList } from "lucide-react";
 import { useOzipzDbStore } from "../../store/useOzipzDbStore";
@@ -11,7 +12,8 @@ import { InformationRegisterTable } from "./components/InformationRegisterTable"
 import { PublicationsRegisterTable } from "./components/PublicationsRegisterTable";
 import { VisitationsRegisterTable } from "./components/VisitationsRegisterTable";
 import { RegistersConfigurationTab } from "./components/RegistersConfigurationTab";
-import { parseRegisterMappings, resolveActionRegisters } from "../../utils/registerConfig";
+import { informacjeFooterForYear, parseRegisterMappings, resolveActionRegisters, yearsWithActions } from "../../utils/registerConfig";
+import { isActionCountedInReports } from "../../utils/calculators/actionMetrics";
 import { exportRegisterToCsv, exportRegisterToExcel } from "../../utils/registerPresentation";
 import { printRegister } from "../../utils/registerPrint";
 import { useRegisterFiltering } from "./hooks/useRegisterFiltering";
@@ -67,7 +69,7 @@ export function RegistersSection() {
     return Array.from(set).sort((a, b) => a.localeCompare(b, "pl"));
   }, [db.staff, db.actions]);
 
-  // Kwalifikacja wszystkich działań do 3 rejestrów
+  // Kwalifikacja działań do 3 rejestrów (bez odwołanych i odroczonych)
   const allRegisterActions = useMemo(() => {
     const grouped: Record<OfficialRegisterKey, OzipzAction[]> = {
       informacje: [],
@@ -75,7 +77,7 @@ export function RegistersSection() {
       wizytacje: [],
     };
 
-    db.actions.forEach((action) => {
+    db.actions.filter(isActionCountedInReports).forEach((action) => {
       const keys = resolveActionRegisters({
         action,
         mappings: db.registerMappings,
@@ -91,26 +93,27 @@ export function RegistersSection() {
     return grouped;
   }, [db.actions, db.registerMappings]);
 
-  // Statystyki globalne dla paska KPI
+  // Statystyki paska KPI dla wybranego roku
   const stats = useMemo(() => {
-    const uniqueIds = new Set<string>();
-    allRegisterActions.informacje.forEach((a) => uniqueIds.add(a.id));
-    allRegisterActions.publikacje.forEach((a) => uniqueIds.add(a.id));
-    allRegisterActions.wizytacje.forEach((a) => uniqueIds.add(a.id));
+    const inYear = (list: OzipzAction[]) => (year ? list.filter((a) => (a.date || "").slice(0, 4) === year) : list);
+    const informacje = inYear(allRegisterActions.informacje);
+    const publikacje = inYear(allRegisterActions.publikacje);
+    const wizytacje = inYear(allRegisterActions.wizytacje);
+    const uniqueIds = new Set([...informacje, ...publikacje, ...wizytacje].map((a) => a.id));
 
-    const totalRecipients = allRegisterActions.informacje.reduce(
+    const totalRecipients = informacje.reduce(
       (sum, a) => sum + (Number(a.participantsCount) || 0),
       0
     );
 
     return {
       totalCount: uniqueIds.size,
-      informacjeCount: allRegisterActions.informacje.length,
+      informacjeCount: informacje.length,
       totalRecipients,
-      publikacjeCount: allRegisterActions.publikacje.length,
-      wizytacjeCount: allRegisterActions.wizytacje.length,
+      publikacjeCount: publikacje.length,
+      wizytacjeCount: wizytacje.length,
     };
-  }, [allRegisterActions]);
+  }, [allRegisterActions, year]);
 
   // Przefiltrowane listy dla każdego rejestru przez dedykowany hook
   const { filteredInformacje, filteredPublikacje, filteredWizytacje, isFiltered } =
@@ -122,6 +125,12 @@ export function RegistersSection() {
       educator,
       search,
     });
+
+  const availableYears = useMemo(() => yearsWithActions(db.actions), [db.actions]);
+  const footer = useMemo(
+    () => informacjeFooterForYear(dictionaryItems, Number(year) || new Date().getFullYear()),
+    [dictionaryItems, year]
+  );
 
   // Liczniki zakładek
   const tabCounts: Record<RegisterTabKey, number> = useMemo(
@@ -135,7 +144,7 @@ export function RegistersSection() {
   );
 
   const handleClearFilters = useCallback(() => {
-    setYear("");
+    setYear(String(new Date().getFullYear()));
     setMonth("");
     setJrwa("");
     setEducator("");
@@ -161,11 +170,16 @@ export function RegistersSection() {
       ? filteredPublikacje
       : filteredWizytacje;
 
+  // Dokument urzędowy idzie od najstarszego wpisu.
+  const chronological = () => [...currentActionsList].reverse();
+  const exportOptions = { footer, year: year || undefined, month: month || undefined };
+
   const handlePrint = () => {
     printRegister({
       registerKey: currentRegisterKey,
-      actions: currentActionsList,
+      actions: chronological(),
       facilitiesMap,
+      footer,
       filters: {
         year: year || undefined,
         month: month || undefined,
@@ -177,11 +191,11 @@ export function RegistersSection() {
   };
 
   const handleExportExcel = () => {
-    exportRegisterToExcel(currentRegisterKey, currentActionsList, facilitiesMap);
+    exportRegisterToExcel(currentRegisterKey, chronological(), facilitiesMap, exportOptions);
   };
 
   const handleExportCsv = () => {
-    exportRegisterToCsv(currentRegisterKey, currentActionsList, facilitiesMap);
+    exportRegisterToCsv(currentRegisterKey, chronological(), facilitiesMap, exportOptions);
   };
 
   return (
@@ -202,6 +216,7 @@ export function RegistersSection() {
       {/* 2. Pasek KPI */}
       {showKpiSummary && (
         <RegistersStatsHeader
+          periodLabel={year ? `Rok ${year}` : "Wszystkie lata"}
           totalCount={stats.totalCount}
           informacjeCount={stats.informacjeCount}
           totalRecipients={stats.totalRecipients}
@@ -238,6 +253,7 @@ export function RegistersSection() {
         onPrint={handlePrint}
         onExportExcel={handleExportExcel}
         onExportCsv={handleExportCsv}
+        availableYears={availableYears}
         isConfigTab={activeTab === "konfiguracja"}
       />
 
@@ -245,6 +261,7 @@ export function RegistersSection() {
       {activeTab !== "konfiguracja" && (
         <ActiveRegisterBanner
           activeTab={activeTab}
+          footer={footer}
           filteredCount={
             activeTab === "informacje"
               ? filteredInformacje.length
@@ -259,6 +276,7 @@ export function RegistersSection() {
       {activeTab === "informacje" && (
         <InformationRegisterTable
           actions={filteredInformacje}
+          footer={footer}
           onActionClick={handleActionClick}
         />
       )}
@@ -279,11 +297,14 @@ export function RegistersSection() {
       )}
 
       {activeTab === "konfiguracja" && (
+        <>
+        <RegisterFooterCard />
         <RegistersConfigurationTab
           activityTypes={db.activityTypes}
           existingMappings={db.registerMappings}
           onSaveMappings={db.saveRegisterMappings}
         />
+        </>
       )}
     </div>
   );

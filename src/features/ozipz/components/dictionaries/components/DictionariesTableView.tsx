@@ -5,8 +5,10 @@ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/comp
 import { DataTable, type ColumnDef } from "@/components/ui/data-table";
 import { EmptyState } from "@/components/ui/empty-state";
 import type { OzipzDictionaryItem } from "../../../types/ozipz.types";
+import { FORM_KINDS } from "../../../utils/formKinds";
 import { GIS_CATEGORY_LABELS } from "../../../utils/gis/gisCategories";
 import { recipientGroupLockCount, type DictionaryUsageIndex } from "../../../utils/dictionaryUsage";
+import { catalogGroupByCode } from "../../../utils/recipientGroupCatalog";
 import { getCategoryDef } from "../dictionaryCategoryMeta";
 import { ProgramKindBadge } from "../../programs/components/ProgramKindBadge";
 import { RowActionButton } from "@/components/ui/row-action-button";
@@ -49,7 +51,7 @@ export function DictionariesTableView({
   exportFileName = "slowniki_ozipz.csv",
   defaultSortField,
 }: DictionariesTableViewProps) {
-  const hasClassification = showClassificationColumn ?? items.some((i) => i.kind || i.gisCategory);
+  const hasClassification = showClassificationColumn ?? items.some((i) => i.kind || i.gisCategory || i.formKind);
 
   const columns = useMemo<ColumnDef<OzipzDictionaryItem>[]>(() => {
     const cols: ColumnDef<OzipzDictionaryItem>[] = [
@@ -62,7 +64,7 @@ export function DictionariesTableView({
         width: "150px",
         cell: ({ row }) => (
           <div className="flex items-center gap-1.5 font-mono text-xs">
-            <span className="font-semibold text-foreground break-all">{row.code}</span>
+            <span className="font-semibold text-foreground whitespace-nowrap">{row.code}</span>
             <button
               type="button"
               onClick={(e) => {
@@ -106,6 +108,16 @@ export function DictionariesTableView({
       },
     ];
 
+    if (items.length > 0 && items.every((item) => item.dictType === "recipientGroup")) {
+      cols.push({
+        id: "group",
+        header: "Dział",
+        accessorFn: (row) => catalogGroupByCode(row.code)?.category ?? "Własne",
+        sortable: true,
+        cell: ({ row }) => <span className="text-xs text-muted-foreground">{catalogGroupByCode(row.code)?.category ?? "Własne"}</span>,
+      });
+    }
+
     if (hasClassification) {
       cols.push({
         id: "kind",
@@ -122,6 +134,8 @@ export function DictionariesTableView({
                 </span>
               )}
             </div>
+          ) : row.formKind ? (
+            <span className="text-xs text-muted-foreground" title="Rodzaj formy w sprawozdaniach">{FORM_KINDS[row.formKind].label}</span>
           ) : (
             <span className="text-muted-foreground text-xs">—</span>
           ),
@@ -248,7 +262,7 @@ export function DictionariesTableView({
     );
 
     return cols;
-  }, [hasClassification, showCategoryColumn, showUsageColumn, usageIndex, copiedCodeId, onCopyCode, onEdit, onDelete, onDuplicate]);
+  }, [items, hasClassification, showCategoryColumn, showUsageColumn, usageIndex, copiedCodeId, onCopyCode, onEdit, onDelete, onDuplicate]);
 
   if (items.length === 0) {
     return (

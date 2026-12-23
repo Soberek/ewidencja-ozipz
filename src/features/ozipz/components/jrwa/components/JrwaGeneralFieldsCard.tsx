@@ -60,7 +60,7 @@ export function JrwaGeneralFieldsCard({
           value={title}
           onChange={(e) => onTitleChange(e.target.value)}
           disabled={isReadOnly}
-          placeholder="np. Realizacja programu Bieg po zdrowie w roku szkolnym 2025/2026"
+          placeholder={`np. Realizacja programu Bieg po zdrowie w roku szkolnym ${new Date().getFullYear()}/${new Date().getFullYear() + 1}`}
           className="text-xs h-9"
           required
         />

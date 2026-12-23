@@ -1,12 +1,28 @@
+import { isAdultRecipient } from "./recipientGroupCatalog";
 import type { OzipzAction } from "../types/ozipz.types";
 import { resolveReportingJrwaSymbol } from "./ozipzCalculations";
-import { resolveActivityFormLabel } from "./actionFormUtils";
+import { resolveActivityFormLabel } from "./actionForms";
+import { getStoreJrwaItems, jrwaSymbolPattern } from "./calculators/jrwaClassification";
 import { isActionCountedInReports } from "./calculators/actionMetrics";
 import { parseAudienceGroups } from "../components/actions/editor/audienceUtils";
 
 export { resolveActivityFormLabel };
 
 export const BEZPIECZNE_WAKACJE_JRWA = "966.14";
+
+/** Zapis innego znaku sprawy lub symbolu JRWA, np. „OZiPZ.970.2.5.2028”, „966.3”, „0442”. */
+export const ANY_JRWA_SIGN = /(?:^|[^\d.]|[A-Za-z]\.)\d{3,5}(?:\.\d+)+|\b(?:0442|0444)\b/;
+
+/**
+ * Symbole akcji „Bezpieczne Wakacje / Ferie”: pozycje słownika JRWA o takiej nazwie, więc nowy symbol działa bez zmiany
+ * programu. Dotychczasowy 966.14 zostaje dla starszych lat, chyba że słownik nadał mu inne znaczenie.
+ */
+export function vacationJrwaSymbols(): string[] {
+  const items = getStoreJrwaItems() ?? [];
+  const symbols = items.filter((item) => /bezpieczn\S*\s+(wakacj|feri)|wypoczynku letniego/i.test(item.label)).map((item) => item.code.trim());
+  const isReused = symbols.length > 0 && items.some((item) => item.code.trim() === BEZPIECZNE_WAKACJE_JRWA) && !symbols.includes(BEZPIECZNE_WAKACJE_JRWA);
+  return isReused ? symbols : [...new Set([...symbols, BEZPIECZNE_WAKACJE_JRWA])];
+}
 
 export type VacationRecipientCategory = "wiek" | "dorosli" | "grupa";
 
@@ -30,13 +46,7 @@ export interface VacationSummary {
   recipientsSplit: { adults: number; childrenWithAge: number; childrenWithoutAge: number };
 }
 
-function normalize(value: string) {
-  return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("pl-PL");
-}
-
-export function isAdultVacationRecipientGroup(name: string | null | undefined) {
-  return /rodzic|opiekun|kadra|nauczyciel|dorosli|senior|media|przedstawiciel|pracownik|instytucj/.test(normalize(String(name ?? "")));
-}
+export const isAdultVacationRecipientGroup = isAdultRecipient;
 
 export function vacationAgeRangeLabel(ageFrom: number | null | undefined, ageTo: number | null | undefined) {
   const from = ageFrom == null ? null : Number(ageFrom);
@@ -72,19 +82,20 @@ function ranked(map: Map<string, number>): VacationRankedRow[] {
  * Bezwzględnie odrzuca działania przypisane do innych teczek JRWA (np. 966.1, 966.3, 966.4 itd.).
  */
 export function isVacationAction(action: Partial<OzipzAction>): boolean {
-  // 1. Symbol do sprawozdań (program, a bez niego znak sprawy): inny niż 966.14 – natychmiast odrzucamy
+  const vacationSymbols = vacationJrwaSymbols();
+  // 1. Symbol do sprawozdań (program, a bez niego znak sprawy): inny niż symbol akcji – natychmiast odrzucamy
   const sym = resolveReportingJrwaSymbol(action);
   if (sym) {
-    return sym === BEZPIECZNE_WAKACJE_JRWA;
+    return vacationSymbols.includes(sym);
   }
 
   // 2. Jeśli pole jrwaSign lub jrwaCaseId zawiera znak sprawy
   const rawJrwa = `${action.jrwaSign || ""} ${action.jrwaCaseId || ""}`;
-  if (rawJrwa.includes(BEZPIECZNE_WAKACJE_JRWA)) {
+  if (vacationSymbols.some((symbol) => jrwaSymbolPattern(symbol).test(rawJrwa))) {
     return true;
   }
   // Jeśli ma inny jawny symbol JRWA (np. 966.1, 966.3), nie może być akcją 966.14
-  if (/\b(966\.\d+|9011\.\d+|0442|0444)\b/.test(rawJrwa)) {
+  if (ANY_JRWA_SIGN.test(rawJrwa)) {
     return false;
   }
 

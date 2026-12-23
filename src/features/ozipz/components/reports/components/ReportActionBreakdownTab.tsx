@@ -1,5 +1,6 @@
 import { Fragment, useMemo, useState } from "react";
 import { toast } from "sonner";
+import { copyTextToClipboard } from "../../../utils/emailUtils";
 import { Activity, ClipboardCopy, FileSpreadsheet, ListChecks, MapPin, Package, Users } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -95,12 +96,9 @@ export function ReportActionBreakdownTab({
 
   const handleCopy = async () => {
     if (!breakdown) return;
-    try {
-      await navigator.clipboard.writeText(formatActionBreakdownText(breakdown, { label, year, months }));
-      toast.success("Skopiowano rozpiskę do schowka");
-    } catch {
-      toast.error("Nie udało się skopiować do schowka");
-    }
+    const text = formatActionBreakdownText(breakdown, { label, year, months });
+    if (await copyTextToClipboard(text)) toast.success("Skopiowano rozpiskę do schowka");
+    else toast.error("Nie udało się skopiować do schowka");
   };
 
   const handleExport = async () => {

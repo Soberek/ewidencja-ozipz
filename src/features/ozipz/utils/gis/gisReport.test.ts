@@ -1,3 +1,4 @@
+import { resolveGisForm } from "../actionForms";
 import { beforeEach, describe, it, expect } from "vitest";
 import { JRWA_DICTIONARY_FIXTURE } from "../../../../test/fixtures/jrwaCatalog";
 import { useOzipzDbStore } from "../../store/useOzipzDbStore";
@@ -5,7 +6,6 @@ import type { OzipzAction, OzipzDictionaryItem, OzipzFacility, OzipzProgram } fr
 import {
   buildJrwaGisCategoryMap,
   calculateGisReports,
-  classifyGisForm,
   mapToStandardGroups,
   resolveActionGisCategory,
 } from "./index";
@@ -86,7 +86,7 @@ describe("GIS categories (JRWA -> obszar sprawozdania)", () => {
   });
 });
 
-describe("classifyGisForm", () => {
+describe("resolveGisForm", () => {
   it.each([
     ["Wizytacja", "wizytacja"],
     ["Kontrola", "wizytacja"],
@@ -107,7 +107,7 @@ describe("classifyGisForm", () => {
     ["Sprawozdanie (z programu, miernik, tytoń)", "other"],
     ["Wywiad do mediów", "other"],
   ])("%s -> %s", (label, expected) => {
-    expect(classifyGisForm(label)).toBe(expected);
+    expect(resolveGisForm(label)).toBe(expected);
   });
 });
 

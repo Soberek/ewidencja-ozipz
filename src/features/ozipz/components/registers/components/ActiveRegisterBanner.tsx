@@ -1,17 +1,24 @@
 import { ShieldCheck } from "lucide-react";
 import type { OfficialRegisterKey } from "../../../types/ozipz.types";
-import { OFFICIAL_REGISTERS_CONFIG } from "../../../utils/registerConfig";
+import { INFORMACJE_OFFICIAL_FOOTER, OFFICIAL_REGISTERS_CONFIG } from "../../../utils/registerConfig";
 
 interface ActiveRegisterBannerProps {
   activeTab: OfficialRegisterKey;
   filteredCount: number;
+  /** Podstawa urzędowa rejestru informacji. */
+  footer?: string;
 }
 
 export function ActiveRegisterBanner({
   activeTab,
   filteredCount,
+  footer = INFORMACJE_OFFICIAL_FOOTER,
 }: ActiveRegisterBannerProps) {
   const config = OFFICIAL_REGISTERS_CONFIG[activeTab];
+
+  const attachment = footer.match(/zał\.?\s*nr\s*(\d+)/i)?.[1];
+  const letterSign = footer.match(/\bPZ[.\d]*\d/)?.[0];
+  const basis = [attachment && `Zał. nr ${attachment}`, letterSign && `do pisma ${letterSign}`].filter(Boolean).join(" ");
 
   const countSuffix =
     activeTab === "informacje"
@@ -40,10 +47,10 @@ export function ActiveRegisterBanner({
         </div>
         <p className="text-xs text-muted-foreground mt-0.5">{description}</p>
       </div>
-      {activeTab === "informacje" && (
+      {activeTab === "informacje" && basis && (
         <div className="flex items-center gap-1.5 text-[10.5px] text-muted-foreground font-mono bg-muted/60 px-2 py-1 rounded-[2px] border border-border/60 self-start sm:self-center">
           <ShieldCheck className="size-3.5 text-primary" />
-          <span>Zał. nr 3 do pisma PZ.110.1.2024</span>
+          <span>{basis}</span>
         </div>
       )}
     </div>

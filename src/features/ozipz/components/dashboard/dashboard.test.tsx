@@ -1,6 +1,7 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { DashboardCurrentMonthPlanCard } from "./DashboardCurrentMonthPlanCard";
+import { enrichScheduleEvents } from "../../utils/scheduleExecutionUtils";
 import type { OzipzScheduleEvent } from "../../types/ozipz.types";
 
 describe("Dashboard Current Month Plan Widget", () => {
@@ -36,13 +37,13 @@ describe("Dashboard Current Month Plan Widget", () => {
 
     render(
       <DashboardCurrentMonthPlanCard
-        scheduleEvents={mockEvents}
-        actions={[]}
+        events={enrichScheduleEvents(mockEvents, [])}
+        onOpenAction={vi.fn()}
         onNavigateTab={onNavigateMock}
       />
     );
 
-    expect(screen.getByText(/Wykonanie planu miesięcznego:/i)).toBeDefined();
+    expect(screen.getByText(/Wykonanie:/i)).toBeDefined();
     expect(screen.getByText(/1 z 2 zadań/i)).toBeDefined();
     expect(screen.getByText("50%")).toBeDefined();
     expect(screen.getByText("Prelekcja o FAS w Szkole Podstawowej")).toBeDefined();
@@ -69,8 +70,8 @@ describe("Dashboard Current Month Plan Widget", () => {
 
     render(
       <DashboardCurrentMonthPlanCard
-        scheduleEvents={mockEvents}
-        actions={[]}
+        events={enrichScheduleEvents(mockEvents, [])}
+        onOpenAction={vi.fn()}
         onNavigateTab={vi.fn()}
       />
     );
@@ -132,10 +133,11 @@ describe("Dashboard Current Month Plan Widget", () => {
       } as any,
     ];
 
+    const onOpenAction = vi.fn();
     render(
       <DashboardCurrentMonthPlanCard
-        scheduleEvents={mockEvents}
-        actions={mockActions}
+        events={enrichScheduleEvents(mockEvents, mockActions)}
+        onOpenAction={onOpenAction}
         onNavigateTab={vi.fn()}
       />
     );
@@ -143,6 +145,10 @@ describe("Dashboard Current Month Plan Widget", () => {
     // 2 z 3 zadań wykonane (ev-done-db + ev-bound-action) -> 67%
     expect(screen.getByText(/2 z 3 zadań/i)).toBeDefined();
     expect(screen.getByText("67%")).toBeDefined();
-    expect(screen.getByText(/Odroczone \/ Zmiany:/i)).toBeDefined();
+    expect(screen.getByText(/Odroczone lub odwołane:/i)).toBeDefined();
+
+    // Zadanie z jednym powiązanym działaniem otwiera to działanie, a nie cały rejestr.
+    fireEvent.click(screen.getAllByRole("button", { name: /Zobacz w działaniach/i })[1]);
+    expect(onOpenAction).toHaveBeenCalledWith(mockActions[0]);
   });
 });

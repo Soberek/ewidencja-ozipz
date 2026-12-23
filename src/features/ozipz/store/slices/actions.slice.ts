@@ -1,3 +1,4 @@
+import { linkedActionFormId } from "../../utils/actionForms";
 import { OzipzDbService } from "../../../../db/client";
 import type { ActionsSlice, SliceCreator } from "./types";
 import { isActionCancelled } from "../../utils/calculators/actionMetrics";
@@ -32,7 +33,7 @@ export const createActionsSlice: SliceCreator<ActionsSlice> = (set, get) => ({
       actions: [
         ...linkedActions.filter((a) => !state.actions.some((existing) => existing.id === a.id)),
         ...state.actions.map((a) =>
-          a.id === id ? { ...a, ...nextUpdates, updatedAt: new Date().toISOString() } : linkedById.get(a.id) ?? a
+          a.id === id ? { ...a, ...nextUpdates, actionTypeId: linkedActionFormId(updates.actionType ?? a.actionType, state.dictionaryItems, a), updatedAt: new Date().toISOString() } : linkedById.get(a.id) ?? a
         ),
       ],
       distributions,

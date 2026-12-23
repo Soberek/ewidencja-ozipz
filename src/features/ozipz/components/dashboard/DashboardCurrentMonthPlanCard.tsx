@@ -11,7 +11,7 @@ import { getJrwaDetails } from "../../utils/programJrwaUtils";
 import type { HealthPromotionTab, OzipzScheduleEvent, OzipzAction } from "../../types/ozipz.types";
 import { useModalStore } from "../../store/useModalStore";
 import { useOzipzDbStore } from "../../store/useOzipzDbStore";
-import { classifyScheduleEvent, linkedScheduleEventIds } from "../../utils/scheduleEventStatus";
+import type { EnrichedScheduleEvent } from "../../utils/scheduleExecutionUtils";
 
 const MONTH_NAMES_PL = [
   "Styczeń",
@@ -29,15 +29,15 @@ const MONTH_NAMES_PL = [
 ];
 
 interface DashboardCurrentMonthPlanCardProps {
-  scheduleEvents: OzipzScheduleEvent[];
-  actions?: OzipzAction[];
+  events: EnrichedScheduleEvent[];
   onNavigateTab: (tab: HealthPromotionTab) => void;
+  onOpenAction: (action: OzipzAction) => void;
 }
 
 export function DashboardCurrentMonthPlanCard({
-  scheduleEvents,
-  actions = [],
+  events,
   onNavigateTab,
+  onOpenAction,
 }: DashboardCurrentMonthPlanCardProps) {
   const programs = useOzipzDbStore((s) => s.programs);
   const dictionaryItems = useOzipzDbStore((s) => s.dictionaryItems);
@@ -85,15 +85,10 @@ export function DashboardCurrentMonthPlanCard({
     const monthStr = String(selectedMonth).padStart(2, "0");
     const prefix = `${selectedYear}-${monthStr}`;
 
-    return scheduleEvents
+    return events
       .filter((ev) => ev.eventDate.startsWith(prefix))
       .sort((a, b) => a.eventDate.localeCompare(b.eventDate));
-  }, [scheduleEvents, selectedMonth, selectedYear]);
-
-  const eventProgress = useMemo(() => {
-    const linkedIds = linkedScheduleEventIds(actions);
-    return new Map(monthEvents.map((ev) => [ev.id, classifyScheduleEvent(ev, linkedIds)]));
-  }, [monthEvents, actions]);
+  }, [events, selectedMonth, selectedYear]);
 
   // Statystyki realizacji dla wybranego miesiąca
   const stats = useMemo(() => {
@@ -104,16 +99,22 @@ export function DashboardCurrentMonthPlanCard({
     let postponed = 0;
 
     for (const ev of monthEvents) {
-      const progress = eventProgress.get(ev.id);
-      if (progress === "completed") completed++;
-      else if (progress === "in_progress") inProgress++;
-      else if (progress === "postponed") postponed++;
+      if (ev.effectiveStatus === "wykonane") completed++;
+      else if (ev.effectiveStatus === "w_trakcie") inProgress++;
+      else if (ev.effectiveStatus === "odroczone" || ev.effectiveStatus === "odwolane") postponed++;
       else planned++;
     }
 
     const percentage = total > 0 ? Math.round((completed / total) * 100) : 0;
     return { total, completed, inProgress, planned, postponed, percentage };
-  }, [monthEvents, eventProgress]);
+  }, [monthEvents]);
+
+  const now = new Date();
+  const isCurrentMonth = selectedMonth === now.getMonth() + 1 && selectedYear === now.getFullYear();
+  const showCurrentMonth = () => {
+    setSelectedMonth(now.getMonth() + 1);
+    setSelectedYear(now.getFullYear());
+  };
 
   const handlePrevMonth = () => {
     if (selectedMonth === 1) {
@@ -149,27 +150,33 @@ export function DashboardCurrentMonthPlanCard({
   };
 
   return (
-    <Card className="p-4 bg-card border border-border rounded-[3px] shadow-none space-y-3.5">
+    <Card className="p-3.5 bg-card border border-border rounded-[3px] shadow-none space-y-2.5">
       {/* Header with Month Navigation */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-border/60 pb-2.5">
-        <div className="flex items-center gap-2">
-          <Calendar className="size-4 text-primary" />
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-1.5">
+          <Calendar className="size-3.5 shrink-0 text-primary" />
           <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
-            Plan Pracy i Zadania na {MONTH_NAMES_PL[selectedMonth - 1]} {selectedYear}
+            Plan pracy
           </h3>
         </div>
 
-        <div className="flex items-center gap-1.5 self-end sm:self-center">
+        <div className="flex items-center flex-wrap gap-1">
+          {!isCurrentMonth && (
+            <Button variant="ghost" size="sm" onClick={showCurrentMonth} className="h-6 px-2 text-[11px] font-semibold rounded-[2px]">
+              Bieżący miesiąc
+            </Button>
+          )}
           <Button
             variant="ghost"
             size="sm"
             onClick={handlePrevMonth}
             className="h-6 w-6 p-0 rounded-[2px]"
             title="Poprzedni miesiąc"
+            aria-label="Poprzedni miesiąc"
           >
             <ChevronLeft className="size-3.5" />
           </Button>
-          <span className="text-xs font-mono font-bold text-foreground min-w-[90px] text-center bg-muted/40 px-2 py-0.5 rounded">
+          <span aria-live="polite" className="min-w-[116px] text-center text-xs font-bold text-foreground">
             {MONTH_NAMES_PL[selectedMonth - 1]} {selectedYear}
           </span>
           <Button
@@ -178,6 +185,7 @@ export function DashboardCurrentMonthPlanCard({
             onClick={handleNextMonth}
             className="h-6 w-6 p-0 rounded-[2px]"
             title="Następny miesiąc"
+            aria-label="Następny miesiąc"
           >
             <ChevronRight className="size-3.5" />
           </Button>
@@ -186,89 +194,77 @@ export function DashboardCurrentMonthPlanCard({
             variant="ghost"
             size="sm"
             onClick={() => onNavigateTab("harmonogram")}
-            className="h-6 text-[11px] text-primary hover:bg-primary/10 font-bold gap-0.5 px-2 ml-1 rounded-[2px]"
+            className="h-6 text-[11px] text-primary hover:bg-primary/10 font-bold gap-0.5 px-1.5 rounded-[2px]"
           >
-            Pełny Plan <ChevronRight className="size-3" />
+            Pełny plan <ChevronRight className="size-3" />
           </Button>
         </div>
       </div>
 
-      {/* Progress Bar & KPI Summary */}
-      <div className="p-3 bg-muted/20 border border-border/80 rounded-[3px] space-y-2">
-        <div className="flex items-center justify-between text-xs">
-          <div className="flex items-center gap-2">
-            <span className="font-bold text-foreground">Wykonanie planu miesięcznego:</span>
-            <span className="font-mono font-bold text-primary">
-              {stats.completed} z {stats.total} zadań
-            </span>
-          </div>
-          <span className="font-mono font-extrabold text-xs text-foreground">
-            {stats.percentage}%
+      {/* Wykonanie planu */}
+      {stats.total > 0 && <div className="space-y-1.5">
+        <div className="flex flex-wrap items-center justify-between gap-x-2 text-xs">
+          <span className="text-muted-foreground">
+            Wykonanie: <strong className="text-foreground">{stats.completed} z {stats.total} zadań</strong>
           </span>
+          <span className="font-mono font-bold tabular-nums text-foreground">{stats.percentage}%</span>
         </div>
 
-        {/* Progress Bar */}
-        <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
-          <div
-            className={`h-full transition-all duration-500 rounded-full ${
-              stats.percentage >= 100
-                ? "bg-emerald-500"
-                : stats.percentage >= 50
-                ? "bg-blue-500"
-                : "bg-amber-500"
-            }`}
-            style={{ width: `${Math.min(100, stats.percentage)}%` }}
-          />
+        <div
+          role="progressbar"
+          aria-label="Wykonanie planu miesiąca"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={stats.percentage}
+          className="h-1.5 w-full overflow-hidden rounded-full bg-muted"
+        >
+          <div className="h-full rounded-full bg-success transition-all duration-500" style={{ width: `${stats.percentage}%` }} />
         </div>
 
         {/* Status badges summary */}
-        <div className="flex items-center gap-3 pt-1 text-[11px] text-muted-foreground flex-wrap">
+        <div className="flex items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground flex-wrap">
           <span className="flex items-center gap-1">
-            <span className="size-2 rounded-full bg-emerald-500 inline-block" />
+            <span className="size-2 rounded-full bg-success inline-block" />
             Zrealizowane: <strong className="text-foreground">{stats.completed}</strong>
           </span>
           <span className="flex items-center gap-1">
-            <span className="size-2 rounded-full bg-blue-500 inline-block" />
+            <span className="size-2 rounded-full bg-info inline-block" />
             Do realizacji: <strong className="text-foreground">{stats.planned}</strong>
           </span>
           {stats.inProgress > 0 && (
             <span className="flex items-center gap-1">
-              <span className="size-2 rounded-full bg-amber-500 inline-block" />
+              <span className="size-2 rounded-full bg-warning inline-block" />
               W toku: <strong className="text-foreground">{stats.inProgress}</strong>
             </span>
           )}
           {stats.postponed > 0 && (
             <span className="flex items-center gap-1">
-              <span className="size-2 rounded-full bg-rose-500 inline-block" />
-              Odroczone / Zmiany: <strong className="text-foreground">{stats.postponed}</strong>
+              <span className="size-2 rounded-full bg-destructive inline-block" />
+              Odroczone lub odwołane: <strong className="text-foreground">{stats.postponed}</strong>
             </span>
           )}
         </div>
-      </div>
+      </div>}
 
       {/* Task List for Selected Month */}
-      <div className="space-y-2">
+      <div className="space-y-1.5">
         {monthEvents.length === 0 ? (
-          <div className="py-6 text-center text-xs text-muted-foreground italic border border-dashed border-border rounded-[3px]">
-            Brak zaplanowanych zadań w miesięcznym planie pracy na ten miesiąc.
+          <div className="py-6 text-center text-xs text-muted-foreground border border-dashed border-border rounded-[3px]">
+            Brak zadań w planie na ten miesiąc.
           </div>
         ) : (
           monthEvents.map((ev) => {
-            const progress = eventProgress.get(ev.id);
-            const isCompleted = progress === "completed";
-            const isPostponed = progress === "postponed";
-
             const jrwaInfo = getEventJrwaInfo(ev);
 
             return (
               <DashboardMonthEventItem
                 key={ev.id}
                 event={ev}
-                isCompleted={isCompleted}
-                isPostponed={isPostponed}
                 jrwaInfo={jrwaInfo}
                 onRegisterAction={handleRegisterActionForEvent}
-                onNavigateToActions={() => onNavigateTab("dzialania")}
+                onShowActions={() =>
+                  ev.matchedActions.length === 1 ? onOpenAction(ev.matchedActions[0]) : onNavigateTab("dzialania")
+                }
               />
             );
           })

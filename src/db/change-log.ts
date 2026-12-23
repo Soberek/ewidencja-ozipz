@@ -94,9 +94,9 @@ function auditTriggerSql({ name, columns, primaryKey }: AuditedTable): string[] 
   const newJson = rowJsonExpression(columns, "NEW");
   const pk = quote(primaryKey);
   return [
-    `CREATE TRIGGER audit_${name}_insert AFTER INSERT ON ${name} BEGIN ${insertLog("INSERT", `NEW.${pk}`, "NULL", newJson)} END`,
-    `CREATE TRIGGER audit_${name}_update AFTER UPDATE ON ${name} WHEN ${oldJson} IS NOT ${newJson} BEGIN ${insertLog("UPDATE", `NEW.${pk}`, oldJson, newJson)} END`,
-    `CREATE TRIGGER audit_${name}_delete AFTER DELETE ON ${name} BEGIN ${insertLog("DELETE", `OLD.${pk}`, oldJson, "NULL")} END`,
+    `CREATE TRIGGER IF NOT EXISTS audit_${name}_insert AFTER INSERT ON ${name} BEGIN ${insertLog("INSERT", `NEW.${pk}`, "NULL", newJson)} END`,
+    `CREATE TRIGGER IF NOT EXISTS audit_${name}_update AFTER UPDATE ON ${name} WHEN ${oldJson} IS NOT ${newJson} BEGIN ${insertLog("UPDATE", `NEW.${pk}`, oldJson, newJson)} END`,
+    `CREATE TRIGGER IF NOT EXISTS audit_${name}_delete AFTER DELETE ON ${name} BEGIN ${insertLog("DELETE", `OLD.${pk}`, oldJson, "NULL")} END`,
   ];
 }
 

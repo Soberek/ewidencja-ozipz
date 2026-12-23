@@ -1,3 +1,5 @@
+import { getActiveJrwaKindMap, isProgramAction } from "../../../utils/calculators/jrwaClassification";
+import { findActionForm } from "../../../utils/actionForms";
 import type { OzipzAction, OzipzProgram } from "../../../types/ozipz.types";
 import { getActionEzdState } from "../actionEzdStatus";
 import type { ActiveFilterItem } from "../list/ActionsFilterChips";
@@ -16,7 +18,7 @@ export interface ActionsFilterCriteria {
   quickFilterProgramOnly: boolean;
   materialsOnlyFilter: boolean; quickFilterPublications: boolean; hidePublications: boolean;
   selectedMunicipalities: string[]; selectedPrograms: string[];
-  selectedActivityTypes: string[]; selectedTopics: string[];
+  selectedActivityTypes: string[];
   educatorFilter: string; ezdFilter: string;
 }
 
@@ -34,9 +36,9 @@ function actionSearchText(a: OzipzAction): string {
 export function filterActionsList(actions: OzipzAction[], c: ActionsFilterCriteria): OzipzAction[] {
   const hasExplicitPub = c.quickFilterPublications ||
     c.selectedActivityTypes.some((t) => isPublicationActionType(t) || t.toLowerCase().includes("publikac"));
+  const kinds = c.quickFilterProgramOnly ? getActiveJrwaKindMap() : undefined;
   const query = c.search.trim().toLowerCase();
   const municipalities = new Set(c.selectedMunicipalities.map((m) => municipalityName(m).toLowerCase()));
-  const topics = new Set(c.selectedTopics.map((t) => t.toLowerCase()));
   const educator = c.educatorFilter.toLowerCase();
 
   return actions
@@ -44,10 +46,10 @@ export function filterActionsList(actions: OzipzAction[], c: ActionsFilterCriter
       // Aktywne = bez odwołanych i odroczonych.
       if (c.statusFilter === "aktywne" && !isActionCountedInReports(a)) return false;
       if (c.quickFilterEzd && getActionEzdState(a) !== "pending") return false;
-      if (c.quickFilterProgramOnly && !a.programId && !a.programName) return false;
+      if (kinds && !isProgramAction(a, kinds)) return false;
       if (c.materialsOnlyFilter && (Number(a.materialsDistributedCount) || 0) <= 0) return false;
-      if (c.quickFilterPublications && !isPublicationActionType(a.actionType)) return false;
-      if (c.hidePublications && !hasExplicitPub && isPublicationActionType(a.actionType)) return false;
+      if (c.quickFilterPublications && !isPublicationActionType(a)) return false;
+      if (c.hidePublications && !hasExplicitPub && isPublicationActionType(a)) return false;
       if (c.yearFilter && !(a.date || "").startsWith(`${c.yearFilter}-`)) return false;
 
       if (c.effectivePeriod) {
@@ -72,22 +74,24 @@ export function filterActionsList(actions: OzipzAction[], c: ActionsFilterCriter
 
       if (c.selectedActivityTypes.length > 0) {
         const actType = (a.actionType || "").toLowerCase();
+        const currentName = findActionForm(a)?.label.toLowerCase();
         const normType = normalizeActionType(a.actionType).toLowerCase();
         const matchType = c.selectedActivityTypes.some((t) => {
           const lt = t.toLowerCase();
           if (lt === "publikacje" || lt === "publikacje_wszystkie" || lt.includes("wszystkie publikacje") || lt.includes("publikacje (wszystkie")) {
-            return isPublicationActionType(a.actionType);
+            return isPublicationActionType(a);
           }
           const normFilter = normalizeActionType(t).toLowerCase();
-          return lt === actType || lt === normType || normFilter === normType || normFilter === actType;
+          return lt === actType || lt === currentName || lt === normType || normFilter === normType || normFilter === actType;
         });
         if (!matchType) return false;
       }
 
-      if (topics.size > 0 && !topics.has((a.topic || "").toLowerCase())) return false;
-
       if (educator && (a.leadEducator || "").toLowerCase() !== educator) return false;
-      if (c.ezdFilter !== "all" && a.ezdStatus !== c.ezdFilter) return false;
+      if (c.ezdFilter !== "all") {
+        const state = getActionEzdState(a);
+        if (c.ezdFilter === "w_ezd" ? state !== "registered" : c.ezdFilter === "do_ezd" ? state !== "pending" : a.ezdStatus !== c.ezdFilter) return false;
+      }
 
       if (query && !actionSearchText(a).includes(query)) return false;
       return true;
@@ -99,7 +103,7 @@ export interface FilterChipState {
   search: string; effectivePeriod: string; yearFilter: string;
   statusFilter: StatusFilter; publicationsMode: PublicationsMode;
   quickFilterEzd: boolean; quickFilterProgramOnly: boolean; materialsOnlyFilter: boolean;
-  selectedMunicipalities: string[]; selectedPrograms: string[]; selectedActivityTypes: string[]; selectedTopics: string[];
+  selectedMunicipalities: string[]; selectedPrograms: string[]; selectedActivityTypes: string[];
   educatorFilter: string; ezdFilter: string;
 }
 
@@ -112,7 +116,6 @@ export interface FilterChipSetters {
   setSelectedMunicipalities: React.Dispatch<React.SetStateAction<string[]>>;
   setSelectedPrograms: React.Dispatch<React.SetStateAction<string[]>>;
   setSelectedActivityTypes: React.Dispatch<React.SetStateAction<string[]>>;
-  setSelectedTopics: React.Dispatch<React.SetStateAction<string[]>>;
   setEducatorFilter: (val: string) => void; setEzdFilter: (val: string) => void;
 }
 
@@ -167,7 +170,6 @@ export function generateActiveFilterChips(
   f.selectedMunicipalities.forEach((m) => chips.push({ id: `muni-${m}`, label: "Gmina", value: m, onRemove: () => s.setSelectedMunicipalities((p) => p.filter((x) => x !== m)) }));
   f.selectedPrograms.forEach((p) => chips.push({ id: `prog-${p}`, label: "Program", value: p === "none" ? "Nieprogramowe (własne)" : programs.find((program) => program.id === p)?.name || p, onRemove: () => s.setSelectedPrograms((x) => x.filter((i) => i !== p)) }));
   f.selectedActivityTypes.forEach((a) => chips.push({ id: `act-${a}`, label: "Forma", value: a, onRemove: () => s.setSelectedActivityTypes((p) => p.filter((x) => x !== a)) }));
-  f.selectedTopics.forEach((t) => chips.push({ id: `top-${t}`, label: "Tematyka", value: t, onRemove: () => s.setSelectedTopics((p) => p.filter((x) => x !== t)) }));
   if (f.educatorFilter) chips.push({ id: "edu", label: "Edukator", value: f.educatorFilter, onRemove: () => s.setEducatorFilter("") });
   if (f.ezdFilter !== "all") chips.push({ id: "ezd", label: "Status EZD", value: EZD_LABELS[f.ezdFilter] || f.ezdFilter, onRemove: () => s.setEzdFilter("all") });
   return chips;

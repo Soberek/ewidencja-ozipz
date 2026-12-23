@@ -131,7 +131,7 @@ export function ActionTypeCell({ row, actionsById, linkedDistributionByActionId,
 export function ParticipantsCell({ row }: { row: OzipzAction }) {
   const odb = Number(row.participantsCount || 0);
   const mat = Number(row.materialsDistributedCount || 0);
-  const isPub = isPublicationActionType(row.actionType);
+  const isPub = isPublicationActionType(row);
 
   return (
     <div className="text-right font-mono">

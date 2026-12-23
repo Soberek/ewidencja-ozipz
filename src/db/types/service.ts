@@ -1,3 +1,4 @@
+import type { MonthClassifications } from "../../features/ozipz/utils/monthClassification";
 import type {
   OzipzAction,
   OzipzProgram,
@@ -53,6 +54,8 @@ export interface RegisterMappingSave {
 
 export interface IOzipzDatabaseService {
   getClosedMonths(): Promise<string[]>;
+  /** Klasyfikacja JRWA/GIS zapisana przy zamknięciu miesiąca. */
+  getMonthClassifications(): Promise<MonthClassifications>;
   setMonthClosed(monthKey: string, closed: boolean): Promise<void>;
   getActions(): Promise<OzipzAction[]>;
   addAction(action: Omit<OzipzAction, "id" | "createdAt" | "updatedAt">): Promise<OzipzAction>;

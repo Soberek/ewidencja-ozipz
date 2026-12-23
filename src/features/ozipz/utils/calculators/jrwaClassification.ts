@@ -1,6 +1,8 @@
 import type { OzipzAction, OzipzDictionaryItem } from "../../types/ozipz.types";
 import { useOzipzDbStore } from "../../store/useOzipzDbStore";
 
+import type { MonthClassification } from "../monthClassification";
+
 type JrwaKind = "PROGRAMOWE" | "NIEPROGRAMOWE";
 
 const isJrwaDictionaryItem = (item: OzipzDictionaryItem) =>
@@ -100,7 +102,8 @@ export function getActiveJrwaNamesMap(customNamesMap?: ReadonlyMap<string, strin
   return customNamesMap ?? buildJrwaInterventionNamesMap(getStoreJrwaItems());
 }
 
-const symbolPattern = (sym: string) => new RegExp(`(?:^|[^0-9])${sym.replace(/\./g, "\\.")}(?![0-9])`);
+/** Cały symbol w znaku sprawy: „966.1” nie pasuje do „966.14”. */
+export const jrwaSymbolPattern = (sym: string) => new RegExp(`(?:^|[^0-9])${sym.replace(/\./g, "\\.")}(?![0-9])`);
 
 /**
  * Wyciąga symbol JRWA z encji działania (np. "966.1", "966.14", "9011.1", "0442").
@@ -113,7 +116,7 @@ export function extractCleanJrwaSymbol(
 ): string | null {
   const customList = knownSymbols && knownSymbols.length > 0 ? knownSymbols : getStoreJrwaSymbols();
   const sorted = [...customList].sort((a, b) => b.length - a.length);
-  const findIn = (text: string) => sorted.find((sym) => symbolPattern(sym).test(text)) ?? null;
+  const findIn = (text: string) => sorted.find((sym) => jrwaSymbolPattern(sym).test(text)) ?? null;
 
   // 1. Znak sprawy JRWA (np. "OZiPZ.966.14.40.2026")
   if (action.jrwaSign && action.jrwaSign.trim()) {
@@ -147,8 +150,30 @@ export function extractCleanJrwaSymbol(
   return null;
 }
 
-/** Symbol wybranego programu z katalogu programów (po id, a gdy go brak – po dokładnej nazwie). */
+/** Klasyfikacja zapisana przy zamknięciu miesiąca działania; brak = miesiąc otwarty, obowiązują bieżące słowniki. */
+export function frozenClassification(action: Partial<OzipzAction>): MonthClassification | undefined {
+  if (!action.date) return undefined;
+  try {
+    return useOzipzDbStore.getState().monthClassifications?.[action.date.slice(0, 7)];
+  } catch {
+    return undefined;
+  }
+}
+
+function findProgramIdByName(name: string | undefined): string | undefined {
+  const wanted = name?.trim().toLowerCase();
+  if (!wanted) return undefined;
+  try {
+    return useOzipzDbStore.getState().programs?.find((p) => p.name?.trim().toLowerCase() === wanted)?.id;
+  } catch {
+    return undefined;
+  }
+}
+
+/** Symbol wybranego programu (po id, a gdy go brak – po dokładnej nazwie): z zamkniętego miesiąca albo z katalogu programów. */
 function getProgramJrwaSymbol(action: Partial<OzipzAction>): string | undefined {
+  const frozen = frozenClassification(action);
+  if (frozen) return frozen.programs[action.programId || findProgramIdByName(action.programName) || ""];
   if (action.programId) {
     const progSym = getStoreProgramJrwaSymbol(action.programId);
     if (progSym) return progSym;
@@ -168,6 +193,8 @@ export function resolveReportingJrwaSymbol(
   action: Partial<OzipzAction>,
   knownSymbols?: readonly string[]
 ): string | null {
+  const frozen = frozenClassification(action);
+  if (frozen) knownSymbols = Object.keys(frozen.symbols);
   const known = knownSymbols && knownSymbols.length > 0 ? knownSymbols : getStoreJrwaSymbols();
   const progSym = getProgramJrwaSymbol(action);
   if (progSym && known.includes(progSym)) return progSym;
@@ -191,7 +218,10 @@ export function isProgramAction(
   action: Partial<OzipzAction>,
   customKindMap?: ReadonlyMap<string, JrwaKind>
 ): boolean {
-  return getProgramKind(getProgramJrwaSymbol(action), customKindMap) === "PROGRAMOWE";
+  const symbol = getProgramJrwaSymbol(action);
+  const frozen = frozenClassification(action);
+  if (frozen) return Boolean(symbol) && frozen.symbols[symbol!]?.kind === "PROGRAMOWE";
+  return getProgramKind(symbol, customKindMap) === "PROGRAMOWE";
 }
 
 /**

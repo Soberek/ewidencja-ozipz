@@ -68,7 +68,7 @@ export function ActionEditorKancelariaCard({
               <Input
                 id="action-jrwa-sign"
                 type="text"
-                placeholder="np. OZiPZ.966.1.1.2026"
+                placeholder={`np. OZiPZ.966.1.1.${new Date().getFullYear()}`}
                 value={jrwaSign}
                 onChange={(e) => onJrwaSignChange?.(e.target.value)}
                 className={`${FIELD_INPUT} flex-1 font-mono`}
@@ -87,7 +87,7 @@ export function ActionEditorKancelariaCard({
           <Input
             id="action-izrz-sign"
             type="text"
-            placeholder={isLocked ? "Nie dotyczy" : "np. 91/2026"}
+            placeholder={isLocked ? "Nie dotyczy" : `np. 91/${new Date().getFullYear()}`}
             value={isLocked ? "" : izrzSign}
             onChange={(e) => onIzrzSignChange(e.target.value)}
             disabled={isLocked}

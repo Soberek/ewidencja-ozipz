@@ -5,18 +5,22 @@ import {
   formatActionIzrzNumber,
   formatActionInterventionType,
   formatActionPrzedmiot,
+  formatActionRegisterDate,
   formatActionRecipientCount,
 } from "../../../utils/registerPresentation";
+import { topicText } from "../../../utils/topicText";
 import { INFORMACJE_OFFICIAL_FOOTER } from "../../../utils/registerConfig";
 
 export interface InformationRegisterTableProps {
   actions: OzipzAction[];
   onActionClick: (action: OzipzAction) => void;
+  footer?: string;
 }
 
 export function InformationRegisterTable({
   actions,
   onActionClick,
+  footer = INFORMACJE_OFFICIAL_FOOTER,
 }: InformationRegisterTableProps) {
   const columns: ColumnDef<OzipzAction>[] = [
     {
@@ -25,8 +29,9 @@ export function InformationRegisterTable({
       width: "50px",
       align: "center",
       cell: ({ row }) => {
+        // Lista jest od najnowszych, a Lp. rośnie chronologicznie – jak na wydruku i w eksporcie.
         const index = actions.findIndex((a) => a.id === row.id);
-        return <span className="text-xs font-mono font-medium text-muted-foreground">{index + 1}</span>;
+        return <span className="text-xs font-mono font-medium text-muted-foreground">{actions.length - index}</span>;
       },
     },
     {
@@ -49,7 +54,7 @@ export function InformationRegisterTable({
       accessorKey: "date",
       cell: ({ row }) => (
         <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">
-          {row.date || "—"}
+          {formatActionRegisterDate(row) || "—"}
         </span>
       ),
     },
@@ -71,12 +76,12 @@ export function InformationRegisterTable({
             >
               {displaySubject}
             </span>
-            {row.topic && row.topic !== row.title && row.topic !== r.subject ? (
+            {topicText(row.topic) && topicText(row.topic) !== row.title && topicText(row.topic) !== r.subject ? (
               <span
                 className="text-[11px] text-muted-foreground line-clamp-1 truncate block"
-                title={row.topic}
+                title={topicText(row.topic)}
               >
-                {row.topic}
+                {topicText(row.topic)}
               </span>
             ) : null}
           </div>
@@ -160,15 +165,13 @@ export function InformationRegisterTable({
         defaultSortDirection="desc"
         entityLabel="wpisów rejestru informacji"
         totalCount={actions.length}
-        enableExport={true}
-        exportFileName="rejestr_dzialan_informacyjnych.csv"
         onRowClick={onActionClick}
         rowClassName={() => "hover:bg-muted/40 cursor-pointer transition-colors"}
       />
 
       {/* Oficjalna stopka WSSE Szczecin */}
       <div className="rounded border border-border/60 bg-muted/30 px-3 py-2 text-[11px] italic text-muted-foreground">
-        {INFORMACJE_OFFICIAL_FOOTER}
+        {footer}
       </div>
     </div>
   );

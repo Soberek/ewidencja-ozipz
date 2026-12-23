@@ -4,6 +4,7 @@
  */
 import type { OzipzAction, OzipzScheduleEvent, OzipzProgram } from "../types/ozipz.types";
 import { getYearNumber, safeParseDate } from "./dateUtils";
+import { isPublicationForm } from "./actionForms";
 import { isActionCountedInReports } from "./calculators/actionMetrics";
 
 export interface EnrichedScheduleEvent extends OzipzScheduleEvent {
@@ -68,6 +69,7 @@ function isMediaAction(action: OzipzAction): boolean {
   const type = (action.actionType || "").toLowerCase();
   const title = (action.title || "").toLowerCase();
   return (
+    isPublicationForm(action) ||
     type.includes("artykuł") ||
     type.includes("social") ||
     type.includes("media") ||

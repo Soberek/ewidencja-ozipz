@@ -2,7 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import { DashboardKpiBanner } from "./DashboardKpiBanner";
 import { DashboardRecentActionsCard } from "./DashboardRecentActionsCard";
-import type { OzipzAction } from "../../types/ozipz.types";
+import { enrichScheduleEvents } from "../../utils/scheduleExecutionUtils";
+import type { OzipzAction, OzipzScheduleEvent } from "../../types/ozipz.types";
 import { currentYearExecutedActions } from "../DashboardSection";
 
 describe("dashboard navigation", () => {
@@ -26,7 +27,6 @@ describe("dashboard navigation", () => {
         participations={[]}
         scheduleEvents={[]}
         recipients={{ total: 0, materialsCount: 0 }}
-        upcomingEventsCount={0}
         onNavigateTab={onNavigateTab}
       />
     );
@@ -43,8 +43,8 @@ describe("dashboard navigation", () => {
     }
   });
 
-  it("exposes recent actions as named buttons that navigate", () => {
-    const onNavigateTab = vi.fn();
+  it("exposes recent actions as named buttons that open the action", () => {
+    const onOpenAction = vi.fn();
     const action = {
       id: "action-1",
       title: "Prelekcja w szkole",
@@ -55,12 +55,32 @@ describe("dashboard navigation", () => {
       <DashboardRecentActionsCard
         actionsCount={1}
         recentActions={[action]}
-        onNavigateTab={onNavigateTab}
+        onNavigateTab={vi.fn()}
+        onOpenAction={onOpenAction}
         onOpenAddAction={vi.fn()}
       />
     );
 
-    fireEvent.click(screen.getByRole("button", { name: "Otwórz rejestr działań: Prelekcja w szkole" }));
-    expect(onNavigateTab).toHaveBeenCalledWith("dzialania");
+    fireEvent.click(screen.getByRole("button", { name: "Otwórz działanie: Prelekcja w szkole" }));
+    expect(onOpenAction).toHaveBeenCalledWith(action);
+  });
+
+  it("counts tasks matched to actions as done, the same way as the schedule module", () => {
+    const events = [
+      { id: "e1", title: "Szkolenie", eventDate: "2026-11-01", status: "zaplanowane", programId: "p1" },
+      { id: "e2", title: "Konkurs", eventDate: "2026-11-01", status: "zaplanowane", programId: "p2" },
+    ] as OzipzScheduleEvent[];
+    const actions = [{ id: "a1", title: "Spotkanie", date: "2026-11-12", status: "wykonane", programId: "p1" }] as OzipzAction[];
+    render(
+      <DashboardKpiBanner
+        actions={[]}
+        programs={[]}
+        participations={[]}
+        scheduleEvents={enrichScheduleEvents(events, actions)}
+        recipients={{ total: 0, materialsCount: 0 }}
+        onNavigateTab={vi.fn()}
+      />
+    );
+    expect(screen.getByText("1 z 2")).toBeDefined();
   });
 });

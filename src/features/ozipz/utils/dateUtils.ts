@@ -1,5 +1,5 @@
 import { parseISO, parse, isValid, format } from "date-fns";
-import { pl } from "date-fns/locale";
+import { pl } from "date-fns/locale/pl";
 
 /**
  * Zwraca bieżącą datę w lokalnej strefie czasowej w formacie YYYY-MM-DD.

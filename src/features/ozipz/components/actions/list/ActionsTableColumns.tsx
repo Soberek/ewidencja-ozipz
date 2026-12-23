@@ -133,7 +133,7 @@ export function createActionColumns(options: CreateActionColumnsOptions): Column
       id: "programName",
       header: "Nazwa programu",
       // Bez stałej szerokości: program bierze resztę miejsca, żeby tabela mieściła się bez przewijania w bok.
-      minWidth: "200px",
+      minWidth: "170px",
       accessorKey: "programName",
       sortable: true,
       sortFn: (a, b) => {
@@ -245,13 +245,13 @@ export function createActionColumns(options: CreateActionColumnsOptions): Column
     {
       id: "actions",
       header: "Akcje",
-      width: "110px",
-      minWidth: "105px",
-      headerClassName: "sticky right-0 z-10 bg-muted text-right pr-2",
-      className: "sticky right-0 z-10 bg-card group-hover:bg-muted text-right pr-2",
+      width: "92px",
+      minWidth: "92px",
+      headerClassName: "sticky right-0 z-10 bg-muted text-right",
+      className: "sticky right-0 z-10 bg-card group-hover:bg-muted text-right",
       cell: ({ row }) => {
         const isClosed = isMonthClosed(row.date, closedMonths);
-        const isPub = isPublicationActionType(row.actionType);
+        const isPub = isPublicationActionType(row);
         const isCancelled = isActionCancelled(row.status);
         const canGenerateIzrz = !isPub && !isCancelled;
 
@@ -268,6 +268,7 @@ export function createActionColumns(options: CreateActionColumnsOptions): Column
             onEdit={onEdit}
             onDuplicate={onDuplicate}
             onDelete={onDelete}
+            hasLinkedDistribution={linkedDistributionByActionId?.has(row.id)}
           />
         );
       },

@@ -1,4 +1,6 @@
 import type { OzipzAction, OzipzDictionaryItem, OzipzProgram, OzipzPublication } from "../../../types/ozipz.types";
+import { formLabelForKind } from "../../../utils/actionForms";
+import type { FormKind } from "../../../utils/formKinds";
 import { PUBLICATION_DEFAULTS } from "../../../constants";
 import type { ImportSourceId } from "../sources/importTypes";
 import type { EvaluatedRow, ImportRow } from "./importRows";
@@ -12,7 +14,7 @@ export const DEFAULT_PUBLICATION_AUTHOR = "OZiPZ PSSE Myślibórz";
 export const IMPORT_SOURCE_CONFIG: Record<ImportSourceId, {
   label: string;
   channel: string;
-  actionType: string;
+  formKind: FormKind;
   facilityName: string;
   publicationNote: string;
   actionNote: string;
@@ -20,7 +22,7 @@ export const IMPORT_SOURCE_CONFIG: Record<ImportSourceId, {
   gov: {
     label: "strona PSSE Myślibórz (gov.pl)",
     channel: "Strona www PSSE Myślibórz (gov.pl)",
-    actionType: "Publikacja media (Strona)",
+    formKind: "publikacja_strona",
     facilityName: PUBLICATION_DEFAULTS.facilityName,
     publicationNote: "Własna publikacja ze strony PSSE Myślibórz",
     actionNote: "Automatyczny import publikacji ze strony www (bez znaku EZD).",
@@ -28,7 +30,7 @@ export const IMPORT_SOURCE_CONFIG: Record<ImportSourceId, {
   x: {
     label: "profil X @PSSEMysliborz",
     channel: "Profil X (@PSSEMysliborz)",
-    actionType: "Publikacja media (Portal X)",
+    formKind: "publikacja_x",
     facilityName: "Portal X (@PSSEMysliborz)",
     publicationNote: "Wpis na portalu X (Twitter)",
     actionNote: "Automatycznie utworzone działanie dla publikacji na portalu X (bez znaku EZD).",
@@ -65,7 +67,7 @@ export function buildImportPayloads(
     },
     action: {
       title,
-      actionType: config.actionType,
+      actionType: formLabelForKind(config.formKind),
       date: row.date,
       facilityName: config.facilityName,
       municipality: PUBLICATION_DEFAULTS.municipality,

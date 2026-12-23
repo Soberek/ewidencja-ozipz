@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { toast } from "sonner";
 import { AlertCircle, Copy, FileEdit } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { copyTextToClipboard } from "../../../utils/emailUtils";
 
 interface GisReportListItemProps {
   label: string;
@@ -14,12 +15,8 @@ interface GisReportListItemProps {
 }
 
 export async function copyGisValue(label: string, value: string): Promise<void> {
-  try {
-    await navigator.clipboard.writeText(value);
-    toast.success(`Skopiowano: ${label}`);
-  } catch {
-    toast.error("Nie udało się skopiować do schowka");
-  }
+  if (await copyTextToClipboard(value)) toast.success(`Skopiowano: ${label}`);
+  else toast.error("Nie udało się skopiować do schowka");
 }
 
 export function GisReportListItem({

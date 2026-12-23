@@ -20,12 +20,15 @@ import { ScheduleTableView } from "./components/ScheduleTableView";
 import { useKeyboardShortcuts } from "../../hooks/useKeyboardShortcuts";
 import { getTodayIsoDate, safeParseDate } from "../../utils/dateUtils";
 import { POLISH_MONTHS_NOMINATIVE } from "../../utils/adnotacjaUtils";
-import { addYears } from "date-fns";
+import { addYears, endOfMonth, isLastDayOfMonth } from "date-fns";
 import { useKpiVisibility } from "@/hooks/usePersistentToggle";
 
 function shiftDate(value: string, yearOffset: number): string | undefined {
   const date = safeParseDate(value);
-  return date ? getTodayIsoDate(addYears(date, yearOffset)) : undefined;
+  if (!date) return undefined;
+  const shifted = addYears(date, yearOffset);
+  // Koniec miesiąca zostaje końcem miesiąca (28.02.2027 → 29.02.2028).
+  return getTodayIsoDate(isLastDayOfMonth(date) ? endOfMonth(shifted) : shifted);
 }
 
 function copyKey(event: Pick<OzipzScheduleEvent, "eventDate" | "title" | "location" | "programId" | "responsiblePerson">): string {
@@ -236,7 +239,9 @@ export function ScheduleSection(props: ScheduleSectionProps) {
           onDelete={onDelete}
           onOpenAdd={onOpenAdd}
           onClearFilters={handleClearFilters}
-          isFiltered={!!search.trim() || selectedYear !== currentYear || selectedMonth !== null || filterType !== "all"}
+          year={selectedYear}
+          onCopyPlan={scheduleEvents.some((event) => getEventYear(event) === selectedYear - 1) ? () => setIsCopyPlanOpen(true) : undefined}
+          isFiltered={!!search.trim() || (selectedYear !== currentYear && scheduleEvents.some((event) => getEventYear(event) === selectedYear)) || selectedMonth !== null || filterType !== "all"}
         />
       )}
 

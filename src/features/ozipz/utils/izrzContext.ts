@@ -104,9 +104,9 @@ export function resolveIzrzContext(clicked: OzipzAction, sources: IzrzSources): 
 
   // Wspólny numer IZRZ dla zajęć i dystrybucji: dokument opisuje zajęcia, dystrybucja daje materiały.
   const substantive = group
-    .filter((a) => !isDistributionActionType(a.actionType))
+    .filter((a) => !isDistributionActionType(a))
     .sort((a, b) => (Number(b.participantsCount) || 0) - (Number(a.participantsCount) || 0));
-  const action = isDistributionActionType(anchor.actionType) && substantive.length > 0 ? substantive[0] : anchor;
+  const action = isDistributionActionType(anchor) && substantive.length > 0 ? substantive[0] : anchor;
   const relatedActions = group.filter((a) => a.id !== action.id);
 
   return {

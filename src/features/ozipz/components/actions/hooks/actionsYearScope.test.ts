@@ -17,7 +17,7 @@ const actions = [action("a1", "2025-09-15", 5), action("a2", "2026-09-10", 20), 
 const baseCriteria = {
   search: "", effectivePeriod: "", statusFilter: "wszystkie" as const, quickFilterEzd: false,
   quickFilterProgramOnly: false, materialsOnlyFilter: false, quickFilterPublications: false,
-  hidePublications: false, selectedMunicipalities: [], selectedPrograms: [], selectedActivityTypes: [], selectedTopics: [],
+  hidePublications: false, selectedMunicipalities: [], selectedPrograms: [], selectedActivityTypes: [],
   educatorFilter: "", ezdFilter: "all",
 };
 
@@ -45,7 +45,7 @@ describe("Filtr roku w rejestrze działań", () => {
     const state: FilterChipState = {
       search: "", effectivePeriod: "10", yearFilter: "2026", statusFilter: "aktywne", publicationsMode: "ukryte",
       quickFilterEzd: false, quickFilterProgramOnly: false, materialsOnlyFilter: false,
-      selectedMunicipalities: [], selectedPrograms: [], selectedActivityTypes: [], selectedTopics: [], educatorFilter: "", ezdFilter: "all",
+      selectedMunicipalities: [], selectedPrograms: [], selectedActivityTypes: [], educatorFilter: "", ezdFilter: "all",
     };
     const setYearFilter = vi.fn();
     const setSelectedMonth = vi.fn();

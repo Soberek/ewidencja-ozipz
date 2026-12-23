@@ -117,7 +117,29 @@ export function collectDeadlines({ letters, scheduleEvents, actions, programs, c
 
   const dayOfMonth = Number(today.slice(8, 10));
   const lastMonth = previousMonthKey(today);
-  if (dayOfMonth >= CLOSE_MONTH_REMINDER_DAY && !closedMonths.includes(lastMonth) && actions.some((action) => action.date.startsWith(lastMonth))) {
+
+  // Rok po zakończeniu: jeden wpis na rok, w którym zostało kilka otwartych miesięcy z działaniami.
+  const unclosedYears = new Set<string>();
+  const openMonths = [...new Set(actions.map((action) => action.date.slice(0, 7)))].filter((month) => /^\d{4}-\d{2}$/.test(month) && !closedMonths.includes(month));
+  for (const year of [...new Set(openMonths.map((month) => month.slice(0, 4)))].filter((value) => value < today.slice(0, 4))) {
+    const months = openMonths.filter((month) => month.startsWith(year)).sort();
+    const dueDate = `${Number(year) + 1}-01-${String(CLOSE_MONTH_REMINDER_DAY).padStart(2, "0")}`;
+    const daysLeft = daysBetween(today, dueDate);
+    if (months.length < 2 || daysLeft > 0) continue;
+    unclosedYears.add(year);
+    items.push({
+      key: `close-${year}`,
+      kind: "closeMonth",
+      title: `Zamknij rok ${year}`,
+      detail: `Otwarte miesiące: ${months.map((month) => month.slice(5)).join(", ")} · zamknij przed zmianami w słownikach, aby sprawozdania za ${year} się nie zmieniły`,
+      dueDate,
+      daysLeft,
+      severity: severityFor(daysLeft),
+      path: `/dzialania?miesiace=${year}`,
+    });
+  }
+
+  if (!unclosedYears.has(lastMonth.slice(0, 4)) && dayOfMonth >= CLOSE_MONTH_REMINDER_DAY && !closedMonths.includes(lastMonth) && actions.some((action) => action.date.startsWith(lastMonth))) {
     const [year, month] = lastMonth.split("-");
     items.push({
       key: `close-${lastMonth}`,
@@ -127,9 +149,11 @@ export function collectDeadlines({ letters, scheduleEvents, actions, programs, c
       dueDate: `${today.slice(0, 7)}-${String(CLOSE_MONTH_REMINDER_DAY).padStart(2, "0")}`,
       daysLeft: CLOSE_MONTH_REMINDER_DAY - dayOfMonth,
       severity: dayOfMonth > CLOSE_MONTH_REMINDER_DAY ? "overdue" : "today",
-      path: "/dzialania",
+      path: `/dzialania?miesiace=${year}`,
     });
   }
 
-  return items.sort((left, right) => left.daysLeft - right.daysLeft || left.title.localeCompare(right.title, "pl"));
+  // Zamknięcie roku zawsze na górze: przy wielu zaległościach zniknęłoby poza widoczną częścią listy.
+  const pinned = (item: DeadlineItem) => (/^close-\d{4}$/.test(item.key) ? 0 : 1);
+  return items.sort((left, right) => pinned(left) - pinned(right) || left.daysLeft - right.daysLeft || left.title.localeCompare(right.title, "pl"));
 }

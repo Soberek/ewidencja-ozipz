@@ -1,10 +1,7 @@
 import type { OzipzAction, OzipzSchoolParticipation } from "../types/ozipz.types";
 import { isActionCountedInReports } from "./calculators/actionMetrics";
-import { resolveActivityFormLabel } from "./actionFormUtils";
+import { isLectureForm } from "./actionForms";
 import { schoolYearDateRange } from "./participationUtils";
-
-/** Formy działań (po normalizacji słownikowej), które są prelekcją dla szkoły. */
-const LECTURE_FORMS = new Set(["Prelekcja (warsztat)", "Wykład"]);
 
 /** Prelekcje z rejestru działań pogrupowane po programie i placówce. */
 export type LectureIndex = ReadonlyMap<string, OzipzAction[]>;
@@ -14,10 +11,6 @@ const byFacilityId = (programId: string, facilityId: string) => `${programId}|id
 const byFacilityName = (programId: string, name: string, municipality: string) =>
   `${programId}|name:${normalize(name)}|${normalize(municipality)}`;
 
-function isLectureAction(action: OzipzAction): boolean {
-  return LECTURE_FORMS.has(resolveActivityFormLabel(action));
-}
-
 /**
  * Indeks prelekcji z rejestru: działanie programu w placówce w formie prelekcji/wykładu, bez odwołanych i odroczonych.
  * Działanie bez powiązania z bazą placówek dopasowuje się po nazwie placówki i gminie.
@@ -25,7 +18,7 @@ function isLectureAction(action: OzipzAction): boolean {
 export function buildLectureIndex(actions: OzipzAction[]): LectureIndex {
   const index = new Map<string, OzipzAction[]>();
   for (const action of actions) {
-    if (!action.programId || !isActionCountedInReports(action) || !isLectureAction(action)) continue;
+    if (!action.programId || !isActionCountedInReports(action) || !isLectureForm(action)) continue;
     const key = action.facilityId?.trim()
       ? byFacilityId(action.programId, action.facilityId.trim())
       : byFacilityName(action.programId, action.facilityName, action.municipality);

@@ -1,3 +1,4 @@
+import { isFormKind } from "../features/ozipz/utils/formKinds";
 import { parseRow } from "./parse-row";
 import {
   ActionSchema,
@@ -63,6 +64,7 @@ export const Mappers = {
       programName: row.program_name || undefined,
       topic: row.topic,
       audienceGroup: row.audience_group,
+      actionTypeId: row.action_type_id || undefined,
       recipientGroupIds: parseIdList(row.recipient_group_ids),
       campaignId: row.campaign_id || undefined,
       campaignName: row.campaign_name || undefined,
@@ -306,6 +308,7 @@ export const Mappers = {
       postalCode: row.postal_code || undefined,
       kind: (row.kind === "PROGRAMOWE" || row.kind === "NIEPROGRAMOWE") ? row.kind : undefined,
       gisCategory: GisCategorySchema.safeParse(row.gis_category).data,
+      formKind: isFormKind(row.form_kind) ? row.form_kind : undefined,
       isSystem: Boolean(row.is_system),
       createdAt: row.created_at,
       updatedAt: row.updated_at,

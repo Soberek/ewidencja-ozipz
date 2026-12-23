@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Bookmark, Copy, Check } from "lucide-react";
 import { toast } from "sonner";
+import { copyTextToClipboard } from "../../../utils/emailUtils";
 import { Input } from "@/components/ui/input";
 import type { OzipzDictionaryItem } from "../../../types/ozipz.types";
 import { JRWA_CLASSES_DEFINITIONS } from "../../../constants";
@@ -36,10 +37,11 @@ export function JrwaSignGeneratorCard({
 }: JrwaSignGeneratorCardProps) {
   const [copied, setCopied] = useState(false);
 
-  const handleCopySign = () => {
+  const handleCopySign = async () => {
     if (!fullCaseSign) return;
-    if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(fullCaseSign);
+    if (!(await copyTextToClipboard(fullCaseSign))) {
+      toast.error("Nie udało się skopiować znaku");
+      return;
     }
     setCopied(true);
     toast.success(`Skopiowano znak: ${fullCaseSign}`);

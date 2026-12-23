@@ -1,4 +1,6 @@
 import type { OzipzAction, OzipzDictionaryItem, OzipzStaff, OzipzDistribution } from "../../../types/ozipz.types";
+import { isActionCountedInReports } from "../../../utils/calculators/actionMetrics";
+import { isDistributionForm, isPublicationForm, type ActionFormRef } from "../../../utils/actionForms";
 import type { ActionFormInput, ActionDistributedMaterialItem } from "./editor.types";
 
 export function localActionDate(date = new Date()): string {
@@ -80,29 +82,10 @@ export function mapActionToFormValues(
   };
 }
 
-export function isPublicationActionType(actionType?: string | null): boolean {
-  if (!actionType) return false;
-  const lower = actionType.trim().toLowerCase();
-  return (
-    lower.includes("publikacja") ||
-    lower.includes("portal x") ||
-    lower.includes("facebook") ||
-    lower.includes("twitter") ||
-    lower.includes("strona") ||
-    lower.includes("gov.pl") ||
-    lower.startsWith("publikacja_") ||
-    lower.includes("artykuł / post") ||
-    lower.includes("social medi")
-  );
-}
+export const isPublicationActionType = isPublicationForm;
+export const isDistributionActionType = isDistributionForm;
 
-export function isDistributionActionType(actionType?: string | null): boolean {
-  if (!actionType) return false;
-  const lower = actionType.trim().toLowerCase();
-  return lower.includes("dystrybucja");
-}
-
-export function isNoJrwaActionType(actionType?: string | null): boolean {
+export function isNoJrwaActionType(actionType: ActionFormRef): boolean {
   return isPublicationActionType(actionType) || isDistributionActionType(actionType);
 }
 
@@ -127,14 +110,11 @@ export const ACTION_TYPE_CODE_TO_LABEL: Record<string, string> = {
   wywiad_media: "Wywiad do mediów",
 };
 
+/** Zamienia dokładny kod („prelekcja”) na nazwę; nazwy ze słownika, np. „Prelekcja”, zostają bez zmian. */
 export function normalizeActionType(val?: string | null): string {
   if (!val) return "Działanie edukacyjne";
   const trimmed = val.trim();
-  const lower = trimmed.toLowerCase();
-  if (ACTION_TYPE_CODE_TO_LABEL[lower]) {
-    return ACTION_TYPE_CODE_TO_LABEL[lower];
-  }
-  return trimmed;
+  return ACTION_TYPE_CODE_TO_LABEL[trimmed] ?? trimmed;
 }
 
 /**
@@ -181,8 +161,9 @@ export function duplicateActionDraft(
     numberOfActions: source.numberOfActions || 1,
     leadEducator: source.leadEducator || "",
     notes: source.notes,
-    status: source.status || "wykonane",
-    ezdStatus: isNoJrwaActionType(source.actionType) ? "nie_dotyczy" : "",
+    // Kopia odwołanego lub odroczonego działania to nowe działanie, a nie kolejne odwołane.
+    status: source.status && isActionCountedInReports({ status: source.status }) ? source.status : "wykonane",
+    ezdStatus: isNoJrwaActionType(source) ? "nie_dotyczy" : "",
     // Pola unikalne dla pojedynczego wpisu celowo pomijamy (będą wygenerowane na nowo przy zapisie):
     jrwaCaseId: undefined,
     jrwaSign: undefined,

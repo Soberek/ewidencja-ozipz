@@ -135,6 +135,8 @@ function DataTableRowInner<T>({
                 "align-middle",
                 col.align === "center" && "text-center",
                 col.align === "right" && "text-right",
+                // Przyciski wiersza zostają widoczne, gdy tabela jest szersza niż ekran.
+                col.id === "actions" && "sticky right-0 z-10 border-l border-border/60 bg-card group-hover:bg-muted",
                 col.className
               )}
             >

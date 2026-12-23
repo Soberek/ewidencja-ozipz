@@ -17,7 +17,7 @@ export class FallbackProgramsRepository implements IProgramsRepository {
   async getPrograms(): Promise<OzipzProgram[]> {
     const raw = loadFromStorage<OzipzProgram[]>("programs", []);
     return raw.map((p) => {
-      if (p.id === "sprawozdawczosc-statystyczna" || p.name.toLowerCase().includes("sprawozdawczość")) {
+      if (!p.jrwaSymbol && (p.id === "sprawozdawczosc-statystyczna" || p.name.toLowerCase().includes("sprawozdawczość"))) {
         return { ...p, jrwaSymbol: "0442" };
       }
       return p;

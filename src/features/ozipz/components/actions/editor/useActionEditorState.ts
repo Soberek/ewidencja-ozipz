@@ -11,6 +11,7 @@ import { formatAudienceString, parseAudienceGroups } from "./audienceUtils";
 import {
   RECIPIENT_GROUP_TYPE,
   audienceRecipientGroupIds,
+  recipientGroupUsage,
   duplicatedAudienceNames,
   linkAudienceGroups,
   unlinkedAudienceNames,
@@ -42,7 +43,8 @@ import {
 } from "./actionEditorSubmitUtils";
 import { useActionEditorDraft } from "./useActionEditorDraft";
 import type { ActionDraft } from "./actionDraft";
-import { buildLinkedDistribution, DEFAULT_DISTRIBUTION_ACTION_TYPE } from "../../../utils/linkedDistribution";
+import { formLabelForKind } from "../../../utils/actionForms";
+import { buildLinkedDistribution } from "../../../utils/linkedDistribution";
 
 const DUPLICATE_CONFIRM_DELAY_MS = 800;
 
@@ -88,6 +90,7 @@ export function useActionEditorState({
     () => dictionaryItems.filter((d) => d.dictType === RECIPIENT_GROUP_TYPE),
     [dictionaryItems]
   );
+  const groupUsage = useMemo(() => recipientGroupUsage(actions), [actions]);
   const recipientGroupDictRef = useRef(recipientGroupDict); recipientGroupDictRef.current = recipientGroupDict;
   const linkGroups = (groups: AudienceGroupBlock[]) => linkAudienceGroups(groups, recipientGroupDictRef.current);
   // Odbiorcy z wartością spoza słownika: starszy, nieruszany zapis zostaje, nowy wpis wymaga wyboru ze słownika.
@@ -124,8 +127,7 @@ export function useActionEditorState({
   const isPublication = useMemo(() => isPublicationActionType(actionType), [actionType]);
   const isDistribution = useMemo(() => isDistributionActionType(actionType), [actionType]);
   const isNoJrwa = useMemo(() => isNoJrwaActionType(actionType), [actionType]);
-  const distributionActionType = activityTypeDict.find((d) => isDistributionActionType(d.label))?.label
-    ?? DEFAULT_DISTRIBUTION_ACTION_TYPE;
+  const distributionActionType = formLabelForKind("dystrybucja", activityTypeDict);
   // Wpisy zapisane razem: dystrybucja tego działania albo działanie, z którym zapisano tę dystrybucję.
   const linkedDistribution = editingAction?.id ? actions.find((a) => a.linkedActionId === editingAction.id) : undefined;
   const linkedParentAction = editingAction?.linkedActionId ? actions.find((a) => a.id === editingAction.linkedActionId) : undefined;
@@ -243,7 +245,7 @@ export function useActionEditorState({
   useEffect(() => {
     if (actionKey !== prevActionIdRef.current) {
       prevActionIdRef.current = actionKey;
-      wasPublicationRef.current = isPublicationActionType(editingAction?.actionType);
+      wasPublicationRef.current = isPublicationActionType(editingAction);
       duplicateWarningRef.current = null;
       const initialMaterials = editingAction ? resolveActionInitialMaterials(editingAction, distributionsRef.current) : [];
       // Istniejący wpis, który już miał materiały, zostaje jak był, dopóki użytkownik sam nie włączy dystrybucji.
@@ -435,7 +437,7 @@ export function useActionEditorState({
     handleProgramSelect: jrwa.handleProgramSelect, handleJrwaSymbolChange: jrwa.handleJrwaSymbolChange,
     handleProgramOrJrwaSelect: jrwa.handleProgramOrJrwaSelect, setQuickDate: jrwa.setQuickDate, handleDateChange: jrwa.handleDateChange,
     handleGenerateJrwaSign: jrwa.handleGenerateJrwaSign, handleJrwaSignChange: jrwa.handleJrwaSignChange,
-    audienceUntouched, recipientGroupDict, missingFields, saveWarnings, pendingDraft: draft.pendingDraft, restoreDraft: draft.restoreDraft,
+    audienceUntouched, recipientGroupDict, recipientGroupUsage: groupUsage, missingFields, saveWarnings, pendingDraft: draft.pendingDraft, restoreDraft: draft.restoreDraft,
     dismissDraft: draft.dismissDraft, hasUnsavedContent: draft.hasUnsavedContent, discardDraft: draft.discardDraft,
     onSubmit: (data: ActionFormOutput) => onSubmit(data),
     onSaveAndAddSimilar: form.handleSubmit((data) => onSubmit(data, true)), ...audience,

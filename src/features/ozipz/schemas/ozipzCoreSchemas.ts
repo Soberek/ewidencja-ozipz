@@ -1,3 +1,4 @@
+import { FORM_KIND_IDS } from "../utils/formKinds";
 import { z } from "zod";
 import { JRWA_DEFAULT_SECTION } from "../constants";
 import { isValidOzipzDate } from "../utils/dateUtils";
@@ -41,7 +42,10 @@ export const OzipzAudienceGroupSchema = z.string().min(1, "Grupa odbiorców jest
 export const ActionSchema = z.object({
   id: z.string(),
   title: z.string().min(2, "Tytuł działania musi mieć co najmniej 2 znaki"),
+  /** Nazwa formy (kopia ze słownika; w zamkniętym miesiącu z chwili zamknięcia). */
   actionType: OzipzActionTypeSchema,
+  /** Pozycja słownika form (`activityType`), z której wynika rodzaj formy w sprawozdaniach. */
+  actionTypeId: z.string().optional(),
   date: requiredDate("Data działania jest wymagana"),
   facilityId: z.string().optional(),
   facilityName: z.string().min(1, "Nazwa placówki jest wymagana"),
@@ -257,6 +261,8 @@ export const DictionaryItemSchema = z.object({
   postalCode: z.string().optional(),
   kind: z.enum(["PROGRAMOWE", "NIEPROGRAMOWE"]).optional().nullable().or(z.literal("").transform(() => undefined)),
   gisCategory: GisCategorySchema.optional().nullable().or(z.literal("").transform(() => undefined)),
+  /** Rodzaj formy działania (tylko słownik `activityType`) – decyduje o zaliczeniu w sprawozdaniach. */
+  formKind: z.enum(FORM_KIND_IDS).optional().nullable().or(z.literal("").transform(() => undefined)),
   isSystem: z.boolean().default(false),
   createdAt: z.string(),
   updatedAt: z.string(),

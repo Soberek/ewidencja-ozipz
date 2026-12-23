@@ -6,9 +6,11 @@ import type {
   OzipzFacility,
   OzipzJrwaCase,
   OzipzMaterial,
+  OzipzProgram,
   OzipzScan,
   OzipzScheduleEvent,
   OzipzStaff,
+  OzipzTemplate,
 } from "../types/ozipz.types";
 import { municipalityName } from "./facilityUtils";
 
@@ -30,6 +32,8 @@ export interface DictionaryUsageData {
   staff?: OzipzStaff[];
   contacts?: OzipzContact[];
   scans?: OzipzScan[];
+  programs?: OzipzProgram[];
+  templates?: OzipzTemplate[];
 }
 
 interface UsageSource {
@@ -37,18 +41,19 @@ interface UsageSource {
   module: string;
   /** Ścieżka modułu w aplikacji. */
   route: string;
-  /** Wartości słownikowe zapisane w pojedynczym rekordzie. */
+  /** Wartości słownikowe zapisane w pojedynczym rekordzie; nazwa widoczna dla użytkownika na końcu. */
   collect: (data: DictionaryUsageData) => Array<Array<string | undefined | null>>;
 }
 
 const DICTIONARY_USAGE_SOURCES: Record<string, UsageSource[]> = {
   activityType: [
-    { module: "Działania", route: "/dzialania", collect: (d) => (d.actions ?? []).map((a) => [a.actionType]) },
+    { module: "Działania", route: "/dzialania", collect: (d) => (d.actions ?? []).map((a) => [a.actionTypeId, a.actionType]) },
     {
       module: "Harmonogram",
       route: "/harmonogram",
       collect: (d) => (d.scheduleEvents ?? []).map((e) => [e.activityTypeCode, e.activityTypeName]),
     },
+    { module: "Szablony zadań", route: "/opisy-zadan", collect: (d) => (d.templates ?? []).map((t) => [t.actionType]) },
   ],
   recipientGroup: [
     // Działanie wskazuje pozycje słownika po identyfikatorze (recipientGroupIds); opis tekstowy to starszy zapis.
@@ -59,6 +64,14 @@ const DICTIONARY_USAGE_SOURCES: Record<string, UsageSource[]> = {
     },
     { module: "Harmonogram", route: "/harmonogram", collect: (d) => (d.scheduleEvents ?? []).map((e) => [e.recipientGroup]) },
     { module: "Materiały", route: "/materialy", collect: (d) => (d.materials ?? []).map((m) => [m.targetAudience]) },
+    {
+      module: "Szablony zadań",
+      route: "/opisy-zadan",
+      collect: (d) => (d.templates ?? []).map((t) => [
+        t.defaultAudience,
+        ...(t.actionDefaults?.audienceGroups ?? []).flatMap((group) => group.items.map((item) => item.name)),
+      ]),
+    },
   ],
   campaign: [
     {
@@ -71,6 +84,7 @@ const DICTIONARY_USAGE_SOURCES: Record<string, UsageSource[]> = {
       route: "/harmonogram",
       collect: (d) => (d.scheduleEvents ?? []).map((e) => [e.campaignId, e.campaignName]),
     },
+    { module: "Szablony zadań", route: "/opisy-zadan", collect: (d) => (d.templates ?? []).map((t) => [t.actionDefaults?.campaignId]) },
   ],
   annotationReason: [
     {
@@ -86,6 +100,7 @@ const DICTIONARY_USAGE_SOURCES: Record<string, UsageSource[]> = {
     { module: "Placówki", route: "/lokalizacje", collect: (d) => (d.facilities ?? []).map((f) => [f.municipality]) },
     { module: "Działania", route: "/dzialania", collect: (d) => (d.actions ?? []).map((a) => [a.municipality]) },
     { module: "Kontakty", route: "/kontakty", collect: (d) => (d.contacts ?? []).map((c) => [c.municipality]) },
+    { module: "Rozdzielniki", route: "/rozdzielniki", collect: (d) => (d.distributions ?? []).map((r) => [r.municipality]) },
   ],
   materialType: [
     { module: "Materiały", route: "/materialy", collect: (d) => (d.materials ?? []).map((m) => [m.materialType]) },
@@ -95,6 +110,8 @@ const DICTIONARY_USAGE_SOURCES: Record<string, UsageSource[]> = {
     { module: "Działania", route: "/dzialania", collect: (d) => (d.actions ?? []).map((a) => [a.jrwaSign]) },
     { module: "Harmonogram", route: "/harmonogram", collect: (d) => (d.scheduleEvents ?? []).map((e) => [e.jrwa]) },
     { module: "Sprawy JRWA", route: "/znaki", collect: (d) => (d.jrwaCases ?? []).map((c) => [c.jrwaSymbol]) },
+    { module: "Programy", route: "/programy", collect: (d) => (d.programs ?? []).map((p) => [p.jrwaSymbol]) },
+    { module: "Szablony zadań", route: "/opisy-zadan", collect: (d) => (d.templates ?? []).map((t) => [t.actionDefaults?.jrwaSymbol]) },
   ],
   staffRole: [{ module: "Kadra", route: "/osoby", collect: (d) => (d.staff ?? []).map((s) => [s.role]) }],
   contactPosition: [
@@ -125,6 +142,48 @@ export type DictionaryUsageIndex = Map<string, DictionaryItemUsage>;
 export const normalizeDictionaryValue = (value: string | undefined | null): string =>
   (value ?? "").trim().toLocaleLowerCase("pl");
 
+/** Funkcja rozpoznająca pozycję słownika po wartości zapisanej w rekordzie. */
+function createValueResolver(dictType: string, typeItems: OzipzDictionaryItem[]) {
+  // Etykieta ma pierwszeństwo przed kodem tylko wtedy, gdy kod nie koliduje z inną pozycją.
+  const lookup = new Map<string, string>();
+  for (const item of typeItems) {
+    const code = normalizeDictionaryValue(item.code);
+    if (code && !lookup.has(code)) lookup.set(code, item.id);
+  }
+  for (const item of typeItems) {
+    const label = normalizeDictionaryValue(item.label);
+    if (label && !lookup.has(label)) lookup.set(label, item.id);
+  }
+  // Rekordy trzymają gołą nazwę gminy („Myślibórz”), słownik – z prefiksem („Gmina Myślibórz”).
+  if (dictType === "municipality") {
+    for (const item of typeItems) {
+      const name = normalizeDictionaryValue(municipalityName(item.label));
+      if (name && !lookup.has(name)) lookup.set(name, item.id);
+    }
+  }
+  // Część formularzy (np. Harmonogram – kampanie) zapisuje identyfikator pozycji słownika.
+  for (const item of typeItems) {
+    const id = normalizeDictionaryValue(item.id);
+    if (id && !lookup.has(id)) lookup.set(id, item.id);
+  }
+  // Znak sprawy (np. „OZiPZ.966.14.40.2026”) zawiera symbol JRWA jako segment – najdłuższy symbol wygrywa.
+  const jrwaCodes =
+    dictType === "jrwaSymbol"
+      ? typeItems
+          .map((item) => ({ code: normalizeDictionaryValue(item.code), id: item.id }))
+          .filter((c) => c.code)
+          .sort((a, b) => b.code.length - a.code.length)
+      : [];
+  return (value: string | undefined | null): string | undefined => {
+    const normalized = normalizeDictionaryValue(value);
+    const exact =
+      lookup.get(normalized) ??
+      (dictType === "municipality" ? lookup.get(normalizeDictionaryValue(municipalityName(value))) : undefined);
+    if (exact || !normalized) return exact;
+    return jrwaCodes.find((c) => new RegExp(`(?:^|\\.)${c.code.replace(/\./g, "\\.")}\\.\\d`).test(normalized))?.id;
+  };
+}
+
 export function buildDictionaryUsageIndex(
   items: OzipzDictionaryItem[],
   data: DictionaryUsageData
@@ -141,45 +200,7 @@ export function buildDictionaryUsageIndex(
   for (const [dictType, typeItems] of itemsByType) {
     const sources = DICTIONARY_USAGE_SOURCES[dictType];
     if (!sources) continue;
-
-    // Etykieta ma pierwszeństwo przed kodem tylko wtedy, gdy kod nie koliduje z inną pozycją.
-    const lookup = new Map<string, string>();
-    for (const item of typeItems) {
-      const code = normalizeDictionaryValue(item.code);
-      if (code && !lookup.has(code)) lookup.set(code, item.id);
-    }
-    for (const item of typeItems) {
-      const label = normalizeDictionaryValue(item.label);
-      if (label && !lookup.has(label)) lookup.set(label, item.id);
-    }
-    // Rekordy trzymają gołą nazwę gminy („Myślibórz”), słownik – z prefiksem („Gmina Myślibórz”).
-    if (dictType === "municipality") {
-      for (const item of typeItems) {
-        const name = normalizeDictionaryValue(municipalityName(item.label));
-        if (name && !lookup.has(name)) lookup.set(name, item.id);
-      }
-    }
-    // Część formularzy (np. Harmonogram – kampanie) zapisuje identyfikator pozycji słownika.
-    for (const item of typeItems) {
-      const id = normalizeDictionaryValue(item.id);
-      if (id && !lookup.has(id)) lookup.set(id, item.id);
-    }
-    // Znak sprawy (np. „OZiPZ.966.14.40.2026”) zawiera symbol JRWA jako segment – najdłuższy symbol wygrywa.
-    const jrwaCodes =
-      dictType === "jrwaSymbol"
-        ? typeItems
-            .map((item) => ({ code: normalizeDictionaryValue(item.code), id: item.id }))
-            .filter((c) => c.code)
-            .sort((a, b) => b.code.length - a.code.length)
-        : [];
-    const resolve = (value: string | undefined | null): string | undefined => {
-      const normalized = normalizeDictionaryValue(value);
-      const exact =
-        lookup.get(normalized) ??
-        (dictType === "municipality" ? lookup.get(normalizeDictionaryValue(municipalityName(value))) : undefined);
-      if (exact || !normalized) return exact;
-      return jrwaCodes.find((c) => new RegExp(`(?:^|\\.)${c.code.replace(/\./g, "\\.")}\\.\\d`).test(normalized))?.id;
-    };
+    const resolve = createValueResolver(dictType, typeItems);
 
     for (const source of sources) {
       const perItem = new Map<string, number>();
@@ -206,6 +227,41 @@ export function buildDictionaryUsageIndex(
   return index;
 }
 
+export interface ValueOutsideDictionary {
+  value: string;
+  count: number;
+  modules: string[];
+}
+
+/**
+ * Wartości zapisane w rekordach, których nie ma w słowniku (np. typ materiału z importu). Nie da się ich wybrać
+ * w formularzu ani zmienić im nazwy, dopóki nie trafią do słownika.
+ */
+export function findValuesOutsideDictionary(
+  dictType: string,
+  items: OzipzDictionaryItem[],
+  data: DictionaryUsageData
+): ValueOutsideDictionary[] {
+  // Opis odbiorców to tekst z liczbami („Uczniowie - 25”), a nie pojedyncza wartość słownika.
+  if (dictType === "recipientGroup") return [];
+  const resolve = createValueResolver(dictType, items.filter((item) => item.dictType === dictType));
+  const found = new Map<string, ValueOutsideDictionary>();
+  for (const source of DICTIONARY_USAGE_SOURCES[dictType] ?? []) {
+    for (const values of source.collect(data)) {
+      if (values.some((value) => resolve(value))) continue;
+      const value = values.filter((v) => v?.trim()).at(-1)?.trim();
+      // Znak sprawy bez symbolu ze słownika to nie wartość do dodania – liczą się same symbole.
+      if (!value || (dictType === "jrwaSymbol" && !/^\d+(\.\d+)*$/.test(value))) continue;
+      const key = normalizeDictionaryValue(value);
+      const entry = found.get(key) ?? { value, count: 0, modules: [] };
+      entry.count += 1;
+      if (!entry.modules.includes(source.module)) entry.modules.push(source.module);
+      found.set(key, entry);
+    }
+  }
+  return [...found.values()].sort((a, b) => b.count - a.count || a.value.localeCompare(b.value, "pl"));
+}
+
 /** Moduł, którego użycie blokuje grupę odbiorców (tak jak wyzwalacz w bazie: działania ją wskazują). */
 const RECIPIENT_GROUP_LOCKING_MODULE = "Działania";
 
@@ -227,6 +283,7 @@ export function formatUsageSummary(usage: DictionaryItemUsage | undefined): stri
 export function isHiddenDictionaryItem(item: OzipzDictionaryItem): boolean {
   return (
     item.dictType === "register_mapping" ||
+    item.dictType === "register_footer" ||
     item.code === "070" ||
     item.code === "9010" ||
     item.id.startsWith("dict-jrw-")

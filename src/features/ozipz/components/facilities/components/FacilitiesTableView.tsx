@@ -85,7 +85,7 @@ export function FacilitiesTableView({
         const parent = row.parentFacilityId ? parentMap.get(row.parentFacilityId) : undefined;
         const rowIssues = issues?.get(row.id) || [];
         return (
-          <div className="min-w-[240px] max-w-[420px] space-y-0.5">
+          <div className="min-w-[220px] max-w-[420px] space-y-0.5">
             <div className="flex items-start gap-1.5">
               <Building2 className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
               <span className="line-clamp-2 break-words text-xs font-semibold leading-tight text-foreground" title={row.name}>
@@ -175,7 +175,7 @@ export function FacilitiesTableView({
       cell: ({ row }) => {
         const hasCoordinator = row.defaultCoordinatorName || row.defaultCoordinatorEmail || row.defaultCoordinatorPhone;
         return (
-          <div className="min-w-[160px] max-w-[230px] space-y-0.5">
+          <div className="min-w-[150px] max-w-[190px] space-y-0.5">
             {row.email && <ContactLink href={mailtoHref(row.email)} icon={Mail}>{row.email}</ContactLink>}
             {row.phone && <ContactLink href={`tel:${row.phone.replace(/\s+/g, "")}`} icon={Phone} mono>{row.phone}</ContactLink>}
             {!row.email && !row.phone && !hasCoordinator && <span className="text-[10px] italic text-muted-foreground">Brak danych kontaktowych</span>}

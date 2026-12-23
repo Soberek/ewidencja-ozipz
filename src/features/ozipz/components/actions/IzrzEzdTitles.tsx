@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Check, Copy } from "lucide-react";
 import { toast } from "sonner";
+import { copyTextToClipboard } from "../../utils/emailUtils";
 import { Button } from "@/components/ui/button";
 import type { EzdTitle } from "../../utils/ezdTitles";
 
@@ -13,13 +14,12 @@ export function IzrzEzdTitles({ titles, className = "px-4 py-3 border-b border-b
   const [copiedId, setCopiedId] = useState<string | null>(null);
 
   const copy = async (title: EzdTitle) => {
-    try {
-      await navigator.clipboard.writeText(title.text);
-      setCopiedId(title.id);
-      window.setTimeout(() => setCopiedId((current) => (current === title.id ? null : current)), 1800);
-    } catch {
+    if (!(await copyTextToClipboard(title.text))) {
       toast.error("Nie udało się skopiować do schowka — zaznacz tekst i skopiuj ręcznie.");
+      return;
     }
+    setCopiedId(title.id);
+    window.setTimeout(() => setCopiedId((current) => (current === title.id ? null : current)), 1800);
   };
 
   if (titles.length === 0) return null;

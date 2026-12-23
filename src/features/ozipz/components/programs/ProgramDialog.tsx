@@ -207,7 +207,7 @@ export function ProgramDialog({
           </label>
           <Input
             type="text"
-            placeholder="np. 2025/2026"
+            placeholder={`np. ${new Date().getFullYear()}/${new Date().getFullYear() + 1}`}
             {...register("editionYear")}
             className="h-8 text-xs font-mono font-bold"
           />

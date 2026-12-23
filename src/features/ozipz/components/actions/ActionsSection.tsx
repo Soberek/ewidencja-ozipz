@@ -1,5 +1,5 @@
-import { useState, useMemo, useCallback } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState, useMemo, useCallback, useEffect } from "react";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Lock, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,7 +15,7 @@ import { ActionsModalsContainer } from "./list/ActionsModalsContainer";
 import { ActionsTableView } from "./list/ActionsTableView";
 import { createActionColumns } from "./list/ActionsTableColumns";
 import { useActionsFiltering } from "./hooks/useActionsFiltering";
-import { selectMunicipalities, selectTopics } from "../../hooks/useOzipzDb";
+import { selectMunicipalities } from "../../hooks/useOzipzDb";
 import { duplicateActionDraft } from "./editor/editorUtils";
 import { isMonthClosed } from "../../utils/dateUtils";
 import { buildJrwaInterventionKindMap } from "../../utils/calculators/jrwaClassification";
@@ -35,6 +35,9 @@ export interface ActionsSectionProps {
 
 export function ActionsSection(props: ActionsSectionProps) {
   const navigate = useNavigate();
+  const [searchParams] = useSearchParams();
+  /** Rok z przypomnienia „Zamknij rok…” – otwiera od razu okno blokady miesięcy. */
+  const monthsYear = Number(searchParams.get("miesiace")) || undefined;
   const actionsStore = useActions();
 
   const actions = props.actions ?? actionsStore.actions;
@@ -80,7 +83,6 @@ export function ActionsSection(props: ActionsSectionProps) {
     () => ({
       municipalities: selectMunicipalities(dictionaryItems),
       activityTypes: dictionaryItems.filter((d) => d.dictType === "activityType"),
-      topics: selectTopics(dictionaryItems),
     }),
     [dictionaryItems]
   );
@@ -109,8 +111,6 @@ export function ActionsSection(props: ActionsSectionProps) {
     setProgramFilter,
     activityTypeFilter,
     setActivityTypeFilter,
-    topicFilter,
-    setTopicFilter,
     educatorFilter,
     setEducatorFilter,
     ezdFilter,
@@ -121,8 +121,6 @@ export function ActionsSection(props: ActionsSectionProps) {
     setSelectedPrograms,
     selectedActivityTypes,
     setSelectedActivityTypes,
-    selectedTopics,
-    setSelectedTopics,
     isAdvancedOpen,
     setIsAdvancedOpen,
     activeFilterChips,
@@ -136,6 +134,7 @@ export function ActionsSection(props: ActionsSectionProps) {
     setIsMonthModalOpen,
     closedMonths,
     toggleMonthLock,
+    closeYear,
     locksStatus,
     refreshClosedMonths,
     pendingMonth,
@@ -156,6 +155,10 @@ export function ActionsSection(props: ActionsSectionProps) {
     defaultMonth: String(new Date().getMonth() + 1).padStart(2, "0"),
     defaultYear: String(new Date().getFullYear()),
   });
+
+  useEffect(() => {
+    if (monthsYear) setIsMonthModalOpen(true);
+  }, [monthsYear, setIsMonthModalOpen]);
 
   const { onDuplicateAction, distributions: propDistributions } = props;
   const handleDuplicateAction = useCallback(
@@ -241,7 +244,6 @@ export function ActionsSection(props: ActionsSectionProps) {
     municipalityFilter,
     programFilter,
     activityTypeFilter,
-    topicFilter,
     educatorFilter,
     ezdFilter !== "all",
   ].filter(Boolean).length;
@@ -309,10 +311,6 @@ export function ActionsSection(props: ActionsSectionProps) {
           onActivityTypeChange={setActivityTypeFilter}
           selectedActivityTypes={selectedActivityTypes}
           onToggleActivityType={(a) => setSelectedActivityTypes((prev) => (prev.includes(a) ? prev.filter((i) => i !== a) : [...prev, a]))}
-          topicFilter={topicFilter}
-          onTopicChange={setTopicFilter}
-          selectedTopics={selectedTopics}
-          onToggleTopic={(t) => setSelectedTopics((prev) => (prev.includes(t) ? prev.filter((i) => i !== t) : [...prev, t]))}
           educatorFilter={educatorFilter}
           onEducatorChange={setEducatorFilter}
           ezdFilter={ezdFilter}
@@ -320,7 +318,6 @@ export function ActionsSection(props: ActionsSectionProps) {
           municipalities={dictionaries.municipalities}
           programs={programs}
           activityTypes={dictionaries.activityTypes}
-          topics={dictionaries.topics}
           staff={staff}
         />
 
@@ -354,6 +351,10 @@ export function ActionsSection(props: ActionsSectionProps) {
           onBulkCopySummary={handleBulkCopySummary}
           onBulkDelete={handleBulkDelete}
           mutationsDisabled={bulkMutationsDisabled}
+          remainingDistributionsCount={[...selectedActionIds].filter((id) => {
+            const linked = linkedDistributionByActionId.get(id);
+            return linked && !selectedActionIds.has(linked.id);
+          }).length}
         />
 
         {/* Tabela działań */}
@@ -372,9 +373,14 @@ export function ActionsSection(props: ActionsSectionProps) {
         {/* Modale pomocnicze */}
         <ActionsModalsContainer
           isMonthModalOpen={isMonthModalOpen}
-          onCloseMonthModal={() => setIsMonthModalOpen(false)}
+          onCloseMonthModal={() => {
+            setIsMonthModalOpen(false);
+            if (monthsYear) navigate("/dzialania", { replace: true });
+          }}
+          monthsYear={monthsYear}
           closedMonths={closedMonths}
           onToggleMonthLock={toggleMonthLock}
+          onCloseYear={closeYear}
           locksStatus={locksStatus}
           pendingMonth={pendingMonth}
           onRetryMonthLocks={() => { void refreshClosedMonths(); }}

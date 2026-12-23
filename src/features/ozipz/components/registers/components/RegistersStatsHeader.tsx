@@ -7,6 +7,7 @@ export interface RegistersStatsHeaderProps {
   totalRecipients: number;
   publikacjeCount: number;
   wizytacjeCount: number;
+  periodLabel?: string;
 }
 
 export function RegistersStatsHeader({
@@ -15,10 +16,11 @@ export function RegistersStatsHeader({
   totalRecipients,
   publikacjeCount,
   wizytacjeCount,
+  periodLabel = "Rejestry urzędowe OZiPZ",
 }: RegistersStatsHeaderProps) {
   return (
     <StatsGrid>
-      <MetricCard title="Wszystkie Wpisy" value={totalCount} subtext="Rejestry urzędowe OZiPZ" icon={<Info className="size-4" />} />
+      <MetricCard title="Wszystkie Wpisy" value={totalCount} subtext={periodLabel} icon={<Info className="size-4" />} />
       <MetricCard
         title="Rejestr Informacji"
         value={informacjeCount}

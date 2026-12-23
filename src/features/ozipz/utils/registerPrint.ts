@@ -6,6 +6,7 @@ import {
   formatActionPrzedmiot,
   formatActionLocationDetails,
   formatActionRecipientCount,
+  formatActionRegisterDate,
 } from "./registerPresentation";
 import { escapeHtml } from "./printHtml";
 
@@ -13,6 +14,7 @@ export interface RegisterPrintOptions {
   registerKey: OfficialRegisterKey;
   actions: OzipzAction[];
   facilitiesMap: Map<string, OzipzFacility>;
+  footer?: string;
   filters?: {
     year?: string;
     month?: string;
@@ -27,6 +29,7 @@ export function buildRegisterPrintHtml({
   actions,
   facilitiesMap,
   filters,
+  footer = INFORMACJE_OFFICIAL_FOOTER,
 }: RegisterPrintOptions): string {
   const meta = OFFICIAL_REGISTERS_CONFIG[registerKey];
   const filterParts: string[] = [];
@@ -58,7 +61,7 @@ export function buildRegisterPrintHtml({
         <tr>
           <td style="text-align: center;">${idx + 1}</td>
           <td><b>${escapeHtml(formatActionIzrzNumber(a))}</b></td>
-          <td>${escapeHtml(a.date || "—")}</td>
+          <td>${escapeHtml(formatActionRegisterDate(a) || "—")}</td>
           <td>${escapeHtml(formatActionPrzedmiot(a))}</td>
           <td>${escapeHtml(formatActionInterventionType(a))}</td>
           <td style="text-align: right; font-weight: 600;">${formatActionRecipientCount(a)}</td>
@@ -82,7 +85,7 @@ export function buildRegisterPrintHtml({
       .map((a, idx) => `
         <tr>
           <td style="text-align: center;">${idx + 1}</td>
-          <td>${escapeHtml(a.date || "—")}</td>
+          <td>${escapeHtml(formatActionRegisterDate(a) || "—")}</td>
           <td>${escapeHtml(formatActionPrzedmiot(a))}</td>
           <td>${escapeHtml(a.leadEducator || "—")}</td>
           <td>${escapeHtml(a.notes || "")}</td>
@@ -107,7 +110,7 @@ export function buildRegisterPrintHtml({
         return `
           <tr>
             <td><b>${escapeHtml(formatActionIzrzNumber(a))}</b></td>
-            <td>${escapeHtml(a.date || "—")}</td>
+            <td>${escapeHtml(formatActionRegisterDate(a) || "—")}</td>
             <td>${escapeHtml(formatActionPrzedmiot(a))}</td>
             <td>${escapeHtml(formatActionLocationDetails(a, fac))}</td>
             <td>${escapeHtml(a.leadEducator || "—")}</td>
@@ -229,7 +232,7 @@ export function buildRegisterPrintHtml({
 
       <div class="footer">
         <div class="footer-sig">
-          ${registerKey === "informacje" ? escapeHtml(INFORMACJE_OFFICIAL_FOOTER) : "Ewidencja OZiPZ — Oficjalny rejestr urzędowy"}
+          ${registerKey === "informacje" ? escapeHtml(footer) : "Ewidencja OZiPZ — Oficjalny rejestr urzędowy"}
         </div>
         <div>Wygenerowano: ${new Date().toLocaleDateString("pl-PL")}</div>
       </div>

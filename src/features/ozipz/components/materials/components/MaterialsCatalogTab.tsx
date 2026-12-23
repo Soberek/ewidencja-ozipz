@@ -1,3 +1,4 @@
+import { topicText } from "../../../utils/topicText";
 import { useState, useMemo, useCallback } from "react";
 import { Package, BookOpen, Edit, Trash2, Plus } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -31,21 +32,24 @@ export function MaterialsCatalogTab({
   const [search, setSearch] = useState("");
   const [selectedType, setSelectedType] = useState<string>("all");
 
+  // Materiał przechowuje kod typu; starsze wpisy mają nazwę.
+  const typeByCode = useMemo(() => new Map(materialTypes.map((t) => [t.code, t])), [materialTypes]);
+
   const filteredMaterials = useMemo(() => {
     return materials.filter((m) => {
-      if (selectedType !== "all" && m.materialType !== selectedType) return false;
+      if (selectedType !== "all" && m.materialType !== selectedType && m.materialType !== typeByCode.get(selectedType)?.label) return false;
 
       if (search.trim()) {
         const q = search.toLowerCase();
         const mTitle = (m.title || "").toLowerCase().includes(q);
-        const mType = (m.materialType || "").toLowerCase().includes(q);
+        const mType = `${m.materialType || ""} ${typeByCode.get(m.materialType)?.label || ""}`.toLowerCase().includes(q);
         const mPub = (m.publisher || "").toLowerCase().includes(q);
-        const mTop = (m.topic || "").toLowerCase().includes(q);
+        const mTop = `${m.topic || ""} ${topicText(m.topic)}`.toLowerCase().includes(q);
         if (!mTitle && !mType && !mPub && !mTop) return false;
       }
       return true;
     }).sort((a, b) => (a.title || "").localeCompare(b.title || "", "pl"));
-  }, [materials, selectedType, search]);
+  }, [materials, selectedType, search, typeByCode]);
 
   const isFiltered = !!search.trim() || selectedType !== "all";
 
@@ -102,7 +106,7 @@ export function MaterialsCatalogTab({
         sortable: true,
         cell: ({ row }) => (
           <span className="text-xs text-foreground">
-            {row.topic || "-"}
+            {topicText(row.topic) || "—"}
           </span>
         ),
       },
@@ -159,9 +163,9 @@ export function MaterialsCatalogTab({
                 Wszystkie
               </Chip>
               {materialTypes.map((t) => {
-                const isActive = selectedType === t.label;
+                const isActive = selectedType === t.code;
                 return (
-                  <Chip key={t.id} active={isActive} onClick={() => setSelectedType(isActive ? "all" : t.label)}>
+                  <Chip key={t.id} active={isActive} onClick={() => setSelectedType(isActive ? "all" : t.code)}>
                     {t.label}
                   </Chip>
                 );
@@ -183,7 +187,7 @@ export function MaterialsCatalogTab({
               onChange={(val) => setSelectedType(val || "all")}
               options={[
                 { value: "all", label: "Wszystkie typy" },
-                ...materialTypes.map((t) => ({ value: t.label, label: t.label })),
+                ...materialTypes.map((t) => ({ value: t.code, label: t.label })),
               ]}
               searchable={materialTypes.length > 5}
               placeholder="Wszystkie typy"

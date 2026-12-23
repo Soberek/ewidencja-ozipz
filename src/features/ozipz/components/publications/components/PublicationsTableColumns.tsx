@@ -5,6 +5,7 @@ import type { OzipzPublication } from "../../../types/ozipz.types";
 import { cn } from "@/lib/utils";
 import { RowActionButton } from "@/components/ui/row-action-button";
 import { formatDatePl } from "../../../utils/dateUtils";
+import { topicText } from "../../../utils/topicText";
 import { channelFamilyOf, type ChannelFamily } from "../matching/publicationMatcher";
 
 const CHANNEL_STYLE: Record<ChannelFamily, { icon: LucideIcon; className: string }> = {
@@ -59,7 +60,7 @@ export function createPublicationColumns({
               target="_blank"
               rel="noreferrer"
               onClick={(e) => e.stopPropagation()}
-              className="text-[11px] text-primary hover:underline inline-flex items-center gap-1 mt-0.5 truncate max-w-md"
+              className="text-[11px] text-primary hover:underline inline-flex items-center gap-1 mt-0.5 truncate max-w-[250px]"
               title={row.link}
             >
               <ExternalLink className="size-2.5 shrink-0" />
@@ -84,7 +85,7 @@ export function createPublicationColumns({
             title={row.channel}
           >
             <ChannelIcon className="size-2.5 shrink-0" />
-            <span className="truncate">{row.channel}</span>
+            <span className="truncate first-letter:uppercase">{row.channel}</span>
           </Badge>
         );
       },
@@ -93,17 +94,12 @@ export function createPublicationColumns({
       id: "topic",
       header: "Tematyka / Program",
       sortable: true,
-      accessorKey: "topic",
+      accessorFn: (row) => topicText(row.topic) || "Ogólne OZiPZ",
       width: "180px",
-      cell: ({ row }) => (
-        <Badge
-          variant="secondary"
-          className="text-[10px] font-bold py-0.5 px-2 truncate max-w-[170px] bg-primary/10 text-primary border border-primary/20"
-          title={row.topic || "Ogólne OZiPZ"}
-        >
-          {row.topic || "Ogólne OZiPZ"}
-        </Badge>
-      ),
+      cell: ({ row }) => {
+        const topic = topicText(row.topic) || "Ogólne OZiPZ";
+        return <span className="line-clamp-2 break-words text-xs text-foreground" title={topic}>{topic}</span>;
+      },
     },
     {
       id: "action",

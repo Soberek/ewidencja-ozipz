@@ -1,7 +1,7 @@
 import { describe, it, expect } from "vitest";
-import { resolveActivityFormLabel } from "./actionFormUtils";
+import { resolveActivityFormLabel } from "./actionForms";
 
-describe("actionFormUtils", () => {
+describe("actionForms", () => {
   describe("resolveActivityFormLabel", () => {
     it("preserves and standardizes official dictionary activity types", () => {
       expect(resolveActivityFormLabel({ actionType: "Publikacja media (Portal X)" })).toBe("Publikacja media (Portal X)");

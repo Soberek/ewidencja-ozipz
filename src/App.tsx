@@ -198,8 +198,9 @@ function AppContent() {
 
                 {/* Harmonogram, Sprawozdania i JRWA */}
                 <Route path="/harmonogram" element={<ScheduleSection />} />
-                <Route path="/sprawozdania" element={<ReportsSection />} />
-                <Route path="/miernik-budzetowy" element={<ReportsSection initialMode="miernik" />} />
+                {/* Klucze: ten sam ekran pod dwoma adresami ma się otworzyć na właściwej zakładce, a nie na ostatnio używanej. */}
+                <Route path="/sprawozdania" element={<ReportsSection key="sprawozdania" />} />
+                <Route path="/miernik-budzetowy" element={<ReportsSection key="miernik" initialMode="miernik" />} />
                 <Route path="/znaki" element={<JrwaSection />} />
 
                 {/* Narzędzia (druki i pomocnicze generatory) */}
@@ -212,15 +213,15 @@ function AppContent() {
                 {/* Ewidencja, Pisma, Magazyn i Archiwum */}
                 <Route path="/pisma" element={<LettersSection />} />
                 <Route path="/rejestry" element={<RegistersSection />} />
-                <Route path="/materialy" element={<MaterialsSection defaultTab="catalog" />} />
-                <Route path="/rozdzielniki" element={<MaterialsSection defaultTab="distributions" />} />
+                <Route path="/materialy" element={<MaterialsSection key="materialy" defaultTab="catalog" />} />
+                <Route path="/rozdzielniki" element={<MaterialsSection key="rozdzielniki" defaultTab="distributions" />} />
                 <Route path="/skany" element={<ScansSection initialScanId={new URLSearchParams(search).get("skan") || undefined} />} />
                 <Route path="/publikacje" element={<PublicationsSection />} />
 
                 {/* Baza Placówek, Szkoły, Kontakty i Programy */}
                 <Route path="/lokalizacje" element={<FacilitiesSection />} />
-                <Route path="/szkoly-w-programie" element={<ProgramsSection defaultView="schools" />} />
-                <Route path="/programy" element={<ProgramsSection defaultView="programs" />} />
+                <Route path="/szkoly-w-programie" element={<ProgramsSection key="szkoly" defaultView="schools" />} />
+                <Route path="/programy" element={<ProgramsSection key="programy" defaultView="programs" />} />
                 <Route path="/kontakty" element={<ContactsSection />} />
 
                 {/* Słowniki, Kadra, Szablony i Konfiguracja */}

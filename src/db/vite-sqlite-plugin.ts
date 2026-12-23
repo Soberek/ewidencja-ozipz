@@ -40,7 +40,10 @@ function validScanDataUrl(value: unknown): value is string {
 export const defaultDatabasePath = () =>
   path.resolve(process.env.OZIPZ_DB_PATH?.trim() || path.join(os.homedir(), "Documents", "Ewidencja OZiPZ", "ozipz.db"));
 
-export function viteSqlitePlugin(dbPath = defaultDatabasePath()): Plugin {
+/** Jak długo żądanie czeka na zakończenie zapisu w innej karcie (tyle samo co busy_timeout SQLite). */
+const TRANSACTION_WAIT_MS = 5_000;
+
+export function viteSqlitePlugin(dbPath = defaultDatabasePath(), transactionWaitMs = TRANSACTION_WAIT_MS): Plugin {
   let db: DatabaseSync | null = null;
   let initializing: Promise<DatabaseSync> | null = null;
   const token = randomBytes(32).toString("hex");
@@ -202,6 +205,11 @@ export function viteSqlitePlugin(dbPath = defaultDatabasePath()): Plugin {
         else body = await readBody(req, bodyLimit);
       }
       const database = await getDatabase();
+      // Zapis w drugiej karcie trwa zwykle ułamek sekundy – czekamy na niego, zamiast od razu zgłaszać błąd.
+      const waitUntil = Date.now() + transactionWaitMs;
+      while (transactionOwner && transactionOwner !== session && !restoring && Date.now() < waitUntil) {
+        await new Promise((resolve) => setTimeout(resolve, 20));
+      }
       if (restoring) { reply(409, { error: "Trwa przywracanie kopii bazy. Poczekaj na zakończenie." }); return; }
       if (expiredSessions.has(session)) {
         const rollback = url === "/api/db/execute" && /^\s*ROLLBACK\s*;?\s*$/i.test(JSON.parse(body.toString()).query || "");

@@ -3,6 +3,9 @@ import { extractCleanJrwaSymbol, getStoreJrwaItems } from "./calculators/jrwaCla
 import { izrzSeriaForDzialanie, parseNumerIzrz, formatNumerIzrz } from "./izrzUtils";
 import { JRWA_DEFAULT_SECTION } from "../constants";
 
+/** Większe liczby w znaku to pomyłka lub techniczny identyfikator, a nie numer sprawy. */
+export const MAX_CASE_NUMBER = 99999;
+
 /**
  * Automatyczne generowanie kolejnego globalnego numeru IZRZ w danym roku
  * (ciągłość numeracji 1, 2, 3, 4... dla każdego działania bez względu na symbol JRWA)
@@ -83,7 +86,7 @@ export function generateNextJrwaSign(params: {
         const match = c.fullCaseSign.trim().match(signRegex);
         if (match && match[1]) {
           const n = Number(match[1]);
-          if (Number.isFinite(n) && n > 0 && n !== year && n < 1000 && n > maxJrwaNum) {
+          if (Number.isFinite(n) && n > 0 && n !== year && n <= MAX_CASE_NUMBER && n > maxJrwaNum) {
             maxJrwaNum = n;
           }
         }
@@ -91,7 +94,7 @@ export function generateNextJrwaSign(params: {
         return;
       }
       const n = Number(c.caseNumber);
-      if (Number.isFinite(n) && n > 0 && n !== year && n < 1000 && n > maxJrwaNum) {
+      if (Number.isFinite(n) && n > 0 && n !== year && n <= MAX_CASE_NUMBER && n > maxJrwaNum) {
         maxJrwaNum = n;
       }
     }
@@ -103,7 +106,7 @@ export function generateNextJrwaSign(params: {
       const match = a.jrwaSign.trim().match(signRegex);
       if (match && match[1]) {
         const num = Number(match[1]);
-        if (Number.isFinite(num) && num > 0 && num !== year && num < 1000 && num > maxJrwaNum) {
+        if (Number.isFinite(num) && num > 0 && num !== year && num <= MAX_CASE_NUMBER && num > maxJrwaNum) {
           maxJrwaNum = num;
         }
       }

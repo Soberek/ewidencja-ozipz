@@ -328,7 +328,7 @@ export function ScanDialog({
         <Input
           id="scan-notes"
           type="text"
-          placeholder="np. Segregator Programy 2025/2026, teczka Czyste Powietrze..."
+          placeholder={`np. Segregator Programy ${new Date().getFullYear()}/${new Date().getFullYear() + 1}, teczka Czyste Powietrze...`}
           {...register("notes")}
           className="h-8 text-xs"
         />

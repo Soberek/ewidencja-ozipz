@@ -1,5 +1,6 @@
 import { useState, useMemo } from "react";
 import { toast } from "sonner";
+import { copyTextToClipboard } from "../../utils/emailUtils";
 import { ModalDialog } from "@/components/ui/modal-dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -49,9 +50,10 @@ export function JrwaCaseDetailsDialog({
 
   if (!jrwaCase) return null;
 
-  const handleCopySign = () => {
-    if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(jrwaCase.fullCaseSign);
+  const handleCopySign = async () => {
+    if (!(await copyTextToClipboard(jrwaCase.fullCaseSign))) {
+      toast.error("Nie udało się skopiować znaku");
+      return;
     }
     setCopied(true);
     toast.success(`Skopiowano znak: ${jrwaCase.fullCaseSign}`);

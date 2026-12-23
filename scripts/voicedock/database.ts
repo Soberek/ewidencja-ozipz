@@ -198,12 +198,13 @@ export async function withWriteAccess<T>(
  */
 export async function hydrateStore(service: import("../../src/db/types").IOzipzDatabaseService): Promise<void> {
   const { useOzipzDbStore } = await import("../../src/features/ozipz/store/useOzipzDbStore");
-  const [dictionaryItems, programs, jrwaCases, facilities, actions] = await Promise.all([
+  const [dictionaryItems, programs, jrwaCases, facilities, actions, monthClassifications] = await Promise.all([
     service.getDictionaryItems(),
     service.getPrograms(),
     service.getJrwaCases(),
     service.getFacilities(),
     service.getActions(),
+    service.getMonthClassifications(),
   ]);
-  useOzipzDbStore.setState({ dictionaryItems, programs, jrwaCases, facilities, actions });
+  useOzipzDbStore.setState({ dictionaryItems, programs, jrwaCases, facilities, actions, monthClassifications });
 }

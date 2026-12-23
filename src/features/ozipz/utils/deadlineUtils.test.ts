@@ -57,4 +57,13 @@ describe("terminy na pulpicie", () => {
     expect(collectDeadlines({ ...base, closedMonths: ["2026-08"], today: TODAY })).toEqual([]);
     expect(collectDeadlines({ ...base, actions: [], closedMonths: [], today: "2026-01-10" })).toEqual([]);
   });
+
+  it("po zakończeniu roku przypomina jednym wpisem o wszystkich otwartych miesiącach", () => {
+    const base = { letters: [], scheduleEvents: [event({ id: "late", eventDate: "2026-11-01", endDate: "2026-11-30" })], actions: [action("2026-09-14"), action("2026-10-02"), action("2026-12-02"), action("2027-01-04")] };
+    const keys = (closedMonths: string[], today: string) => collectDeadlines({ ...base, closedMonths, today }).map((item) => item.key);
+    expect(keys([], "2027-01-03")).toEqual(["schedule-late"]);
+    expect(keys([], "2027-01-08")).toEqual(["close-2026", "schedule-late"]);
+    expect(collectDeadlines({ ...base, closedMonths: ["2026-10"], today: "2027-01-08" })[0].detail).toContain("Otwarte miesiące: 09, 12");
+    expect(keys(["2026-09", "2026-10"], "2027-01-08")).toEqual(["schedule-late", "close-2026-12"]);
+  });
 });

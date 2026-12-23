@@ -10,10 +10,12 @@ export interface IzrzSeriaMeta {
   label: string;
 }
 
+const THIS_YEAR = new Date().getFullYear();
+
 export const IZRZ_SERIE: Record<IzrzSeria, IzrzSeriaMeta> = {
-  standard: { prefix: null, example: '66/2026', label: 'numer/rok' },
-  wizytacja: { prefix: 'PZ', example: 'PZ/6/2026', label: 'PZ/numer/rok' },
-  narada: { prefix: 'N', example: 'N/1/2026', label: 'N/numer/rok' },
+  standard: { prefix: null, example: `66/${THIS_YEAR}`, label: 'numer/rok' },
+  wizytacja: { prefix: 'PZ', example: `PZ/6/${THIS_YEAR}`, label: 'PZ/numer/rok' },
+  narada: { prefix: 'N', example: `N/1/${THIS_YEAR}`, label: 'N/numer/rok' },
 };
 
 const POLISH_CHAR_MAP: Record<string, string> = {

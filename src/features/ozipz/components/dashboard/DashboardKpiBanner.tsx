@@ -1,159 +1,104 @@
 import { Card } from "@/components/ui/card";
-import { FileCheck, GraduationCap, Users, Calendar } from "lucide-react";
-import type {
-  HealthPromotionTab,
-  OzipzAction,
-  OzipzProgram,
-  OzipzSchoolParticipation,
-  OzipzScheduleEvent,
-} from "../../types/ozipz.types";
+import { Calendar, FileCheck, GraduationCap, Users, type LucideIcon } from "lucide-react";
+import type { HealthPromotionTab, OzipzAction, OzipzProgram, OzipzSchoolParticipation } from "../../types/ozipz.types";
+import type { EnrichedScheduleEvent } from "../../utils/scheduleExecutionUtils";
 
 interface DashboardKpiBannerProps {
   actions: OzipzAction[];
   programs: OzipzProgram[];
   participations: OzipzSchoolParticipation[];
-  scheduleEvents: OzipzScheduleEvent[];
+  scheduleEvents: EnrichedScheduleEvent[];
   recipients: { total: number; materialsCount: number };
-  upcomingEventsCount: number;
   onNavigateTab: (tab: HealthPromotionTab) => void;
 }
 
-export function DashboardKpiBanner({
-  actions,
-  programs,
-  participations,
-  scheduleEvents,
-  recipients,
-  upcomingEventsCount,
-  onNavigateTab,
-}: DashboardKpiBannerProps) {
+interface Kpi {
+  title: string;
+  value: number;
+  caption: string;
+  details: [label: string, value: string][];
+  icon: LucideIcon;
+  tab: HealthPromotionTab;
+  actionLabel: string;
+}
+
+// „always”: polski format domyślnie nie rozdziela liczb czterocyfrowych (9773 obok 12 345).
+const formatCount = (value: number) => value.toLocaleString("pl-PL", { useGrouping: "always" } as unknown as Intl.NumberFormatOptions);
+
+export function DashboardKpiBanner({ actions, programs, participations, scheduleEvents, recipients, onNavigateTab }: DashboardKpiBannerProps) {
   const currentYear = new Date().getFullYear();
+  const facilitiesCount = new Set(actions.map((a) => (a.facilityName || a.facilityId || "").trim()).filter(Boolean)).size;
+  const activePrograms = programs.filter((p) => p.status === "aktywny" || p.status === "active" || !p.status).length;
+  const openEvents = scheduleEvents.filter((ev) => ev.effectiveStatus === "zaplanowane" || ev.effectiveStatus === "w_trakcie").length;
+  const doneEvents = scheduleEvents.filter((ev) => ev.effectiveStatus === "wykonane").length;
+
+  const kpis: Kpi[] = [
+    {
+      title: "Działania",
+      value: actions.length,
+      caption: `Zrealizowane w ${currentYear} r.`,
+      details: [["Placówki", formatCount(facilitiesCount)]],
+      icon: FileCheck,
+      tab: "dzialania",
+      actionLabel: "Przejdź do rejestru działań",
+    },
+    {
+      title: "Odbiorcy",
+      value: recipients.total,
+      caption: `Uczestnicy działań w ${currentYear} r.`,
+      details: [["Wydane materiały", `${formatCount(recipients.materialsCount)} szt.`]],
+      icon: Users,
+      tab: "sprawozdania",
+      actionLabel: "Przejdź do sprawozdań",
+    },
+    {
+      title: "Otwarte zadania",
+      value: openEvents,
+      caption: `Do wykonania z planu na ${currentYear} r.`,
+      details: [["Wykonane", `${formatCount(doneEvents)} z ${formatCount(scheduleEvents.length)}`]],
+      icon: Calendar,
+      tab: "harmonogram",
+      actionLabel: "Przejdź do harmonogramu",
+    },
+    {
+      title: "Udział w programach",
+      value: participations.length,
+      caption: "Zgłoszenia placówek",
+      details: [
+        ["Programy", formatCount(activePrograms)],
+        ["Sprawozdania", formatCount(participations.filter((p) => p.hasFinalReport).length)],
+      ],
+      icon: GraduationCap,
+      tab: "szkoly-w-programie",
+      actionLabel: "Przejdź do udziału szkół w programach",
+    },
+  ];
 
   return (
-    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-      {/* Card 1: Działania Edukacyjne */}
-      <Card
-        className="relative rounded-[3px] border border-primary/25 bg-primary/5 p-3.5 shadow-none transition-all hover:bg-primary/10 group"
-      >
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">
-              Działania Edukacyjne
-            </p>
-            <p className="mt-1 font-mono text-2xl font-bold tracking-tight text-foreground">
-              {actions.length.toLocaleString("pl-PL")}
-            </p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground truncate">
-              Zrealizowanych w roku {currentYear}
-            </p>
+    <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      {kpis.map(({ title, value, caption, details, icon: Icon, tab, actionLabel }) => (
+        <Card key={tab} className="relative min-w-0 p-3.5 transition-colors hover:border-foreground/30 hover:bg-muted/30">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-xs font-semibold text-muted-foreground">{title}</p>
+            <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           </div>
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-[2px] border border-primary/20 bg-card text-primary shadow-xs">
-            <FileCheck className="size-4" />
+          <p className="mt-1 text-2xl font-bold tabular-nums tracking-tight text-foreground">{formatCount(value)}</p>
+          <p className="text-[11px] text-muted-foreground">{caption}</p>
+          <div className="mt-2 flex flex-wrap justify-between gap-x-3 border-t border-border/70 pt-2 text-[11px] text-muted-foreground">
+            {details.map(([label, detail]) => (
+              <span key={label}>
+                {label}: <strong className="tabular-nums text-foreground">{detail}</strong>
+              </span>
+            ))}
           </div>
-        </div>
-        <div className="mt-2.5 pt-2 border-t border-primary/15 flex items-center justify-between text-[11px] text-muted-foreground">
-          <span>Placówki w roku:</span>
-          <strong className="text-foreground font-mono">
-            {new Set(actions.map((a) => (a.facilityName || a.facilityId || "").trim()).filter(Boolean)).size}
-          </strong>
-        </div>
-        <button type="button" aria-label="Przejdź do rejestru działań" onClick={() => onNavigateTab("dzialania")} className="absolute inset-0 cursor-pointer rounded-[3px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" />
-      </Card>
-
-      {/* Card 2: Programy Profilaktyczne */}
-      <Card
-        className="relative rounded-[3px] border border-border bg-card p-3.5 shadow-none transition-all hover:bg-muted/40 group"
-      >
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">
-              Programy Edukacyjne
-            </p>
-            <p className="mt-1 font-mono text-2xl font-bold tracking-tight text-foreground">
-              {participations.length.toLocaleString("pl-PL")}
-            </p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground truncate">
-              Zgłoszeń placówek oświatowych
-            </p>
-          </div>
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-[2px] border border-border bg-muted/40 text-emerald-600 dark:text-emerald-400">
-            <GraduationCap className="size-4" />
-          </div>
-        </div>
-        <div className="mt-2.5 pt-2 border-t border-border/70 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
-          <span>
-            Programy:{" "}
-            <strong className="text-foreground">
-              {programs.filter((p) => p.status === "aktywny" || p.status === "active" || !p.status).length}
-            </strong>
-          </span>
-          <span>
-            Sprawozdania:{" "}
-            <strong className="text-foreground">
-              {participations.filter((p) => p.hasFinalReport).length}
-            </strong>
-          </span>
-        </div>
-        <button type="button" aria-label="Przejdź do udziału szkół w programach" onClick={() => onNavigateTab("szkoly-w-programie")} className="absolute inset-0 cursor-pointer rounded-[3px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" />
-      </Card>
-
-      {/* Card 3: Odbiorcy */}
-      <Card
-        className="relative rounded-[3px] border border-border bg-card p-3.5 shadow-none transition-all hover:bg-muted/40 group"
-      >
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">
-              Odbiorcy
-            </p>
-            <p className="mt-1 font-mono text-2xl font-bold tracking-tight text-foreground">
-              {recipients.total.toLocaleString("pl-PL")}
-            </p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground truncate">
-              Łączna liczba odbiorców działań
-            </p>
-          </div>
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-[2px] border border-border bg-muted/40 text-blue-600 dark:text-blue-400">
-            <Users className="size-4" />
-          </div>
-        </div>
-        <div className="mt-2.5 pt-2 border-t border-border/70 flex items-center justify-between text-[11px] text-muted-foreground">
-          <span>Wydane materiały:</span>
-          <strong className="text-foreground font-mono">
-            {recipients.materialsCount.toLocaleString("pl-PL")} szt.
-          </strong>
-        </div>
-        <button type="button" aria-label="Przejdź do sprawozdań" onClick={() => onNavigateTab("sprawozdania")} className="absolute inset-0 cursor-pointer rounded-[3px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" />
-      </Card>
-
-      {/* Card 4: Nadchodzące Wydarzenia */}
-      <Card
-        className="relative rounded-[3px] border border-border bg-card p-3.5 shadow-none transition-all hover:bg-muted/40 group"
-      >
-        <div className="flex items-start justify-between gap-2">
-          <div className="min-w-0 flex-1">
-            <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground truncate">
-              Otwarte zadania
-            </p>
-            <p className="mt-1 font-mono text-2xl font-bold tracking-tight text-foreground">
-              {upcomingEventsCount}
-            </p>
-            <p className="mt-0.5 text-[11px] text-muted-foreground truncate">
-              Zaplanowane lub w toku
-            </p>
-          </div>
-          <div className="flex size-8 shrink-0 items-center justify-center rounded-[2px] border border-border bg-muted/40 text-amber-600 dark:text-amber-400">
-            <Calendar className="size-4" />
-          </div>
-        </div>
-        <div className="mt-2.5 pt-2 border-t border-border/70 flex items-center justify-between text-[11px] font-mono text-muted-foreground">
-          <span>
-            Łącznie w planie: <strong className="text-foreground">{scheduleEvents.length}</strong>
-          </span>
-          <span className="text-primary font-bold font-sans">Otwarte</span>
-        </div>
-        <button type="button" aria-label="Przejdź do harmonogramu" onClick={() => onNavigateTab("harmonogram")} className="absolute inset-0 cursor-pointer rounded-[3px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2" />
-      </Card>
+          <button
+            type="button"
+            aria-label={actionLabel}
+            onClick={() => onNavigateTab(tab)}
+            className="absolute inset-0 cursor-pointer rounded-[3px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          />
+        </Card>
+      ))}
     </div>
   );
 }

@@ -33,7 +33,7 @@ const LABEL_COLUMNS = [
   "recipient_name", "facility_name", "program_name", "month_key",
 ];
 /** Kolumny techniczne pomijane w porównaniu wersji. */
-const HIDDEN_COLUMNS = new Set(["id", "created_at", "updated_at"]);
+const HIDDEN_COLUMNS = new Set(["id", "created_at", "updated_at", "classification"]);
 
 export function tableLabel(tableName: string): string {
   return CHANGE_LOG_TABLE_LABELS[tableName] ?? tableName.replace(/^ozipz_/, "").replace(/_/g, " ");

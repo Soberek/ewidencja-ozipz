@@ -364,7 +364,7 @@ describe("JRWA Module Components", () => {
     expect(handleToggleKpi).toHaveBeenCalled();
   });
 
-  it("copies generated sign to clipboard in JrwaSignGeneratorCard", () => {
+  it("copies generated sign to clipboard in JrwaSignGeneratorCard", async () => {
     render(
       <JrwaSignGeneratorCard
         section="PSSE.OZiPZ"
@@ -386,10 +386,10 @@ describe("JRWA Module Components", () => {
 
     fireEvent.click(copyBtn);
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith("PSSE.OZiPZ.9011.1.2026");
-    expect(screen.getByText("Skopiowano")).toBeDefined();
+    expect(await screen.findByText("Skopiowano")).toBeDefined();
   });
 
-  it("copies sign to clipboard with visual confirmation in JrwaCaseDetailsDialog", () => {
+  it("copies sign to clipboard with visual confirmation in JrwaCaseDetailsDialog", async () => {
     render(
       <JrwaCaseDetailsDialog
         isOpen={true}
@@ -409,7 +409,7 @@ describe("JRWA Module Components", () => {
     fireEvent.click(copyBtn);
 
     expect(navigator.clipboard.writeText).toHaveBeenCalledWith("PSSE.OZiPZ.9011.1.2026");
-    expect(screen.getByText("Skopiowano!")).toBeDefined();
+    expect(await screen.findByText("Skopiowano!")).toBeDefined();
   });
 
   it("integrates quick filters and collapsible KPI inside JrwaSection", () => {

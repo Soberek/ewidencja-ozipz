@@ -1,4 +1,6 @@
 import { useMemo, useCallback } from "react";
+import { jrwaSymbolPattern, resolveReportingJrwaSymbol } from "../../../utils/calculators/jrwaClassification";
+import { parseNumerIzrz } from "../../../utils/izrzUtils";
 import type { OfficialRegisterKey, OzipzAction } from "../../../types/ozipz.types";
 
 interface UseRegisterFilteringParams {
@@ -20,7 +22,7 @@ export function useRegisterFiltering({
 }: UseRegisterFilteringParams) {
   const filterActions = useCallback(
     (actionList: OzipzAction[]) => {
-      return actionList.filter((a) => {
+      const filtered = actionList.filter((a) => {
         // 1. Rok
         if (year) {
           const actionYear = a.date ? a.date.slice(0, 4) : "";
@@ -35,9 +37,9 @@ export function useRegisterFiltering({
 
         // 3. JRWA
         if (jrwa) {
-          const mJrwa = (a.jrwaSign || a.jrwaCaseId || "").toLowerCase();
-          const qJrwa = jrwa.toLowerCase();
-          if (!mJrwa.includes(qJrwa)) return false;
+          // Działanie bez znaku sprawy (np. publikacja) ma symbol swojego programu.
+          const sign = a.jrwaSign || a.jrwaCaseId;
+          if (!(sign && jrwaSymbolPattern(jrwa).test(sign)) && !(!a.jrwaSign && resolveReportingJrwaSymbol(a) === jrwa)) return false;
         }
 
         // 4. Edukator / Osoba odpowiedzialna
@@ -47,13 +49,13 @@ export function useRegisterFiltering({
 
         // 5. Szukaj
         if (search.trim()) {
-          const q = search.toLowerCase();
+          const q = search.trim().toLowerCase();
           const mTitle = (a.title || "").toLowerCase().includes(q);
           const mTopic = (a.topic || "").toLowerCase().includes(q);
           const mFac = (a.facilityName || "").toLowerCase().includes(q);
           const mMuni = (a.municipality || "").toLowerCase().includes(q);
           const mIzrz = (a.izrzSign || "").toLowerCase().includes(q);
-          const mJrwa = (a.jrwaSign || a.jrwaCaseId || "").toLowerCase();
+          const mJrwa = (a.jrwaSign || "").toLowerCase().includes(q);
           const mNotes = (a.notes || "").toLowerCase().includes(q);
           const mPerson = (a.leadEducator || "").toLowerCase().includes(q);
 
@@ -64,6 +66,10 @@ export function useRegisterFiltering({
 
         return true;
       });
+      // Najnowsze na górze, w obrębie dnia według numeru IZRZ. Wydruk i eksport odwracają tę kolejność, więc Lp. rośnie
+      // chronologicznie i nie zmienia się po dopisaniu kolejnych działań.
+      const number = (a: OzipzAction) => parseNumerIzrz(a.izrzSign)?.nr ?? 0;
+      return filtered.sort((a, b) => (b.date || "").localeCompare(a.date || "") || number(b) - number(a) || (b.createdAt || "").localeCompare(a.createdAt || ""));
     },
     [year, month, jrwa, educator, search]
   );
@@ -83,7 +89,8 @@ export function useRegisterFiltering({
     [filterActions, allRegisterActions.wizytacje]
   );
 
-  const isFiltered = Boolean(year || month || jrwa || educator || search.trim());
+  // Bieżący rok to widok domyślny, więc sam nie liczy się jako filtr.
+  const isFiltered = Boolean(year !== String(new Date().getFullYear()) || month || jrwa || educator || search.trim());
 
   return {
     filteredInformacje,

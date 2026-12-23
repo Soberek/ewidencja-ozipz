@@ -1,5 +1,5 @@
 import type { OzipzAction, OzipzDistribution, OzipzMaterial } from "../types/ozipz.types";
-import { resolveActivityFormLabel } from "./actionFormUtils";
+import { resolveActivityFormLabel } from "./actionForms";
 import { isActionCountedInReports } from "./calculators/actionMetrics";
 import { formatDatePl, safeParseDate } from "./dateUtils";
 import { POLISH_MONTHS, formatPeriodForHeader } from "./annex/annexConstants";

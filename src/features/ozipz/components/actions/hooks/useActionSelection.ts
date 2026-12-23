@@ -1,8 +1,9 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
 import { toast } from "sonner";
 import type { OzipzAction } from "../../../types/ozipz.types";
-import { getActionEzdState } from "../actionEzdStatus";
+import { EZD_STATUS_LABELS, getActionEzdState } from "../actionEzdStatus";
 import { buildHealthPromotionReportCsv } from "../../../utils/reportExport";
+import { copyTextToClipboard } from "../../../utils/emailUtils";
 import { downloadBlob } from "../../../utils/downloadHelper";
 import { INSTITUTION_FILE_PREFIX } from "../../../constants";
 
@@ -68,9 +69,11 @@ export function useActionSelection({
 
   const handleBulkDelete = useCallback(async () => {
     if (!selectedActionIds.size) return;
+    let done = 0;
     try {
       for (const id of selectedActionIds) {
         await onDeleteAction(id);
+        done++;
         setSelectedActionIds((prev) => {
           const next = new Set(prev);
           next.delete(id);
@@ -79,7 +82,7 @@ export function useActionSelection({
       }
       toast.success("Usunięto wybrane działania");
     } catch (error) {
-      toast.error("Błąd podczas usuwania wybranych działań");
+      toast.error(`Usunięto ${done} z ${selectedActionIds.size} działań. Pozostałe są bez zmian i nadal zaznaczone.`);
       throw error;
     }
   }, [selectedActionIds, onDeleteAction]);
@@ -87,24 +90,37 @@ export function useActionSelection({
 
 
   const handleBulkMarkEzd = useCallback(async (status: "do_ezd" | "w_ezd") => {
-    if (!selectedActionIds.size) return;
-    try {
-      for (const id of selectedActionIds) await onUpdateAction(id, { ezdStatus: status });
-      toast.success(`Zaktualizowano status EZD (${status}) dla ${selectedActionIds.size} działań`);
-    } catch {
-      toast.error("Błąd podczas aktualizacji statusu EZD");
+    // Publikacje i wpisy z „EZD: nie dotyczy” nie mają sprawy w EZD, więc ich statusu nie ruszamy.
+    const targets = actions.filter(
+      (a) => selectedActionIds.has(a.id) && !["publication", "not_applicable"].includes(getActionEzdState(a))
+    );
+    const skipped = selectedActionIds.size - targets.length;
+    const skippedNote = skipped ? ` Pominięto ${skipped}, których EZD nie dotyczy.` : "";
+    if (!targets.length) {
+      if (skipped) toast.info("Zaznaczonych działań EZD nie dotyczy.");
+      return;
     }
-  }, [selectedActionIds, onUpdateAction]);
+    let done = 0;
+    try {
+      for (const { id } of targets) {
+        await onUpdateAction(id, { ezdStatus: status });
+        done++;
+      }
+      toast.success(`Ustawiono status „${EZD_STATUS_LABELS[status]}” dla ${done} działań.${skippedNote}`);
+    } catch {
+      toast.error(`Status EZD zmieniono dla ${done} z ${targets.length} działań. Pozostałe są bez zmian.`);
+    }
+  }, [actions, selectedActionIds, onUpdateAction]);
 
   const handleBulkExportCsv = useCallback(() => {
     const selected = actions.filter((a) => selectedActionIds.has(a.id));
     if (!selected.length) return;
-    const csv = buildHealthPromotionReportCsv(selected);
+    const csv = buildHealthPromotionReportCsv(selected, { detailed: true });
     downloadBlob(new Blob([csv], { type: "text/csv;charset=utf-8" }), `${INSTITUTION_FILE_PREFIX}_wybrane-dzialania-${selected.length}.csv`);
     toast.success(`Wyeksportowano ${selected.length} wybranych działań do pliku CSV`);
   }, [actions, selectedActionIds]);
 
-  const handleBulkCopySummary = useCallback(() => {
+  const handleBulkCopySummary = useCallback(async () => {
     const selected = actions.filter((a) => selectedActionIds.has(a.id));
     if (!selected.length) return;
     const direct = selected.reduce((s, a) => s + (Number(a.participantsCount) || 0), 0);
@@ -115,8 +131,8 @@ export function useActionSelection({
         .map((a) => `- ${a.date} | ${a.title} | ${a.facilityName || a.municipality || "-"} | ODB: ${a.participantsCount || 0} | MAT: ${a.materialsDistributedCount || 0}`)
         .join("\n") +
       `\n\nPodsumowanie: ${selected.length} działań, ${direct} odbiorców bezpośrednich, ${mat} rozdanych materiałów.`;
-    navigator.clipboard.writeText(summary);
-    toast.success("Skopiowano podsumowanie wybranych działań do schowka");
+    if (await copyTextToClipboard(summary)) toast.success("Skopiowano podsumowanie wybranych działań do schowka");
+    else toast.error("Nie udało się skopiować podsumowania");
   }, [actions, selectedActionIds]);
 
   const isAllSelected = filteredActions.length > 0 && selectedActionIds.size === filteredActions.length;

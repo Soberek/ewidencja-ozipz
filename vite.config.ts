@@ -29,6 +29,8 @@ export default defineConfig({
     setupFiles: ["./src/test/setup.ts"],
     testTimeout: 15000,
     hookTimeout: 15000,
+    // date-fns to setki małych plików; scalone raz nie są ładowane od nowa w każdym pliku testów.
+    deps: { optimizer: { web: { enabled: true, include: ["date-fns", "date-fns/locale/pl"] }, ssr: { enabled: true, include: ["date-fns", "date-fns/locale/pl"] } } },
     coverage: {
       provider: "v8",
       include: ["src/**/*.{ts,tsx}"],

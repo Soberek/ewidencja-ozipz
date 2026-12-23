@@ -1,3 +1,4 @@
+import { yearsWithActions } from "../../../utils/registerConfig";
 import { useDeferredValue, useMemo } from "react";
 import type { OzipzAction, OzipzProgram } from "../../../types/ozipz.types";
 import { filterActionsList, generateActiveFilterChips } from "./actionsFilterLogic";
@@ -21,9 +22,7 @@ export function useActionsFiltering({ actions, programs, onDeleteAction, onUpdat
   const tools = useActionToolsState();
 
   const availableYears = useMemo(() => {
-    const years = new Set(actions.map((a) => (a.date || "").slice(0, 4)).filter((y) => /^\d{4}$/.test(y)));
-    years.add(String(currentYear));
-    return [...years].sort((a, b) => b.localeCompare(a));
+    return yearsWithActions(actions, currentYear);
   }, [actions, currentYear]);
 
   // Pole wyszukiwania odświeża się od razu, a filtrowanie i tabela nadążają w tle (bez przycinania przy pisaniu).
@@ -38,7 +37,7 @@ export function useActionsFiltering({ actions, programs, onDeleteAction, onUpdat
       materialsOnlyFilter: filterState.materialsOnlyFilter, quickFilterPublications: filterState.quickFilterPublications,
       hidePublications: filterState.hidePublications, selectedMunicipalities: filterState.selectedMunicipalities,
       selectedPrograms: filterState.selectedPrograms, selectedActivityTypes: filterState.selectedActivityTypes,
-      selectedTopics: filterState.selectedTopics, educatorFilter: filterState.educatorFilter,
+      educatorFilter: filterState.educatorFilter,
       ezdFilter: filterState.ezdFilter,
     });
   }, [
@@ -46,7 +45,7 @@ export function useActionsFiltering({ actions, programs, onDeleteAction, onUpdat
     filterState.quickFilterEzd, filterState.quickFilterProgramOnly,
     filterState.materialsOnlyFilter, filterState.quickFilterPublications,
     filterState.hidePublications, filterState.selectedMunicipalities, filterState.selectedPrograms,
-    filterState.selectedActivityTypes, filterState.selectedTopics, filterState.educatorFilter,
+    filterState.selectedActivityTypes, filterState.educatorFilter,
     filterState.ezdFilter,
   ]);
 
@@ -58,7 +57,7 @@ export function useActionsFiltering({ actions, programs, onDeleteAction, onUpdat
       quickFilterEzd: filterState.quickFilterEzd, quickFilterProgramOnly: filterState.quickFilterProgramOnly,
       materialsOnlyFilter: filterState.materialsOnlyFilter,
       selectedMunicipalities: filterState.selectedMunicipalities, selectedPrograms: filterState.selectedPrograms,
-      selectedActivityTypes: filterState.selectedActivityTypes, selectedTopics: filterState.selectedTopics,
+      selectedActivityTypes: filterState.selectedActivityTypes,
       educatorFilter: filterState.educatorFilter, ezdFilter: filterState.ezdFilter,
     },
     filterState,
@@ -69,7 +68,7 @@ export function useActionsFiltering({ actions, programs, onDeleteAction, onUpdat
     filterState.search, filterState.effectivePeriod, filterState.yearFilter, filterState.statusFilter,
     filterState.publicationsMode, filterState.quickFilterEzd, filterState.quickFilterProgramOnly,
     filterState.materialsOnlyFilter, filterState.selectedMunicipalities,
-    filterState.selectedPrograms, filterState.selectedActivityTypes, filterState.selectedTopics,
+    filterState.selectedPrograms, filterState.selectedActivityTypes,
     filterState.educatorFilter, filterState.ezdFilter, filterState.defaultMonth, filterState.defaultYear, programs,
     ]);
 

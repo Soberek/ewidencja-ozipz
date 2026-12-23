@@ -25,6 +25,8 @@ export interface ActionsMonthManagementModalProps {
   currentYear: number;
   closedMonths: Set<string>;
   onToggleMonthLock: (monthKey: string) => void;
+  /** Zamyka naraz wszystkie miesiące zakończonego roku. */
+  onCloseYear?: (year: number) => void;
   locksStatus?: "loading" | "ready" | "error";
   pendingMonth?: string | null;
   onRetry?: () => void;
@@ -36,12 +38,15 @@ export function ActionsMonthManagementModal({
   currentYear,
   closedMonths,
   onToggleMonthLock,
+  onCloseYear,
   locksStatus = "ready",
   pendingMonth = null,
   onRetry,
 }: ActionsMonthManagementModalProps) {
   const [year, setYear] = useState(String(currentYear));
   const isValidYear = /^\d{4}$/.test(year) && Number(year) >= 2000 && Number(year) <= 2100;
+  const isPastYear = isValidYear && Number(year) < new Date().getFullYear();
+  const openCount = MONTH_NAMES.filter((_, index) => !closedMonths.has(`${year}-${String(index + 1).padStart(2, "0")}`)).length;
   return (
     <ModalDialog
       isOpen={isOpen}
@@ -62,6 +67,8 @@ export function ActionsMonthManagementModal({
           </div>
           <p className="mt-1 text-[11px] leading-relaxed text-blue-800 dark:text-blue-300">
             Zaleca się zamykanie miesięcy po złożeniu sprawozdania okresowego do Wojewódzkiej Stacji lub GIS.
+            Zamknięcie zapamiętuje też symbole JRWA programów, podział programowe/nieprogramowe i obszary GIS, więc późniejsze
+            zmiany w słownikach nie zmienią sprawozdań za ten miesiąc. Aby je uwzględnić, otwórz miesiąc i zamknij go ponownie.
           </p>
         </div>
 
@@ -117,9 +124,14 @@ export function ActionsMonthManagementModal({
           })}
         </div>}
 
-        <div className="flex justify-end pt-2">
+        <div className="flex justify-end gap-2 pt-2">
+          {onCloseYear && isPastYear && locksStatus === "ready" && openCount > 0 && (
+            <Button size="sm" variant="outline" disabled={Boolean(pendingMonth)} onClick={() => onCloseYear(Number(year))} className="gap-1 text-xs font-semibold">
+              <Lock className="size-3.5" /> Zamknij cały rok {year}
+            </Button>
+          )}
           <Button size="sm" onClick={onClose} className="text-xs font-semibold cursor-pointer">
-            Zamknij
+            Gotowe
           </Button>
         </div>
       </div>

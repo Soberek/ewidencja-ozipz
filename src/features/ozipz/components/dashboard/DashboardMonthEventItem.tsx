@@ -1,120 +1,63 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import {
-  CheckCircle2,
-  AlertTriangle,
-  Building2,
-  ShieldCheck,
-  PlusCircle,
-  ArrowRight,
-} from "lucide-react";
+import { ArrowRight, Plus } from "lucide-react";
 import { formatDatePl } from "../../utils/dateUtils";
+import type { EnrichedScheduleEvent } from "../../utils/scheduleExecutionUtils";
 import type { OzipzScheduleEvent } from "../../types/ozipz.types";
 
+const STATUS_BADGES = {
+  wykonane: { label: "Wykonane", variant: "success-soft" },
+  w_trakcie: { label: "W toku", variant: "warning-soft" },
+  odroczone: { label: "Odroczone", variant: "destructive-soft" },
+  odwolane: { label: "Odwołane", variant: "muted" },
+  zaplanowane: { label: "Do realizacji", variant: "info-soft" },
+} as const;
+
 interface DashboardMonthEventItemProps {
-  event: OzipzScheduleEvent;
-  isCompleted: boolean;
-  isPostponed: boolean;
+  event: EnrichedScheduleEvent;
   jrwaInfo: {
     symbol: string;
     label: string;
     description?: string;
   } | null;
   onRegisterAction: (event: OzipzScheduleEvent) => void;
-  onNavigateToActions: () => void;
+  onShowActions: () => void;
 }
 
-export function DashboardMonthEventItem({
-  event,
-  isCompleted,
-  isPostponed,
-  jrwaInfo,
-  onRegisterAction,
-  onNavigateToActions,
-}: DashboardMonthEventItemProps) {
+export function DashboardMonthEventItem({ event, jrwaInfo, onRegisterAction, onShowActions }: DashboardMonthEventItemProps) {
+  const status = STATUS_BADGES[event.effectiveStatus];
+  const isRange = Boolean(event.endDate) && event.endDate!.slice(0, 10) !== event.eventDate.slice(0, 10);
+
   return (
-    <div
-      className={`p-2.5 rounded-[3px] border transition-colors flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 text-xs ${
-        isCompleted
-          ? "bg-emerald-500/5 border-emerald-500/30"
-          : isPostponed
-          ? "bg-rose-500/5 border-rose-500/30"
-          : "bg-card border-border hover:bg-muted/30"
-      }`}
-    >
-      <div className="space-y-1 min-w-0">
-        <div className="flex items-center gap-2 flex-wrap">
-          <span className="font-mono font-bold text-foreground bg-muted px-1.5 py-0.5 rounded text-[11px] shrink-0">
-            {formatDatePl(event.eventDate)}
+    <div className="flex flex-col justify-between gap-2 rounded-[3px] border border-border bg-card p-2.5 text-xs transition-colors hover:bg-muted/30 sm:flex-row sm:items-center">
+      <div className="min-w-0 space-y-1">
+        <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+          <span className="min-w-0 break-words font-bold text-foreground">{event.title}</span>
+          <Badge variant={status.variant} className="px-1.5 py-0 text-[11px]">{status.label}</Badge>
+        </div>
+        <p className="break-words text-[11px] text-muted-foreground">
+          <span className="tabular-nums text-foreground/80">
+            {formatDatePl(event.eventDate)}{isRange && ` – ${formatDatePl(event.endDate)}`}
           </span>
-          <span className="font-bold text-foreground truncate">{event.title}</span>
-
-          {isCompleted ? (
-            <Badge
-              variant="secondary"
-              className="text-[9.5px] bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 font-bold py-0 px-1.5 flex items-center gap-1"
-            >
-              <CheckCircle2 className="size-2.5" /> WYKONANE
-            </Badge>
-          ) : isPostponed ? (
-            <Badge variant="destructive" className="text-[9.5px] py-0 px-1.5 font-bold flex items-center gap-1">
-              <AlertTriangle className="size-2.5" /> ODROCZONE
-            </Badge>
-          ) : (
-            <Badge
-              variant="outline"
-              className="text-[9.5px] bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/30 font-bold py-0 px-1.5"
-            >
-              DO REALIZACJI
-            </Badge>
-          )}
-        </div>
-
-        <div className="flex items-center gap-2.5 text-[11px] text-muted-foreground flex-wrap pt-0.5">
-          {event.location && (
-            <span className="flex items-center gap-1 truncate max-w-xs text-foreground/80">
-              <Building2 className="size-3 shrink-0 text-muted-foreground" /> {event.location}
-            </span>
-          )}
-          {jrwaInfo && (
-            <span
-              className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-indigo-50/80 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800/60 font-semibold text-[10.5px]"
-              title={jrwaInfo.description}
-            >
-              <ShieldCheck className="size-3 text-indigo-600 dark:text-indigo-400 shrink-0" />
-              {jrwaInfo.symbol ? (
-                <>
-                  <span className="font-mono font-bold">JRWA {jrwaInfo.symbol}:</span>
-                  <span>{jrwaInfo.label}</span>
-                </>
-              ) : (
-                <span>{jrwaInfo.label}</span>
-              )}
-            </span>
-          )}
-        </div>
-      </div>
-
-      <div className="shrink-0 flex items-center gap-1.5 self-end sm:self-center">
-        {!isCompleted ? (
-          <Button
-            size="sm"
-            onClick={() => onRegisterAction(event)}
-            className="h-7 text-[11px] font-semibold gap-1 px-2.5 bg-primary text-primary-foreground hover:bg-primary/90 rounded-[2px]"
-          >
-            <PlusCircle className="size-3" /> Zarejestruj wykonanie
-          </Button>
-        ) : (
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={onNavigateToActions}
-            className="h-7 text-[11px] font-semibold gap-1 px-2 border-emerald-500/40 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-500/10 rounded-[2px]"
-          >
-            Zobacz w działaniach <ArrowRight className="size-3" />
-          </Button>
+          {event.location && <> · {event.location}</>}
+        </p>
+        {jrwaInfo && (
+          <p className="break-words text-[11px] text-muted-foreground" title={jrwaInfo.description}>
+            {jrwaInfo.symbol && <span className="font-semibold text-foreground/80">JRWA {jrwaInfo.symbol}: </span>}
+            <span>{jrwaInfo.label}</span>
+          </p>
         )}
       </div>
+
+      {event.effectiveStatus === "wykonane" ? (
+        <Button size="sm" variant="ghost" onClick={onShowActions} className="h-7 shrink-0 gap-1 self-start rounded-[2px] px-2 text-[11px] sm:self-center">
+          Zobacz w działaniach <ArrowRight className="size-3" />
+        </Button>
+      ) : event.effectiveStatus !== "odwolane" ? (
+        <Button size="sm" variant="outline" onClick={() => onRegisterAction(event)} className="h-7 shrink-0 gap-1 self-start rounded-[2px] px-2 text-[11px] sm:self-center">
+          <Plus className="size-3" /> Zarejestruj wykonanie
+        </Button>
+      ) : null}
     </div>
   );
 }

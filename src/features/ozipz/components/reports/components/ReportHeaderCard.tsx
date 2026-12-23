@@ -1,7 +1,6 @@
 import { useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import {
@@ -60,7 +59,9 @@ export function ReportHeaderCard({
   onExportAnnex,
 }: ReportHeaderCardProps) {
   // Bez sztywnej granicy: można wybrać do następnego roku (plan mierników przygotowywany z wyprzedzeniem).
-  const maxReportYear = new Date().getFullYear() + 1;
+  const maxReportYear = Math.max(new Date().getFullYear() + 1, year);
+  const minReportYear = Math.min(2020, year);
+  const yearOptions = Array.from({ length: maxReportYear - minReportYear + 1 }, (_, index) => maxReportYear - index);
   const staffStore = useStaff();
   const dbStaff = staffStore?.staff || EMPTY_LIST;
 
@@ -170,33 +171,31 @@ export function ReportHeaderCard({
         {/* Form Controls: Year and Responsible Person */}
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 border-t border-border/70 pt-3">
           <div className="space-y-1">
-            <Label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground">
+            <Label htmlFor="report-year" className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground">
               Rok sprawozdawczy
             </Label>
             <div className="relative">
-              <Input
-                type="number"
-                min={2020}
-                max={maxReportYear}
+              <select
+                id="report-year"
                 value={year}
-                onChange={(e) => {
-                  const val = Number(e.target.value);
-                  if (Number.isInteger(val) && val >= 2020 && val <= maxReportYear) {
-                    onYearChange(val);
-                  }
-                }}
-                className="h-8 rounded-[3px] font-mono text-xs font-semibold pl-8"
-              />
-              <Calendar className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground" />
+                onChange={(e) => onYearChange(Number(e.target.value))}
+                className="h-8 w-full rounded-[3px] border border-border bg-background pl-8 pr-3 text-xs font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-ring cursor-pointer"
+              >
+                {yearOptions.map((option) => (
+                  <option key={option} value={option}>{option}</option>
+                ))}
+              </select>
+              <Calendar className="absolute left-2.5 top-1/2 -translate-y-1/2 size-3.5 text-muted-foreground pointer-events-none" />
             </div>
           </div>
 
           {!miernikMode && <div className="space-y-1 sm:col-span-1 md:col-span-2">
-            <Label className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground">
+            <Label htmlFor="report-person" className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground">
               Osoba sporządzająca sprawozdanie
             </Label>
             <div className="relative">
               <select
+                id="report-person"
                 value={preparedPersonId}
                 onChange={(e) => onPreparedPersonChange(e.target.value)}
                 className="h-8 w-full rounded-[3px] border border-border bg-background pl-8 pr-3 text-xs font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-ring cursor-pointer"

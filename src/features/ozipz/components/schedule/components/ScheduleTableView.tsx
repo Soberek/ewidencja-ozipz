@@ -30,6 +30,9 @@ export interface ScheduleTableViewProps {
   onEdit: (event: OzipzScheduleEvent) => void;
   onDelete: (id: string) => void | Promise<void>;
   onOpenAdd: () => void;
+  /** Kopiowanie planu z poprzedniego roku – gdy oglądany rok jest pusty, a poprzedni nie. */
+  onCopyPlan?: () => void;
+  year?: number;
   onClearFilters: () => void;
   isFiltered: boolean;
 }
@@ -42,6 +45,8 @@ export function ScheduleTableView({
   onEdit,
   onDelete,
   onOpenAdd,
+  onCopyPlan,
+  year,
   onClearFilters,
   isFiltered,
 }: ScheduleTableViewProps) {
@@ -333,16 +338,18 @@ export function ScheduleTableView({
     return (
       <EmptyState
         icon={CalendarIcon}
-        title={isFiltered ? "Brak pasujących zadań planu" : "Harmonogram jest pusty"}
+        title={isFiltered ? "Brak pasujących zadań planu" : year ? `Harmonogram na rok ${year} jest pusty` : "Harmonogram jest pusty"}
         description={
           isFiltered
             ? "Żadne zadanie planu pracy nie spełnia wprowadzonych kryteriów wyszukiwania lub wybranego miesiąca."
+            : onCopyPlan
+            ? "Możesz skopiować plan z poprzedniego roku i poprawić tylko różnice albo dodać zadania od początku."
             : "Nie wprowadzono jeszcze zadań do harmonogramu pracy na ten rok."
         }
         actionLabel={isFiltered ? undefined : "Dodaj pierwsze zadanie"}
         onAction={isFiltered ? undefined : onOpenAdd}
-        secondaryActionLabel={isFiltered ? "Wyczyść filtry" : undefined}
-        onSecondaryAction={isFiltered ? onClearFilters : undefined}
+        secondaryActionLabel={isFiltered ? "Wyczyść filtry" : onCopyPlan ? `Kopiuj plan z roku ${(year ?? 0) - 1}` : undefined}
+        onSecondaryAction={isFiltered ? onClearFilters : onCopyPlan}
         className="my-4"
       />
     );

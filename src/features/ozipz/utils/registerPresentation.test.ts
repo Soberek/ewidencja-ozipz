@@ -21,7 +21,7 @@ it("quotes every register cell and neutralizes spreadsheet formulas", async () =
     reader.readAsText(blob);
   });
   expect(filename).toMatch(/^rejestr_informacje_\d{4}-\d{2}-\d{2}\.csv$/);
-  expect(csv).toContain('"\'=1+1";"2026-09-26";"\'+SUM(1)"');
+  expect(csv).toContain('"\'=1+1";"26.09.2026";"\'+SUM(1)"');
   expect(csv).toContain('"\' \t@SUM(1)";"Said ""hello"""');
   download.mockRestore();
 });

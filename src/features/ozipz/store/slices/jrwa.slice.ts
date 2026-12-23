@@ -1,7 +1,7 @@
 import { OzipzDbService } from "../../../../db/client";
 import type { JrwaSlice, SliceCreator } from "./types";
 
-export const createJrwaSlice: SliceCreator<JrwaSlice> = (set) => ({
+export const createJrwaSlice: SliceCreator<JrwaSlice> = (set, get) => ({
   jrwaCases: [],
 
   addJrwaCase: async (c) => {
@@ -11,12 +11,14 @@ export const createJrwaSlice: SliceCreator<JrwaSlice> = (set) => ({
   },
 
   updateJrwaCase: async (id, updates) => {
+    const previous = get().jrwaCases.find((row) => row.id === id);
     await OzipzDbService.updateJrwaCase(id, updates);
     set((state) => ({
       jrwaCases: state.jrwaCases.map((c) =>
         c.id === id ? { ...c, ...updates, updatedAt: new Date().toISOString() } : c
       ),
     }));
+    if (updates.fullCaseSign !== undefined && updates.fullCaseSign !== previous?.fullCaseSign) await get().reloadRecords();
   },
 
   deleteJrwaCase: async (id) => {

@@ -57,7 +57,7 @@ export function ContactsTableView({
         sortable: true,
         sortFn: (a, b) => (a.name || "").localeCompare(b.name || "", "pl"),
         cell: ({ row }) => (
-          <div className="min-w-[200px] max-w-[340px] space-y-0.5">
+          <div className="min-w-[180px] max-w-[220px] space-y-0.5">
             <div className="flex items-start gap-1.5">
               <span
                 className="font-semibold text-xs text-foreground line-clamp-2 break-words leading-tight block"

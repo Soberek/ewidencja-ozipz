@@ -72,9 +72,6 @@ describe("Actions List Components", () => {
     const mockActivityTypes: OzipzDictionaryItem[] = [
       { id: "a1", dictType: "activity_type", code: "prelekcja", label: "Prelekcja (warsztat)", isSystem: true, createdAt: "", updatedAt: "" },
     ];
-    const mockTopics: OzipzDictionaryItem[] = [
-      { id: "t1", dictType: "topic", code: "tyton", label: "Tytoń i e-papierosy", isSystem: true, createdAt: "", updatedAt: "" },
-    ];
     const mockStaff: OzipzStaff[] = [
       { id: "s1", fullName: "Jan Kowalski", role: "asystent", email: "jan@psse.gov.pl", phone: "123", active: true, createdAt: "", updatedAt: "" },
     ];
@@ -88,8 +85,6 @@ describe("Actions List Components", () => {
         onProgramChange={vi.fn()}
         activityTypeFilter=""
         onActivityTypeChange={vi.fn()}
-        topicFilter=""
-        onTopicChange={vi.fn()}
         educatorFilter=""
         onEducatorChange={vi.fn()}
         ezdFilter="all"
@@ -97,7 +92,6 @@ describe("Actions List Components", () => {
         municipalities={mockMunicipalities}
         programs={mockPrograms}
         activityTypes={mockActivityTypes}
-        topics={mockTopics}
         staff={mockStaff}
       />
     );
@@ -117,8 +111,6 @@ describe("Actions List Components", () => {
         onProgramChange={vi.fn()}
         activityTypeFilter=""
         onActivityTypeChange={vi.fn()}
-        topicFilter=""
-        onTopicChange={vi.fn()}
         educatorFilter=""
         onEducatorChange={vi.fn()}
         ezdFilter="all"
@@ -126,7 +118,6 @@ describe("Actions List Components", () => {
         municipalities={mockMunicipalities}
         programs={mockPrograms}
         activityTypes={mockActivityTypes}
-        topics={mockTopics}
         staff={mockStaff}
       />
     );
@@ -134,10 +125,9 @@ describe("Actions List Components", () => {
     expect(screen.getByText(/Gmina/)).toBeDefined();
     expect(screen.getByText(/Program/)).toBeDefined();
     expect(screen.getByText(/Forma/)).toBeDefined();
-    expect(screen.getByText(/Tematyka/)).toBeDefined();
     expect(screen.getAllByText(/Edukator/).length).toBeGreaterThanOrEqual(1);
     expect(screen.getAllByText(/Status EZD/).length).toBeGreaterThanOrEqual(1);
-    for (const name of ["Gmina (1)", "Program", "Forma", "Tematyka", "Edukator", "Status EZD"]) {
+    for (const name of ["Gmina (1)", "Program", "Forma", "Edukator", "Status EZD"]) {
       expect(screen.getByLabelText(name).tagName).toBe("BUTTON");
     }
     fireEvent.click(screen.getByRole("button", { name: "Usuń filtr gminy Barlinek" }));
@@ -232,6 +222,16 @@ describe("Actions List Components", () => {
     fireEvent.change(screen.getByLabelText("Rok"), { target: { value: "2025" } });
     fireEvent.click(screen.getAllByTitle("Zablokuj miesiąc")[0]);
     expect(handleToggle).toHaveBeenCalledWith("2025-01");
+  });
+
+  it("zamyka cały rok naraz, ale tylko zakończony", () => {
+    const onCloseYear = vi.fn();
+    const thisYear = new Date().getFullYear();
+    render(<ActionsMonthManagementModal isOpen onClose={vi.fn()} currentYear={thisYear} closedMonths={new Set()} onToggleMonthLock={vi.fn()} onCloseYear={onCloseYear} />);
+    expect(screen.queryByText(/Zamknij cały rok/)).toBeNull();
+    fireEvent.change(screen.getByLabelText("Rok"), { target: { value: String(thisYear - 1) } });
+    fireEvent.click(screen.getByText(/Zamknij cały rok/));
+    expect(onCloseYear).toHaveBeenCalledWith(thisYear - 1);
   });
 
   it("offers to add the first action when the register is empty", () => {

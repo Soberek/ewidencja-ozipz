@@ -168,6 +168,7 @@ async function resolveService(): Promise<IOzipzDatabaseService> {
 }
 
 export const OzipzDbService: IOzipzDatabaseService = {
+  async getMonthClassifications() { return (await resolveService()).getMonthClassifications(); },
   async getClosedMonths() { return (await resolveService()).getClosedMonths(); },
   async setMonthClosed(monthKey, closed) { return (await resolveService()).setMonthClosed(monthKey, closed); },
   async getActions() { return (await resolveService()).getActions(); },

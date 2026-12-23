@@ -1,34 +1,43 @@
 import { useMemo } from "react";
+import { useShallow } from "zustand/react/shallow";
 import type { OzipzDictionaryItem } from "../../types/ozipz.types";
 import { useOzipzDbStore } from "../../store/useOzipzDbStore";
-import { buildDictionaryUsageIndex, type DictionaryUsageIndex } from "../../utils/dictionaryUsage";
+import {
+  buildDictionaryUsageIndex,
+  findValuesOutsideDictionary,
+  type DictionaryUsageData,
+  type DictionaryUsageIndex,
+  type ValueOutsideDictionary,
+} from "../../utils/dictionaryUsage";
 
 const EMPTY_INDEX: DictionaryUsageIndex = new Map();
 
+function useDictionaryUsageData(): DictionaryUsageData {
+  return useOzipzDbStore(
+    useShallow((s) => ({
+      actions: s.actions,
+      scheduleEvents: s.scheduleEvents,
+      materials: s.materials,
+      distributions: s.distributions,
+      facilities: s.facilities,
+      jrwaCases: s.jrwaCases,
+      staff: s.staff,
+      contacts: s.contacts,
+      scans: s.scans,
+      programs: s.programs,
+      templates: s.templates,
+    }))
+  );
+}
+
 /** Indeks użycia pozycji słownikowych liczony na danych ze store'a. */
 export function useDictionaryUsageIndex(items: OzipzDictionaryItem[], enabled = true): DictionaryUsageIndex {
-  const actions = useOzipzDbStore((s) => s.actions);
-  const scheduleEvents = useOzipzDbStore((s) => s.scheduleEvents);
-  const materials = useOzipzDbStore((s) => s.materials);
-  const distributions = useOzipzDbStore((s) => s.distributions);
-  const facilities = useOzipzDbStore((s) => s.facilities);
-  const jrwaCases = useOzipzDbStore((s) => s.jrwaCases);
-  const staff = useOzipzDbStore((s) => s.staff);
-  const contacts = useOzipzDbStore((s) => s.contacts);
-  const scans = useOzipzDbStore((s) => s.scans);
+  const data = useDictionaryUsageData();
+  return useMemo(() => (enabled ? buildDictionaryUsageIndex(items, data) : EMPTY_INDEX), [enabled, items, data]);
+}
 
-  return useMemo(() => {
-    if (!enabled) return EMPTY_INDEX;
-    return buildDictionaryUsageIndex(items, {
-      actions,
-      scheduleEvents,
-      materials,
-      distributions,
-      facilities,
-      jrwaCases,
-      staff,
-      contacts,
-      scans,
-    });
-  }, [enabled, items, actions, scheduleEvents, materials, distributions, facilities, jrwaCases, staff, contacts, scans]);
+/** Wartości z rekordów, których brakuje w wybranym słowniku. */
+export function useValuesOutsideDictionary(dictType: string, items: OzipzDictionaryItem[]): ValueOutsideDictionary[] {
+  const data = useDictionaryUsageData();
+  return useMemo(() => findValuesOutsideDictionary(dictType, items, data), [dictType, items, data]);
 }

@@ -1,6 +1,7 @@
 import { useMemo } from "react";
 import { useOzipzDbStore } from "../store/useOzipzDbStore";
 import { calculateTotalRecipients } from "../utils/ozipzCalculations";
+import { isActionCountedInReports } from "../utils/calculators/actionMetrics";
 import { parseRegisterMappings, resolveActionRegisters } from "../utils/registerConfig";
 import { CANONICAL_EDUCATION_TYPES } from "../constants";
 import type { OzipzAction, OzipzDictionaryItem } from "../types/ozipz.types";
@@ -170,7 +171,7 @@ export function useOzipzDb() {
       wizytacje: [],
     };
 
-    store.actions.forEach((a) => {
+    store.actions.filter(isActionCountedInReports).forEach((a) => {
       const matched = resolveActionRegisters({ action: a, mappings: registerMappings });
       matched.forEach((key) => {
         if (result[key]) result[key].push(a);

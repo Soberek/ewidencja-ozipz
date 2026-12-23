@@ -113,7 +113,7 @@ describe("Sprawy JRWA: przypadki brzegowe", () => {
       expect(copyBtn.querySelector(".lucide-copy")).toBeNull();
     });
 
-    it("Dialog: clicking handleCopySign writes to clipboard, sets visual confirmation, and reverts after timeout", () => {
+    it("Dialog: clicking handleCopySign writes to clipboard, sets visual confirmation, and reverts after timeout", async () => {
       render(
         <JrwaCaseDetailsDialog
           isOpen={true}
@@ -129,6 +129,7 @@ describe("Sprawy JRWA: przypadki brzegowe", () => {
       expect(screen.getByText("Kopiuj Znak")).toBeDefined();
 
       fireEvent.click(copyBtn);
+      await act(async () => { await Promise.resolve(); });
 
       expect(navigator.clipboard.writeText).toHaveBeenCalledWith("PSSE.OZiPZ.9011.42.2026");
       expect(screen.getByText("Skopiowano!")).toBeDefined();
@@ -141,7 +142,7 @@ describe("Sprawy JRWA: przypadki brzegowe", () => {
       expect(screen.getByText("Kopiuj Znak")).toBeDefined();
     });
 
-    it("Generator Card: copies sign when present and displays visual confirmation", () => {
+    it("Generator Card: copies sign when present and displays visual confirmation", async () => {
       render(
         <JrwaSignGeneratorCard
           section="PSSE.OZiPZ"
@@ -162,6 +163,7 @@ describe("Sprawy JRWA: przypadki brzegowe", () => {
       expect(screen.getByText("Kopiuj")).toBeDefined();
 
       fireEvent.click(copyBtn);
+      await act(async () => { await Promise.resolve(); });
 
       expect(navigator.clipboard.writeText).toHaveBeenCalledWith("PSSE.OZiPZ.9011.5.2026");
       expect(screen.getByText("Skopiowano")).toBeDefined();
@@ -197,7 +199,7 @@ describe("Sprawy JRWA: przypadki brzegowe", () => {
       expect(navigator.clipboard.writeText).not.toHaveBeenCalled();
     });
 
-    it("clipboard undefined (insecure context) does NOT crash dialog or generator", () => {
+    it("clipboard undefined (insecure context) does NOT crash dialog or generator", async () => {
       // simulate missing navigator.clipboard
       (navigator as any).clipboard = undefined;
 
@@ -215,7 +217,9 @@ describe("Sprawy JRWA: przypadki brzegowe", () => {
 
       const dialogCopyBtn = screen.getByRole("button", { name: /Kopiuj Znak/i });
       expect(() => fireEvent.click(dialogCopyBtn)).not.toThrow();
-      expect(screen.getByText("Skopiowano!")).toBeDefined();
+      await act(async () => { await Promise.resolve(); });
+      // Bez schowka nic nie skopiowano, więc nie wolno tego potwierdzić.
+      expect(screen.queryByText("Skopiowano!")).toBeNull();
 
       // In Generator
       render(
@@ -236,6 +240,7 @@ describe("Sprawy JRWA: przypadki brzegowe", () => {
 
       const genCopyBtn = screen.getAllByTitle("Kopiuj pełny znak sprawy do schowka")[0];
       expect(() => fireEvent.click(genCopyBtn)).not.toThrow();
+      await act(async () => { await Promise.resolve(); });
     });
   });
 

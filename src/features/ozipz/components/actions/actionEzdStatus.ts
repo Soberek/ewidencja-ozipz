@@ -4,7 +4,7 @@ import { isPublicationActionType } from "./editor/editorUtils";
 export type ActionEzdState = "publication" | "registered" | "pending" | "not_applicable";
 
 export function getActionEzdState(action: OzipzAction): ActionEzdState {
-  if (isPublicationActionType(action.actionType)) return "publication";
+  if (isPublicationActionType(action)) return "publication";
   if (action.ezdStatus === "nie_dotyczy" || action.ezdStatus === "brak_ezd") return "not_applicable";
   if (action.ezdStatus === "do_ezd") return "pending";
   if (action.ezdStatus === "w_ezd" || action.ezdStatus === "zarejestrowana" || (!action.ezdStatus && Boolean(action.jrwaSign?.trim()))) {

@@ -1,3 +1,4 @@
+import { orderedRecipientGroups } from "../../../utils/recipientGroups";
 import { useMemo } from "react";
 import { DatePicker } from "@/components/ui/date-picker";
 import { Building2, School } from "lucide-react";
@@ -49,9 +50,11 @@ export function ScheduleLocationDatesFields({
     badge: facility.isComplex ? "Zespół" : undefined,
   })), [facilities]);
 
-  const recipientOptions: SelectOption[] = useMemo(() => recipientGroups.map((group) => ({
-    value: group.label,
-    label: group.label,
+  const recipientOptions: SelectOption[] = useMemo(() => orderedRecipientGroups(recipientGroups).map(({ item, category }) => ({
+    value: item.label,
+    label: item.label,
+    description: item.description,
+    group: category,
   })), [recipientGroups]);
 
   return (

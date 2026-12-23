@@ -250,7 +250,7 @@ describe("Gmina bez prefiksu „Gmina”", () => {
       search: "", effectivePeriod: "", statusFilter: "wszystkie", quickFilterEzd: false,
       quickFilterProgramOnly: false, materialsOnlyFilter: false, quickFilterPublications: false,
       hidePublications: false, selectedMunicipalities: ["Gmina Myślibórz"], selectedPrograms: [], selectedActivityTypes: [],
-      selectedTopics: [], educatorFilter: "", ezdFilter: "all",
+      educatorFilter: "", ezdFilter: "all",
     });
     expect(filtered.map((a) => a.id).sort()).toEqual(["a", "b"]);
   });

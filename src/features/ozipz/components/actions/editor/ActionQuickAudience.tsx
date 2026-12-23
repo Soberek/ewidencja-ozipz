@@ -8,6 +8,7 @@ import { AlertTriangle, Copy, Plus, Trash2, Users } from "lucide-react";
 import type { AudienceGroupBlock, RecipientSubItem } from "./editor.types";
 import type { useActionEditorState } from "./useActionEditorState";
 import type { OzipzDictionaryItem } from "../../../types/ozipz.types";
+import { orderedRecipientGroups } from "../../../utils/recipientGroups";
 import { FIELD_INPUT, FIELD_LABEL, SECTION_HEADING } from "./formStyles";
 import { ActionQuickRecipientGroupAdd } from "./ActionQuickRecipientGroupAdd";
 
@@ -115,12 +116,10 @@ function AudienceItemRow({ state: s, group, item, index, recipientGroups, showAg
 }) {
   // Ta sama kategoria nie powtarza się w jednej grupie – zsumowane osoby wpisuje się w jednym wierszu.
   const takenElsewhere = new Set(group.items.filter((other) => other.id !== item.id && other.recipientGroupId).map((other) => other.recipientGroupId));
-  const options: SelectOption[] = recipientGroups
-    .map((g) => ({
-      value: g.id, label: g.label, description: g.description,
-      disabled: takenElsewhere.has(g.id), badge: takenElsewhere.has(g.id) ? "dodana" : undefined,
-    }))
-    .sort((a, b) => a.label.localeCompare(b.label, "pl"));
+  const options: SelectOption[] = orderedRecipientGroups(recipientGroups, s.recipientGroupUsage).map(({ item: g, category }) => ({
+    value: g.id, label: g.label, description: g.description, group: category,
+    disabled: takenElsewhere.has(g.id), badge: takenElsewhere.has(g.id) ? "dodana" : undefined,
+  }));
   // Świeżo dodana lub wybrana grupa musi być widoczna w polu także wtedy, gdy lista ze słownika jeszcze jej nie zawiera.
   if (item.recipientGroupId && item.name.trim() && !options.some((o) => o.value === item.recipientGroupId)) {
     options.push({ value: item.recipientGroupId, label: item.name.trim() });

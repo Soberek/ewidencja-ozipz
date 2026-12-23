@@ -31,7 +31,6 @@ async function seed(file: string) {
   await s.addFacility({ ...facility, name: "Szkoła Podstawowa nr 1 w Myśliborzu", municipality: "Myślibórz", city: "Myślibórz" } as never);
   await s.addProgram({ name: "Trzymaj Formę", code: "TF", editionYear: "2026/2027", jrwaSymbol: "966.1", targetAudience: "uczniowie", description: "", status: "aktywny" } as never);
   await s.addDictionaryItem({ dictType: "jrwaSymbol", code: "966.1", label: "Trzymaj Formę", kind: "PROGRAMOWE" } as never);
-  await s.addDictionaryItem({ dictType: "recipientGroup", code: "uczniowie_sp", label: "Uczniowie szkół podstawowych" } as never);
   await s.addDictionaryItem({ dictType: "recipientGroup", code: "kadra", label: "Kadra pedagogiczna i koordynatorzy" } as never);
   await s.addDictionaryItem({ dictType: "activityType", code: "prelekcja", label: "Prelekcja (warsztat)" } as never);
   await s.addDictionaryItem({ dictType: "activityType", code: "dystrybucja", label: "Dystrybucja" } as never);
@@ -135,9 +134,17 @@ describe("dodawanie działania", () => {
       status: "wykonane",
       jrwaSign: "OZiPZ.966.1.1.2026",
     });
-    expect(p.payload.audienceGroup).toBe("Uczniowie szkół podstawowych (10-11 lat) - 25, Kadra pedagogiczna i koordynatorzy - 2");
+    expect(p.payload.audienceGroup).toBe("Uczniowie szkół podstawowych (10-11 lat) - 25, Nauczyciele - 2");
     expect(p.payload.recipientGroupIds).toHaveLength(2);
     expect(p.code).toMatch(/^[0-9a-f]{8}$/);
+  });
+
+  it.each([
+    ["uczniowie", "Uczniowie"], ["uczniowie klas 1-3", "Uczniowie klas I-III"], ["uczniowie podstawowych", "Uczniowie szkół podstawowych"],
+    ["przedszkolaki", "Dzieci w wieku przedszkolnym"], ["seniorzy", "Seniorzy"], ["rodzice", "Rodzice"], ["opiekunowie", "Opiekunowie"],
+  ])("rozpoznaje grupę odbiorców podaną jako „%s”", async (grupa, expected) => {
+    const p = await preview({ ...lecture, odbiorcy: [{ grupa, liczba: 5 }] });
+    expect(p.payload.audienceGroup).toBe(`${expected} - 5`);
   });
 
   it("odmawia przy braku danych, grupie spoza słownika i niejednoznacznej placówce", async () => {

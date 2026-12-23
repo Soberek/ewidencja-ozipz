@@ -6,7 +6,7 @@ import type {
 } from "../../types/ozipz.types";
 import { safeParseDate } from "../dateUtils";
 import { isActionCountedInReports } from "./actionMetrics";
-import { resolveActivityFormLabel } from "../actionFormUtils";
+import { resolveActivityFormLabel } from "../actionForms";
 
 export interface AudienceGroupStatItem {
   group: string;

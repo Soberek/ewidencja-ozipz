@@ -1,10 +1,13 @@
+import { catalogGroupId, isCatalogGroupId, missingCatalogGroups } from "../../../features/ozipz/utils/recipientGroupCatalog";
 import type { OzipzDictionaryItem } from "../../../features/ozipz/types/ozipz.types";
 import type { IDictionariesRepository } from "../interfaces";
 import { generateId } from "../id-generator";
+import { mergeDictionaryUpdates, storedFormKind } from "../dictionary-updates";
 import { loadFromStorage, saveToStorage, withStorageRollback } from "./storage";
 import type { RegisterMappingSave } from "../../types";
 import type { OzipzAction } from "../../../features/ozipz/types/ozipz.types";
 import {
+  RECIPIENT_GROUP_BUILT_IN_MESSAGE,
   RECIPIENT_GROUP_DELETE_MESSAGE,
   RECIPIENT_GROUP_LOCKED_MESSAGE,
   RECIPIENT_GROUP_TYPE,
@@ -21,7 +24,12 @@ export class FallbackDictionariesRepository implements IDictionariesRepository {
     const result = raw.filter(
       (d) => d.dictType !== "topic" && d.dictType !== "tematyki" && !d.id.startsWith("dict-jrw-") && d.code !== "9010" && d.code !== "070"
     );
-    if (result.length !== raw.length) {
+    const now = new Date().toISOString();
+    result.push(...missingCatalogGroups(result).map((group): OzipzDictionaryItem => ({
+      id: catalogGroupId(group), dictType: RECIPIENT_GROUP_TYPE, code: group.code, label: group.label, description: group.description,
+      isSystem: true, createdAt: now, updatedAt: now,
+    })));
+    if (result.length !== raw.length || result.some((item, index) => item !== raw[index])) {
       saveToStorage("dictionaries", result);
     }
     return result;
@@ -38,7 +46,7 @@ export class FallbackDictionariesRepository implements IDictionariesRepository {
     }
     const id = generateId("dict");
     const now = new Date().toISOString();
-    const created: OzipzDictionaryItem = { ...item, id, createdAt: now, updatedAt: now };
+    const created: OzipzDictionaryItem = { ...item, formKind: storedFormKind(item), id, createdAt: now, updatedAt: now };
     saveToStorage("dictionaries", [...list, created]);
     return created;
   }
@@ -47,14 +55,12 @@ export class FallbackDictionariesRepository implements IDictionariesRepository {
     const list = await this.getDictionaryItems();
     const current = list.find((entry) => entry.id === id);
     if (!current) return;
-    const cleanUpdates = Object.fromEntries(
-      Object.entries(updates).filter(([key, value]) => value !== undefined && key !== "id" && key !== "createdAt" && key !== "updatedAt")
-    );
-    const updated = { ...current, ...cleanUpdates };
+    const updated = mergeDictionaryUpdates(current, updates);
     if ((updated.dictType !== current.dictType || updated.code !== current.code) &&
         list.some((entry) => entry.id !== id && entry.dictType === updated.dictType && entry.code === updated.code)) {
       throw new Error("Pozycja słownika o tym typie i kodzie już istnieje.");
     }
+    if (isCatalogGroupId(id) && changesRecipientGroupIdentity(current, updated)) throw new Error(RECIPIENT_GROUP_BUILT_IN_MESSAGE);
     if (current.dictType === RECIPIENT_GROUP_TYPE || updated.dictType === RECIPIENT_GROUP_TYPE) {
       const conflict = recipientGroupConflict(list, { id, label: updated.label, code: updated.code });
       if (conflict && updated.dictType === RECIPIENT_GROUP_TYPE) throw new Error(conflict);
@@ -62,8 +68,15 @@ export class FallbackDictionariesRepository implements IDictionariesRepository {
         throw new Error(RECIPIENT_GROUP_LOCKED_MESSAGE);
       }
     }
-    const now = new Date().toISOString();
-    saveToStorage("dictionaries", list.map((d) => (d.id === id ? { ...d, ...cleanUpdates, updatedAt: now } : d)));
+    const mappingFollows = current.dictType === "activityType" && updated.dictType === "activityType" && current.code !== updated.code &&
+      !list.some((d) => d.dictType === "register_mapping" && d.code === updated.code);
+    saveToStorage("dictionaries", list.map((d) => {
+      if (d.id === id) return updated;
+      // Konfiguracja rejestrów urzędowych wskazuje formę po kodzie.
+      return mappingFollows && d.dictType === "register_mapping" && d.code === current.code
+        ? { ...d, code: updated.code, label: updated.code, updatedAt: updated.updatedAt }
+        : d;
+    }));
   }
 
   async deleteDictionaryItem(id: string): Promise<void> {

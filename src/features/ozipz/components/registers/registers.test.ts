@@ -1,4 +1,5 @@
-import { describe, it, expect } from "vitest";
+import { afterEach, describe, it, expect } from "vitest";
+import { useOzipzDbStore } from "../../store/useOzipzDbStore";
 import {
   defaultRegistersForActivity,
   resolveActionRegisters,
@@ -113,9 +114,24 @@ describe("Ewidencja OZiPZ - Oficjalne rejestry urzędowe", () => {
       expect(formatActionIzrzNumber({ ...sampleAction, izrzSign: "", jrwaSign: "OZiPZ.966.1.1.2026" })).toBe("—");
     });
 
-    it("formats intervention type as programowa / nieprogramowa", () => {
+    afterEach(() => useOzipzDbStore.setState({ programs: [], dictionaryItems: [] }));
+
+    it("takes the intervention type from the kind of the program's JRWA symbol, not from having a program", () => {
+      const symbol = (code: string, kind: "PROGRAMOWE" | "NIEPROGRAMOWE") =>
+        ({ id: code, dictType: "jrwaSymbol", code, label: code, kind, isSystem: false, createdAt: "", updatedAt: "" });
+      const program = (id: string, jrwaSymbol: string) => ({ id, code: id, name: id, editionYear: "", jrwaSymbol, createdAt: "", updatedAt: "" });
+      useOzipzDbStore.setState({
+        dictionaryItems: [symbol("966.1", "PROGRAMOWE"), symbol("966.14", "NIEPROGRAMOWE")],
+        programs: [program("prog-1", "966.1"), program("wakacje", "966.14")] as never,
+      });
+      expect(formatActionInterventionType({ ...sampleAction, programId: "wakacje", programName: "Bezpieczne wakacje" })).toBe("nieprogramowa");
       expect(formatActionInterventionType(sampleAction)).toBe("programowa");
       expect(formatActionInterventionType({ ...sampleAction, programId: undefined, programName: undefined })).toBe("nieprogramowa");
+    });
+
+    it("shows the meaning of legacy topic codes and skips the empty 'inne'", () => {
+      expect(formatActionPrzedmiot({ ...sampleAction, topic: "inne" })).toBe("Prelekcja o zdrowym żywieniu - [Prelekcja]");
+      expect(formatActionPrzedmiot({ ...sampleAction, topic: "zdrowe_zeby" })).toContain("Higiena jamy ustnej");
     });
 
     it("formats action subject combining title and topic", () => {

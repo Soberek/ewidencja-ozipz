@@ -85,6 +85,7 @@ export function DataTableHeader<T>({
                 "text-left font-bold",
                 col.align === "center" && "text-center",
                 col.align === "right" && "text-right",
+                col.id === "actions" && "sticky right-0 z-10 border-l border-border/60 bg-muted",
                 col.headerClassName
               )}
             >

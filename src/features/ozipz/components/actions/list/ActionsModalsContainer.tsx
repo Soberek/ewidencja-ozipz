@@ -8,6 +8,8 @@ export interface ActionsModalsContainerProps {
   onCloseMonthModal: () => void;
   closedMonths: Set<string>;
   onToggleMonthLock: (monthKey: string) => void;
+  onCloseYear?: (year: number) => void;
+  monthsYear?: number;
   locksStatus: "loading" | "ready" | "error";
   pendingMonth: string | null;
   onRetryMonthLocks: () => void;
@@ -17,11 +19,19 @@ export interface ActionsModalsContainerProps {
   onCloseBlankietDialog: () => void;
 }
 
+/** Zamyka się poprzedni miesiąc, więc w styczniu okno otwiera się na minionym roku. */
+const yearOfPreviousMonth = () => {
+  const now = new Date();
+  return now.getMonth() === 0 ? now.getFullYear() - 1 : now.getFullYear();
+};
+
 export function ActionsModalsContainer({
   isMonthModalOpen,
   onCloseMonthModal,
   closedMonths,
   onToggleMonthLock,
+  onCloseYear,
+  monthsYear,
   locksStatus,
   pendingMonth,
   onRetryMonthLocks,
@@ -35,9 +45,11 @@ export function ActionsModalsContainer({
       <ActionsMonthManagementModal
         isOpen={isMonthModalOpen}
         onClose={onCloseMonthModal}
-        currentYear={new Date().getFullYear()}
+        key={monthsYear}
+        currentYear={monthsYear ?? yearOfPreviousMonth()}
         closedMonths={closedMonths}
         onToggleMonthLock={onToggleMonthLock}
+        onCloseYear={onCloseYear}
         locksStatus={locksStatus}
         pendingMonth={pendingMonth}
         onRetry={onRetryMonthLocks}

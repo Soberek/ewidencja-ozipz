@@ -1,3 +1,4 @@
+import { isPublicationForm } from "../../../utils/actionForms";
 import { Badge } from "@/components/ui/badge";
 import type { OzipzAction } from "../../../types/ozipz.types";
 
@@ -9,7 +10,7 @@ export function JrwaRelatedActionsCard({ relatedActions }: JrwaRelatedActionsCar
   if (relatedActions.length === 0) return null;
 
   const requiresEzd = relatedActions.some(
-    (a) => a.ezdStatus === "do_ezd" || (!a.ezdStatus && a.actionType !== "Publikacja media")
+    (a) => a.ezdStatus === "do_ezd" || (!a.ezdStatus && !isPublicationForm(a))
   );
 
   return (

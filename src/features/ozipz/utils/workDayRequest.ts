@@ -1,5 +1,5 @@
 import { format, isValid, parseISO } from "date-fns";
-import { pl } from "date-fns/locale";
+import { pl } from "date-fns/locale/pl";
 import { formatDatePl } from "./dateUtils";
 import { findPolishHoliday } from "./polishHolidays";
 import { escapeHtml, escapeMultiline, officialFormDocument } from "./printHtml";

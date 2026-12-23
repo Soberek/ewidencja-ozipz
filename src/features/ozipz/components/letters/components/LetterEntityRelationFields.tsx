@@ -185,7 +185,7 @@ export function LetterEntityRelationFields({
             <Input
               id="letter-case-sign"
               type="text"
-              placeholder="np. OZ.966.1.12.2026"
+              placeholder={`np. OZ.966.1.12.${new Date().getFullYear()}`}
               {...register("caseSign")}
               className="h-8 text-xs font-mono"
             />

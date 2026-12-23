@@ -1,3 +1,4 @@
+import { isCatalogGroupId } from "../../utils/recipientGroupCatalog";
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -10,6 +11,8 @@ import { DICTIONARY_CATEGORIES_CONFIG } from "../../constants";
 import { useOzipzDbStore } from "../../store/useOzipzDbStore";
 import { normalizeDictionaryValue, recipientGroupLockCount } from "../../utils/dictionaryUsage";
 import { RECIPIENT_GROUP_TYPE, recipientGroupConflict } from "../../utils/recipientGroups";
+import { inferFormKind } from "../../utils/formKinds";
+import { FormKindField } from "./components/FormKindField";
 import { JrwaClassificationFields } from "./components/JrwaClassificationFields";
 import { DictionaryCodeField, DictionaryPostalCodeField, DictionarySystemToggle } from "./components/DictionaryDialogFields";
 import { DictionaryItemSchema } from "../../schemas/ozipz.schemas";
@@ -30,6 +33,9 @@ const DictionaryFormSchema = DictionaryItemSchema.omit({
       message: "Wybór rodzaju interwencji (PROGRAMOWE / NIEPROGRAMOWE) jest wymagany dla symbolu JRWA",
       path: ["kind"],
     });
+  }
+  if (data.dictType === "activityType" && !data.formKind) {
+    ctx.addIssue({ code: z.ZodIssueCode.custom, message: "Wybierz rodzaj formy – decyduje o zaliczeniu w sprawozdaniach", path: ["formKind"] });
   }
 });
 
@@ -67,6 +73,7 @@ const toFormValues = (source: Partial<OzipzDictionaryItem>, dictType: string): D
   postalCode: source.postalCode || "",
   kind: source.kind || undefined,
   gisCategory: source.gisCategory || undefined,
+  formKind: source.formKind || undefined,
   isSystem: !!source.isSystem,
 });
 
@@ -85,6 +92,7 @@ export function DictionaryDialog({
   const [isSubmitting, setIsSubmitting] = useState(false);
   // Kod generowany na bieżąco z nazwy, dopóki użytkownik nie wpisze go ręcznie
   const codeTouched = useRef(false);
+  const formKindTouched = useRef(false);
 
   const allItems = useOzipzDbStore((s) => s.dictionaryItems);
   const editingItems = useMemo(() => (editingItem ? [editingItem] : []), [editingItem]);
@@ -112,7 +120,10 @@ export function DictionaryDialog({
   const effectiveType = isCustomType ? customType.trim() : dictType;
   // Grupa odbiorców użyta w działaniach: nazwa i kod są zamrożone (zmiana przepisałaby wstecz sprawozdania), opis można poprawiać.
   const recipientLockCount = editingItem ? recipientGroupLockCount(editingItem, editingUsage) : 0;
-  const isIdentityLocked = recipientLockCount > 0;
+  const isBuiltInGroup = isCatalogGroupId(editingItem?.id);
+  const isIdentityLocked = isBuiltInGroup || recipientLockCount > 0;
+  // Przeniesienie używanej pozycji do innej kategorii zerwałoby jej powiązanie z rekordami.
+  const isCategoryLocked = !!editingItem && (editingItem.isSystem || isIdentityLocked || !!editingUsage?.total);
   const isCodeLocked = !!editingItem?.isSystem || isIdentityLocked;
 
   const categoryOptions: SelectOption[] = useMemo(() => {
@@ -140,6 +151,7 @@ export function DictionaryDialog({
     const isCustom = !!sourceType && !isKnown && sourceType !== "all" && (!!editingItem || !!initialValues);
 
     codeTouched.current = !!editingItem || !!source.code;
+    formKindTouched.current = !!source.formKind;
     setIsCustomType(isCustom);
     setCustomType(isCustom ? sourceType : "");
     reset(toFormValues(source, isCustom ? CUSTOM_TYPE : isKnown ? sourceType : ""));
@@ -150,6 +162,13 @@ export function DictionaryDialog({
     if (codeTouched.current || editingItem) return;
     setValue("code", slugifyDictionaryCode(label || ""));
   }, [label, editingItem, setValue]);
+
+  // Rodzaj podpowiadany z nazwy, dopóki użytkownik go nie wybierze; nierozpoznaną nazwę trzeba przypisać ręcznie
+  useEffect(() => {
+    if (formKindTouched.current || effectiveType !== "activityType") return;
+    const suggested = inferFormKind(label);
+    setValue("formKind", suggested === "inne" ? undefined : suggested);
+  }, [label, effectiveType, setValue]);
 
   const sameTypeItems = useMemo(
     () => allItems.filter((d) => d.dictType === effectiveType && d.id !== editingItem?.id),
@@ -207,6 +226,7 @@ export function DictionaryDialog({
       postalCode: isMunicipalityCategory(effectiveType) ? data.postalCode?.trim() || undefined : editingItem?.postalCode,
       kind: data.kind || undefined,
       gisCategory: data.gisCategory || undefined,
+      formKind: effectiveType === "activityType" ? data.formKind || undefined : undefined,
       isSystem: Boolean(data.isSystem),
     };
 
@@ -290,6 +310,7 @@ export function DictionaryDialog({
               options={categoryOptions}
               placeholder="-- Wybierz kategorię słownika --"
               searchPlaceholder="Szukaj kategorii..."
+              disabled={isCategoryLocked}
               size="sm"
             />
 
@@ -305,7 +326,9 @@ export function DictionaryDialog({
           </div>
 
           {selectedCategoryMeta && !isCustomType && (
-            <p className="text-[11px] text-muted-foreground leading-tight">{selectedCategoryMeta.description}</p>
+            <p className="text-[11px] text-muted-foreground leading-tight">
+              {isCategoryLocked ? "Kategorii pozycji systemowej lub używanej w rekordach nie można zmienić." : selectedCategoryMeta.description}
+            </p>
           )}
         </div>
 
@@ -332,8 +355,9 @@ export function DictionaryDialog({
             <p className="flex gap-1.5 text-[11px] text-muted-foreground leading-tight">
               <Lock className="mt-px size-3 shrink-0" aria-hidden />
               <span>
-                Grupa jest użyta w {recipientLockCount} działaniach – nazwy i kodu nie można zmienić ani usunąć grupy
-                (zmiana przepisałaby wstecz dotychczasowe sprawozdania). Potrzebna inna nazwa? Dodaj nową grupę.
+                {isBuiltInGroup
+                  ? "To stała grupa odbiorców – jej nazwy i kodu nie można zmienić."
+                  : `Grupa jest użyta w ${recipientLockCount} działaniach – nazwy i kodu nie można zmienić ani usunąć grupy (zmiana przepisałaby wstecz dotychczasowe sprawozdania). Potrzebna inna nazwa? Dodaj nową grupę.`}
               </span>
             </p>
           )}
@@ -346,6 +370,15 @@ export function DictionaryDialog({
         </div>
 
         {showPostalCode && <DictionaryPostalCodeField field={register("postalCode")} />}
+
+        {effectiveType === "activityType" && (
+          <FormKindField
+            field={register("formKind", { onChange: () => { formKindTouched.current = true; } })}
+            error={errors.formKind?.message}
+            kind={watch("formKind") || undefined}
+            changedWhileUsed={!!editingUsage?.total && !!editingItem?.formKind && watch("formKind") !== editingItem.formKind}
+          />
+        )}
 
         {showJrwaFields && (
           <JrwaClassificationFields
@@ -368,8 +401,8 @@ export function DictionaryDialog({
             <AlertTriangle className="size-4 shrink-0" />
             <span>
               Pozycja jest używana w {editingUsage?.total} rekordach, które przechowują dotychczasową wartość (
-              <strong>{editingItem?.label}</strong>). Zmiana nie zaktualizuje ich automatycznie i mogą przestać być
-              powiązane z tą pozycją w statystykach.
+              <strong>{editingItem?.label}</strong>). Zmiana przepisze ją w tych rekordach; działania z zamkniętych
+              miesięcy zachowają dotychczasową nazwę.
             </span>
           </div>
         )}

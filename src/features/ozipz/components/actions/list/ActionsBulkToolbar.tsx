@@ -27,6 +27,8 @@ export interface ActionsBulkToolbarProps {
   onBulkCopySummary?: () => void;
   onDuplicateSingle?: () => void;
   mutationsDisabled?: boolean;
+  /** Ile zaznaczonych działań ma dystrybucję, która nie jest zaznaczona i zostanie w rejestrze. */
+  remainingDistributionsCount?: number;
 }
 
 export function ActionsBulkToolbar({
@@ -44,6 +46,7 @@ export function ActionsBulkToolbar({
   onBulkCopySummary,
   onDuplicateSingle,
   mutationsDisabled = false,
+  remainingDistributionsCount = 0,
 }: ActionsBulkToolbarProps) {
   const [isDeleteConfirmOpen, setIsDeleteConfirmOpen] = useState(false);
   useEffect(() => { if (mutationsDisabled) setIsDeleteConfirmOpen(false); }, [mutationsDisabled]);
@@ -192,7 +195,11 @@ export function ActionsBulkToolbar({
         onClose={() => setIsDeleteConfirmOpen(false)}
         onConfirm={() => mutationsDisabled ? Promise.reject(new Error("Nie można zmieniać zaznaczonych działań w zamkniętym miesiącu lub bez odczytu blokad.")) : onBulkDelete()}
         title="Usuń wybrane działania"
-        description={`Czy na pewno chcesz usunąć ${selectedCount} zaznaczonych działań? Tej operacji nie można cofnąć.`}
+        description={`Czy na pewno chcesz usunąć ${selectedCount} zaznaczonych działań? Usunięte wpisy można przywrócić w zakładce „Historia zmian i kosz”.${
+          remainingDistributionsCount > 0
+            ? ` Powiązane dystrybucje (${remainingDistributionsCount}) zostaną w rejestrze jako osobne wpisy i nadal będą liczone w sprawozdaniach.`
+            : ""
+        }`}
         confirmText="Usuń działania"
         cancelText="Anuluj"
       />

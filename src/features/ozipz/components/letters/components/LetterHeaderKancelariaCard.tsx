@@ -56,7 +56,7 @@ export function LetterHeaderKancelariaCard({
           <Input
             id="letter-number"
             type="text"
-            placeholder="np. OZ.966.1.12.2026 lub SP2/34/2026"
+            placeholder={`np. OZ.966.1.12.${new Date().getFullYear()} lub SP2/34/${new Date().getFullYear()}`}
             {...register("letterNumber")}
             className="h-8 text-xs font-mono font-bold"
             autoFocus

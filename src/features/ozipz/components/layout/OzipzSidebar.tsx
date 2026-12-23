@@ -1,3 +1,4 @@
+import { isHiddenDictionaryItem } from "../../utils/dictionaryUsage";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useShallow } from "zustand/react/shallow";
@@ -48,7 +49,7 @@ function useSidebarCounts(): SidebarCounts {
       "szkoly-w-programie": s.participations.length,
       kontakty: s.contacts.length,
       programy: s.programs.length,
-      slowniki: s.dictionaryItems.length,
+      slowniki: s.dictionaryItems.filter((item) => !isHiddenDictionaryItem(item)).length,
       "opisy-zadan": s.templates.filter((template) => !isEmptyImportedTemplate(template)).length,
       osoby: s.staff.length,
     }))

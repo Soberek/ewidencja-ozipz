@@ -1,7 +1,7 @@
 import { OzipzDbService } from "../../../../db/client";
 import type { MaterialsSlice, SliceCreator } from "./types";
 
-export const createMaterialsSlice: SliceCreator<MaterialsSlice> = (set) => ({
+export const createMaterialsSlice: SliceCreator<MaterialsSlice> = (set, get) => ({
   materials: [],
   distributions: [],
 
@@ -12,12 +12,17 @@ export const createMaterialsSlice: SliceCreator<MaterialsSlice> = (set) => ({
   },
 
   updateMaterial: async (id, updates) => {
+    const previous = get().materials.find((row) => row.id === id);
     await OzipzDbService.updateMaterial(id, updates);
     set((state) => ({
       materials: state.materials.map((m) =>
         m.id === id ? { ...m, ...updates, updatedAt: new Date().toISOString() } : m
       ),
     }));
+    if ((updates.title !== undefined && updates.title !== previous?.title) ||
+        (updates.materialType !== undefined && updates.materialType !== previous?.materialType)) {
+      await get().reloadRecords();
+    }
   },
 
   deleteMaterial: async (id) => {

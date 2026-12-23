@@ -1,3 +1,4 @@
+import { resolveAnnexFormLabel } from "./actionForms";
 import { describe, it, expect, vi } from "vitest";
 import type { OzipzAction, OzipzProgram } from "../types/ozipz.types";
 import { useOzipzDbStore } from "../store/useOzipzDbStore";
@@ -8,7 +9,6 @@ import { assertAnnexFitsTemplate,
   aggregateActionsToProgramsData,
   formatStationForHeader,
   buildDefaultHeaderTitle,
-  getNormalizedActionType,
   resolveInterventionName,
   exportToExcel,
   exportToTemplate,
@@ -71,29 +71,29 @@ describe("Załączniki sprawozdawcze i eksport do Excela", () => {
     });
   });
 
-  describe("getNormalizedActionType", () => {
+  describe("resolveAnnexFormLabel", () => {
     it("maps diverse raw action types into canonical OZiPZ categories", () => {
-      expect(getNormalizedActionType({ actionType: "publikacja_x" })).toBe("Publikacja media (Portal X)");
-      expect(getNormalizedActionType({ title: "Nowy post na Twitterze" })).toBe("Publikacja media (Portal X)");
-      expect(getNormalizedActionType({ actionType: "publikacja_fb" })).toBe("Publikacja media (Facebook)");
-      expect(getNormalizedActionType({ actionType: "publikacja_strona" })).toBe("Publikacja media (Strona)");
-      expect(getNormalizedActionType({ title: "Artykuł na stronie gov.pl" })).toBe("Publikacja media (Strona)");
-      expect(getNormalizedActionType({ actionType: "prelekcja" })).toBe("Prelekcja (warsztat)");
-      expect(getNormalizedActionType({ actionType: "warsztat" })).toBe("Prelekcja (warsztat)");
-      expect(getNormalizedActionType({ actionType: "wykład" })).toBe("Wykład");
-      expect(getNormalizedActionType({ actionType: "pismo" })).toBe("Pismo (list intencyjny)");
-      expect(getNormalizedActionType({ actionType: "konkurs" })).toBe("Konkurs (quiz)");
-      expect(getNormalizedActionType({ actionType: "dystrybucja" })).toBe("Dystrybucja");
-      expect(getNormalizedActionType({ actionType: "stoisko" })).toBe("Stoisko edukacyjno-informacyjne");
-      expect(getNormalizedActionType({ actionType: "sprawozdanie" })).toBe("Sprawozdanie (z programu, miernik, tytoń)");
-      expect(getNormalizedActionType({ actionType: "wizytacja" })).toBe("Wizytacja");
-      expect(getNormalizedActionType({ actionType: "narada" })).toBe("Narada");
-      expect(getNormalizedActionType({ actionType: "szkolenie" })).toBe("Szkolenie");
-      expect(getNormalizedActionType({ actionType: "happening" })).toBe("Happening (przemarsz, gra, event)");
-      expect(getNormalizedActionType({ actionType: "rozmowa indywidualna" })).toBe("Rozmowa indywidualna (instruktaż)");
-      expect(getNormalizedActionType({ actionType: "wywiad" })).toBe("Wywiad do mediów");
-      expect(getNormalizedActionType({ actionType: "Krótka forma własna" })).toBe("Krótka forma własna");
-      expect(getNormalizedActionType({ actionType: "https://bardzo-dlugi-link-z-opisem-akcji-ktory-przekracza-piecdziesiat-znakow-w-kodzie" })).toBe("Prelekcja (warsztat)");
+      expect(resolveAnnexFormLabel({ actionType: "publikacja_x" })).toBe("Publikacja media (Portal X)");
+      expect(resolveAnnexFormLabel({ title: "Nowy post na Twitterze" })).toBe("Publikacja media (Portal X)");
+      expect(resolveAnnexFormLabel({ actionType: "publikacja_fb" })).toBe("Publikacja media (Facebook)");
+      expect(resolveAnnexFormLabel({ actionType: "publikacja_strona" })).toBe("Publikacja media (Strona)");
+      expect(resolveAnnexFormLabel({ title: "Artykuł na stronie gov.pl" })).toBe("Publikacja media (Strona)");
+      expect(resolveAnnexFormLabel({ actionType: "prelekcja" })).toBe("Prelekcja (warsztat)");
+      expect(resolveAnnexFormLabel({ actionType: "warsztat" })).toBe("Prelekcja (warsztat)");
+      expect(resolveAnnexFormLabel({ actionType: "wykład" })).toBe("Wykład");
+      expect(resolveAnnexFormLabel({ actionType: "pismo" })).toBe("Pismo (list intencyjny)");
+      expect(resolveAnnexFormLabel({ actionType: "konkurs" })).toBe("Konkurs (quiz)");
+      expect(resolveAnnexFormLabel({ actionType: "dystrybucja" })).toBe("Dystrybucja");
+      expect(resolveAnnexFormLabel({ actionType: "stoisko" })).toBe("Stoisko edukacyjno-informacyjne");
+      expect(resolveAnnexFormLabel({ actionType: "sprawozdanie" })).toBe("Sprawozdanie (z programu, miernik, tytoń)");
+      expect(resolveAnnexFormLabel({ actionType: "wizytacja" })).toBe("Wizytacja");
+      expect(resolveAnnexFormLabel({ actionType: "narada" })).toBe("Narada");
+      expect(resolveAnnexFormLabel({ actionType: "szkolenie" })).toBe("Szkolenie");
+      expect(resolveAnnexFormLabel({ actionType: "happening" })).toBe("Happening (przemarsz, gra, event)");
+      expect(resolveAnnexFormLabel({ actionType: "rozmowa indywidualna" })).toBe("Rozmowa indywidualna (instruktaż)");
+      expect(resolveAnnexFormLabel({ actionType: "wywiad" })).toBe("Wywiad do mediów");
+      expect(resolveAnnexFormLabel({ actionType: "Krótka forma własna" })).toBe("Krótka forma własna");
+      expect(resolveAnnexFormLabel({ actionType: "https://bardzo-dlugi-link-z-opisem-akcji-ktory-przekracza-piecdziesiat-znakow-w-kodzie" })).toBe("Prelekcja (warsztat)");
     });
   });
 

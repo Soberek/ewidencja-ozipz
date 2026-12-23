@@ -34,7 +34,7 @@ export function RegistersConfigurationTab({
       if (found) {
         nextMap.set(code, new Set(found.registers));
       } else {
-        const defaults = defaultRegistersForActivity(label);
+        const defaults = defaultRegistersForActivity({ actionType: label, actionTypeId: type.id });
         nextMap.set(code, new Set(defaults));
       }
     });
@@ -59,11 +59,11 @@ export function RegistersConfigurationTab({
   const handleResetDefaults = () => {
     const nextMap = new Map<string, Set<OfficialRegisterKey>>();
     activityTypes.forEach((type) => {
-      const defaults = defaultRegistersForActivity(type.label || type.code);
+      const defaults = defaultRegistersForActivity({ actionType: type.label || type.code, actionTypeId: type.id });
       nextMap.set(type.code, new Set(defaults));
     });
     setMatrix(nextMap);
-    toast.info("Przywrócono domyślne reguły heurystyki. Kliknij „Zapisz konfigurację”, aby zatwierdzić.");
+    toast.info("Przywrócono rejestry wynikające z rodzaju formy. Kliknij „Zapisz konfigurację”, aby zatwierdzić.");
   };
 
   const handleSave = async () => {

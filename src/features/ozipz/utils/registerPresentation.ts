@@ -3,24 +3,35 @@ import { csvCell } from "@/lib/csv";
 import type { OfficialRegisterKey, OzipzAction, OzipzFacility } from "../types/ozipz.types";
 import { OFFICIAL_REGISTERS_CONFIG, INFORMACJE_OFFICIAL_FOOTER } from "./registerConfig";
 import { downloadBlob } from "./downloadHelper";
-import { getTodayIsoDate } from "./dateUtils";
+import { formatDatePl, getTodayIsoDate } from "./dateUtils";
+import { isProgramAction } from "./calculators/jrwaClassification";
+import { topicText } from "./topicText";
 
 export function formatActionIzrzNumber(action: OzipzAction): string {
   if (action.izrzSign && action.izrzSign.trim()) return action.izrzSign.trim();
   return "—";
 }
 
+/** Rodzaj jak w załącznikach i rejestrze działań: decyduje rodzaj symbolu JRWA programu, nie samo wybranie programu. */
 export function formatActionInterventionType(action: OzipzAction): "programowa" | "nieprogramowa" {
-  if (action.programId || (action.programName && action.programName.trim())) {
-    return "programowa";
-  }
-  return "nieprogramowa";
+  return isProgramAction(action) ? "programowa" : "nieprogramowa";
+}
+
+/** Data w rejestrze (DD.MM.RRRR); nietypowy zapis zostaje bez zmian. */
+export function formatActionRegisterDate(action: OzipzAction): string {
+  return formatDatePl(action.date, action.date || "");
+}
+
+/** W Excelu prawdziwa data, żeby dało się po niej sortować i filtrować. */
+function excelDate(action: OzipzAction): Date | string {
+  return /^\d{4}-\d{2}-\d{2}/.test(action.date || "") ? new Date(`${action.date.slice(0, 10)}T00:00:00Z`) : action.date || "";
 }
 
 export function formatActionPrzedmiot(action: OzipzAction): string {
   const parts: string[] = [];
   if (action.title && action.title.trim()) parts.push(action.title.trim());
-  if (action.topic && action.topic.trim() && action.topic !== action.title) parts.push(action.topic.trim());
+  const topic = topicText(action.topic);
+  if (topic && !parts.includes(topic)) parts.push(topic);
   if (action.actionType && action.actionType.trim() && !parts.includes(action.actionType.trim())) {
     parts.push(`[${action.actionType.trim()}]`);
   }
@@ -53,10 +64,29 @@ export function formatActionRecipientCount(action: OzipzAction): number {
   return Number(action.participantsCount) || 0;
 }
 
+export interface RegisterExportOptions {
+  /** Podstawa urzędowa rejestru informacji. */
+  footer?: string;
+  /** Rok i miesiąc wybrane w filtrze – trafiają do tytułu i nazwy pliku. */
+  year?: string;
+  month?: string;
+}
+
+function registerTitleForPeriod(title: string, year?: string, month?: string): string {
+  if (!year) return title;
+  return month ? `${title} – ${month.padStart(2, "0")}.${year}` : `${title} – rok ${year}`;
+}
+
+function periodForFileName(year?: string, month?: string): string {
+  if (!year) return "";
+  return month ? `za-${year}-${month.padStart(2, "0")}_` : `rok-${year}_`;
+}
+
 export function exportRegisterToCsv(
   registerKey: OfficialRegisterKey,
   actions: OzipzAction[],
-  facilitiesMap: Map<string, OzipzFacility>
+  facilitiesMap: Map<string, OzipzFacility>,
+  { footer = INFORMACJE_OFFICIAL_FOOTER, year, month }: RegisterExportOptions = {}
 ): void {
   const meta = OFFICIAL_REGISTERS_CONFIG[registerKey];
   let headers: string[];
@@ -76,7 +106,7 @@ export function exportRegisterToCsv(
     rows = actions.map((a, idx) => [
       String(idx + 1),
       formatActionIzrzNumber(a),
-      a.date || "",
+      formatActionRegisterDate(a),
       formatActionPrzedmiot(a),
       formatActionInterventionType(a),
       String(formatActionRecipientCount(a)),
@@ -93,7 +123,7 @@ export function exportRegisterToCsv(
     ];
     rows = actions.map((a, idx) => [
       String(idx + 1),
-      a.date || "",
+      formatActionRegisterDate(a),
       formatActionPrzedmiot(a),
       a.leadEducator || "",
       a.notes || "",
@@ -111,7 +141,7 @@ export function exportRegisterToCsv(
       const fac = a.facilityId ? facilitiesMap.get(a.facilityId) : null;
       return [
         formatActionIzrzNumber(a),
-        a.date || "",
+        formatActionRegisterDate(a),
         formatActionPrzedmiot(a),
         formatActionLocationDetails(a, fac),
         a.leadEducator || "",
@@ -123,31 +153,32 @@ export function exportRegisterToCsv(
   const csvContent =
     "\uFEFF" +
     [
-      `# ${meta.title}`,
-      ...(registerKey === "informacje" ? [`# ${INFORMACJE_OFFICIAL_FOOTER}`] : []),
+      `# ${registerTitleForPeriod(meta.title, year, month)}`,
+      ...(registerKey === "informacje" ? [`# ${footer}`] : []),
       headers.map(csvCell).join(";"),
       ...rows.map((r) => r.map(csvCell).join(";")),
     ].join("\r\n");
 
   const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
-  downloadBlob(blob, `rejestr_${registerKey}_${getTodayIsoDate()}.csv`);
+  downloadBlob(blob, `rejestr_${registerKey}_${periodForFileName(year, month)}${getTodayIsoDate()}.csv`);
 }
 
 export async function exportRegisterToExcel(
   registerKey: OfficialRegisterKey,
   actions: OzipzAction[],
-  facilitiesMap: Map<string, OzipzFacility>
+  facilitiesMap: Map<string, OzipzFacility>,
+  { footer = INFORMACJE_OFFICIAL_FOOTER, year, month }: RegisterExportOptions = {}
 ): Promise<void> {
   const meta = OFFICIAL_REGISTERS_CONFIG[registerKey];
   const workbook = new ExcelJS.Workbook();
   const worksheet = workbook.addWorksheet(meta.label);
 
   // Tytuł rejestru
-  worksheet.addRow([meta.title]);
+  worksheet.addRow([registerTitleForPeriod(meta.title, year, month)]);
   worksheet.getRow(1).font = { bold: true, size: 14 };
 
   if (registerKey === "informacje") {
-    worksheet.addRow([INFORMACJE_OFFICIAL_FOOTER]);
+    worksheet.addRow([footer]);
     worksheet.getRow(2).font = { italic: true, size: 9, color: { argb: "FF555555" } };
     worksheet.addRow([]); // pusta linia
   } else {
@@ -176,7 +207,7 @@ export async function exportRegisterToExcel(
       worksheet.addRow([
         idx + 1,
         formatActionIzrzNumber(a),
-        a.date || "",
+        excelDate(a),
         formatActionPrzedmiot(a),
         formatActionInterventionType(a),
         formatActionRecipientCount(a),
@@ -202,7 +233,7 @@ export async function exportRegisterToExcel(
     actions.forEach((a, idx) => {
       worksheet.addRow([
         idx + 1,
-        a.date || "",
+        excelDate(a),
         formatActionPrzedmiot(a),
         a.leadEducator || "",
         a.notes || "",
@@ -228,7 +259,7 @@ export async function exportRegisterToExcel(
       const fac = a.facilityId ? facilitiesMap.get(a.facilityId) : null;
       worksheet.addRow([
         formatActionIzrzNumber(a),
-        a.date || "",
+        excelDate(a),
         formatActionPrzedmiot(a),
         formatActionLocationDetails(a, fac),
         a.leadEducator || "",
@@ -241,6 +272,11 @@ export async function exportRegisterToExcel(
   worksheet.columns.forEach((column) => {
     let maxLength = 12;
     column.eachCell?.({ includeEmpty: true }, (cell) => {
+      if (cell.value instanceof Date) {
+        cell.numFmt = "dd.mm.yyyy";
+        cell.alignment = { horizontal: "left" };
+        return;
+      }
       const len = cell.value ? String(cell.value).length : 0;
       if (len > maxLength) maxLength = Math.min(len + 3, 50);
     });
@@ -251,5 +287,5 @@ export async function exportRegisterToExcel(
   const blob = new Blob([buffer], {
     type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
   });
-  downloadBlob(blob, `rejestr_${registerKey}_${getTodayIsoDate()}.xlsx`);
+  downloadBlob(blob, `rejestr_${registerKey}_${periodForFileName(year, month)}${getTodayIsoDate()}.xlsx`);
 }

@@ -300,7 +300,7 @@ describe("versioned database migration", () => {
     raw.exec("CREATE TABLE custom_settings(value TEXT); INSERT INTO custom_settings VALUES('keep'); CREATE INDEX custom_title ON ozipz_actions(title)");
     await migrateDatabase(adapter(raw));
     expect(raw.prepare("PRAGMA user_version").get()?.user_version).toBe(SCHEMA_VERSION);
-    expect(raw.prepare("PRAGMA foreign_key_list(ozipz_actions)").all()).toHaveLength(6);
+    expect(raw.prepare("PRAGMA foreign_key_list(ozipz_actions)").all()).toHaveLength(7);
     expect(raw.prepare("SELECT id, facility_name FROM ozipz_actions").get()).toEqual({ id: "a", facility_name: "Szkoła" });
     expect(raw.prepare("SELECT value FROM custom_settings").get()?.value).toBe("keep");
     expect(raw.prepare("SELECT name FROM sqlite_master WHERE name='custom_title'").get()).toBeTruthy();
@@ -316,7 +316,7 @@ describe("versioned database migration", () => {
     const raw = legacy(); raw.exec(`PRAGMA user_version=${SCHEMA_VERSION}`);
     const result = await migrateDatabase(adapter(raw));
     expect(result.migrated).toBe(true);
-    expect(raw.prepare("PRAGMA foreign_key_list(ozipz_actions)").all()).toHaveLength(6);
+    expect(raw.prepare("PRAGMA foreign_key_list(ozipz_actions)").all()).toHaveLength(7);
   });
 
   it("rejects orphan references, rolls back every table and restores FK enforcement", async () => {
@@ -500,7 +500,7 @@ describe("schema v6 integrity", () => {
     insert(raw, "ozipz_dictionaries", { id: "d", dict_type: "activityType", code: "wyklad", label: "Wykład" });
     insert(raw, "ozipz_jrwa_cases", { id: "j", section: "OZiPZ", jrwa_symbol: "966.1", case_number: 1, year: 2026, full_case_sign: "OZiPZ.966.1.1.2026" });
     insert(raw, "ozipz_registers", { id: "r", jrwa_sign: "OZiPZ.966.1.1.2026" });
-    raw.exec("PRAGMA foreign_keys = ON; DELETE FROM ozipz_closed_months; UPDATE ozipz_actions SET jrwa_case_id = 'j', jrwa_sign = 'OZiPZ.966.1.1.2026'; INSERT INTO ozipz_closed_months VALUES ('2026-03', 'x')");
+    raw.exec("PRAGMA foreign_keys = ON; DELETE FROM ozipz_closed_months; UPDATE ozipz_actions SET jrwa_case_id = 'j', jrwa_sign = 'OZiPZ.966.1.1.2026'; INSERT INTO ozipz_closed_months (month_key, closed_at) VALUES ('2026-03', 'x')");
     raw.exec("UPDATE ozipz_staff SET full_name = 'Anna Kowalska'; UPDATE ozipz_dictionaries SET label = 'Wykład otwarty'; UPDATE ozipz_jrwa_cases SET case_number = 2, full_case_sign = 'OZiPZ.966.1.2.2026'");
     expect(action(raw, "open")).toMatchObject({ lead_educator: "Anna Kowalska", action_type: "Wykład otwarty", jrwa_sign: "OZiPZ.966.1.2.2026" });
     expect(action(raw, "closed")).toMatchObject({ lead_educator: "Anna Nowak", action_type: "Wykład", jrwa_sign: "OZiPZ.966.1.1.2026" });

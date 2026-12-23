@@ -1,6 +1,7 @@
 import { DataTable, type ColumnDef } from "@/components/ui/data-table";
 import type { OzipzAction } from "../../../types/ozipz.types";
-import { formatActionPrzedmiot } from "../../../utils/registerPresentation";
+import { formatActionPrzedmiot, formatActionRegisterDate } from "../../../utils/registerPresentation";
+import { topicText } from "../../../utils/topicText";
 
 export interface PublicationsRegisterTableProps {
   actions: OzipzAction[];
@@ -18,8 +19,9 @@ export function PublicationsRegisterTable({
       width: "50px",
       align: "center",
       cell: ({ row }) => {
+        // Lista jest od najnowszych, a Lp. rośnie chronologicznie – jak na wydruku i w eksporcie.
         const index = actions.findIndex((a) => a.id === row.id);
-        return <span className="text-xs font-mono font-medium text-muted-foreground">{index + 1}</span>;
+        return <span className="text-xs font-mono font-medium text-muted-foreground">{actions.length - index}</span>;
       },
     },
     {
@@ -30,7 +32,7 @@ export function PublicationsRegisterTable({
       accessorKey: "date",
       cell: ({ row }) => (
         <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">
-          {row.date || "—"}
+          {formatActionRegisterDate(row) || "—"}
         </span>
       ),
     },
@@ -41,21 +43,21 @@ export function PublicationsRegisterTable({
       sortable: true,
       accessorFn: (row) => formatActionPrzedmiot(row),
       cell: ({ row }) => {
-        const topicText = row.topic || row.title || formatActionPrzedmiot(row) || "—";
+        const subject = topicText(row.topic) || row.title || formatActionPrzedmiot(row) || "—";
         return (
           <div className="min-w-[200px] max-w-[340px] space-y-0.5">
             <span
               className="text-xs font-semibold text-foreground leading-tight line-clamp-2 break-words block"
-              title={row.topic || topicText}
+              title={topicText(row.topic) || subject}
             >
-              {row.title || row.topic || formatActionPrzedmiot(row)}
+              {row.title || topicText(row.topic) || formatActionPrzedmiot(row)}
             </span>
-            {row.topic && row.topic !== row.title ? (
+            {topicText(row.topic) && topicText(row.topic) !== row.title ? (
               <span
                 className="text-[11px] text-muted-foreground line-clamp-1 truncate block"
-                title={row.topic}
+                title={topicText(row.topic)}
               >
-                {row.topic}
+                {topicText(row.topic)}
               </span>
             ) : null}
           </div>
@@ -107,8 +109,6 @@ export function PublicationsRegisterTable({
       defaultSortDirection="desc"
       entityLabel="publikacji medialnych"
       totalCount={actions.length}
-      enableExport={true}
-      exportFileName="rejestr_publikacji_medialnych.csv"
       onRowClick={onActionClick}
       rowClassName={() => "hover:bg-muted/40 cursor-pointer transition-colors"}
     />

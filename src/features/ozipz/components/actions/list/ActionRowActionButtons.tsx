@@ -18,6 +18,8 @@ export interface ActionRowActionButtonsProps {
   onEdit: (action: OzipzAction) => void;
   onDuplicate?: (action: OzipzAction) => void;
   onDelete: (id: string) => void | Promise<void>;
+  /** Działanie ma dystrybucję zapisaną razem z nim, która po usunięciu zostanie w rejestrze. */
+  hasLinkedDistribution?: boolean;
 }
 
 export function ActionRowActionButtons({
@@ -32,13 +34,14 @@ export function ActionRowActionButtons({
   onEdit,
   onDuplicate,
   onDelete,
+  hasLinkedDistribution = false,
 }: ActionRowActionButtonsProps) {
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   useEffect(() => { if (isClosed || locksStatus !== "ready") setIsConfirmOpen(false); }, [isClosed, locksStatus]);
 
   return (
     <>
-      <div className="flex items-center justify-end gap-0.5">
+      <div className="flex flex-wrap items-center justify-end gap-0.5">
         <Tooltip>
           <TooltipTrigger asChild>
             <Button
@@ -157,6 +160,8 @@ export function ActionRowActionButtons({
           <span>
             Czy na pewno chcesz usunąć działanie{" "}
             <strong>«{row.title || "Bez tytułu"}»</strong>?
+            Można je potem przywrócić w zakładce „Historia zmian i kosz”.
+            {hasLinkedDistribution && " Powiązana dystrybucja materiałów zostanie w rejestrze jako osobny wpis i nadal będzie liczona w sprawozdaniach."}
           </span>
         }
         variant="destructive"

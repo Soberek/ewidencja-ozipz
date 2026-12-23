@@ -23,10 +23,6 @@ export interface ActionsAdvancedFiltersProps {
   onActivityTypeChange: (val: string) => void;
   selectedActivityTypes?: string[];
   onToggleActivityType?: (actType: string) => void;
-  topicFilter: string;
-  onTopicChange: (val: string) => void;
-  selectedTopics?: string[];
-  onToggleTopic?: (top: string) => void;
   educatorFilter: string;
   onEducatorChange: (val: string) => void;
   ezdFilter: string;
@@ -34,7 +30,6 @@ export interface ActionsAdvancedFiltersProps {
   municipalities: OzipzDictionaryItem[];
   programs: OzipzProgram[];
   activityTypes: OzipzDictionaryItem[];
-  topics: OzipzDictionaryItem[];
   staff: OzipzStaff[];
 }
 
@@ -52,10 +47,6 @@ export function ActionsAdvancedFiltersPanel({
   onActivityTypeChange,
   selectedActivityTypes = [],
   onToggleActivityType,
-  topicFilter: _topicFilter,
-  onTopicChange,
-  selectedTopics = [],
-  onToggleTopic,
   educatorFilter,
   onEducatorChange,
   ezdFilter,
@@ -63,7 +54,6 @@ export function ActionsAdvancedFiltersPanel({
   municipalities,
   programs,
   activityTypes,
-  topics,
   staff,
 }: ActionsAdvancedFiltersProps) {
   const filterId = useId();
@@ -100,16 +90,6 @@ export function ActionsAdvancedFiltersPanel({
     ];
   }, [activityTypes]);
 
-  const topicOptions = useMemo(() => {
-    return [
-      { value: "", label: "-- Dodaj tematykę --" },
-      ...topics.map((t) => ({
-        value: t.code || t.label,
-        label: t.label,
-      })),
-    ];
-  }, [topics]);
-
   const educatorOptions = useMemo(() => {
     return [
       { value: "", label: "Wszyscy edukatorzy" },
@@ -145,12 +125,6 @@ export function ActionsAdvancedFiltersPanel({
     if (!val) return;
     if (onToggleActivityType) onToggleActivityType(val);
     else onActivityTypeChange(val);
-  };
-
-  const handleSelectTopic = (val: string) => {
-    if (!val) return;
-    if (onToggleTopic) onToggleTopic(val);
-    else onTopicChange(val);
   };
 
   return (
@@ -266,45 +240,7 @@ export function ActionsAdvancedFiltersPanel({
           )}
         </div>
 
-        {/* 4. Tematyka */}
-        <div className="space-y-1">
-          <label htmlFor={`${filterId}-topic`} className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
-            Tematyka {selectedTopics.length > 0 && `(${selectedTopics.length})`}
-          </label>
-          <Select
-            id={`${filterId}-topic`}
-            value=""
-            onChange={handleSelectTopic}
-            options={topicOptions}
-            size="sm"
-          />
-          {selectedTopics.length > 0 && (
-            <div className="flex flex-wrap gap-1 pt-1">
-              {selectedTopics.map((t) => {
-                const label = topics.find((top) => top.code === t || top.label === t)?.label || t;
-                return (
-                  <Badge
-                    key={t}
-                    variant="secondary"
-                    className="h-5 px-1.5 text-[10px] gap-1 font-medium bg-muted border border-border"
-                  >
-                    <span className="truncate max-w-[100px]">{label}</span>
-                    <button
-                      type="button"
-                      aria-label={`Usuń filtr tematyki ${label}`}
-                      onClick={() => onToggleTopic?.(t)}
-                      className="hover:text-destructive cursor-pointer"
-                    >
-                      <X className="size-2.5" />
-                    </button>
-                  </Badge>
-                );
-              })}
-            </div>
-          )}
-        </div>
-
-        {/* 5. Edukator */}
+        {/* 4. Edukator */}
         <div className="space-y-1">
           <label htmlFor={`${filterId}-educator`} className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
             Edukator
@@ -318,7 +254,7 @@ export function ActionsAdvancedFiltersPanel({
           />
         </div>
 
-        {/* 6. Status EZD */}
+        {/* 5. Status EZD */}
         <div className="space-y-1">
           <label htmlFor={`${filterId}-ezd-status`} className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
             Status EZD

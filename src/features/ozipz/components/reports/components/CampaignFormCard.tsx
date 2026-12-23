@@ -3,6 +3,7 @@ import { toast } from "sonner";
 import { ClipboardCopy, ClipboardList, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { copyTextToClipboard } from "../../../utils/emailUtils";
 import type { ActionBreakdown } from "../../../utils/actionBreakdown";
 import { buildCampaignFormReport, formatCampaignFormText } from "../../../utils/campaignFormReport";
 
@@ -12,12 +13,8 @@ interface CampaignFormCardProps {
 }
 
 async function copy(text: string, message: string) {
-  try {
-    await navigator.clipboard.writeText(text);
-    toast.success(message);
-  } catch {
-    toast.error("Nie udało się skopiować do schowka");
-  }
+  if (await copyTextToClipboard(text)) toast.success(message);
+  else toast.error("Nie udało się skopiować do schowka");
 }
 
 /** Rozpiska w układzie formularza sprawozdania z kampanii — tylko pozycje, dla których są działania. */

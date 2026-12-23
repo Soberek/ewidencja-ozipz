@@ -7,6 +7,8 @@ import type { SelectOption } from "./select.types";
 export interface SelectDropdownProps {
   listboxId: string;
   dropdownClassName?: string;
+  /** Lista nad polem – gdy pod nim brakuje miejsca. */
+  openUpwards?: boolean;
   searchable: boolean;
   searchQuery: string;
   setSearchQuery: (q: string) => void;
@@ -29,6 +31,7 @@ export interface SelectDropdownProps {
 export function SelectDropdown({
   listboxId,
   dropdownClassName,
+  openUpwards = false,
   searchable,
   searchQuery,
   setSearchQuery,
@@ -50,7 +53,8 @@ export function SelectDropdown({
   return (
     <div
       className={cn(
-        "absolute z-50 mt-1 w-full min-w-[200px] rounded-[3px] border border-border bg-popover text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 duration-100",
+        "absolute z-50 w-full min-w-[200px] rounded-[3px] border border-border bg-popover text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 duration-100",
+        openUpwards ? "bottom-full mb-1" : "mt-1",
         dropdownClassName
       )}
     >

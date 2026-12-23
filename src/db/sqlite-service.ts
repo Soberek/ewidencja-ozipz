@@ -1,3 +1,5 @@
+import { CURRENT_CLASSIFICATION_SQL } from "./sqlite-migrations";
+import { parseMonthClassification, type MonthClassifications } from "../features/ozipz/utils/monthClassification";
 import type {
   OzipzAction, OzipzProgram, OzipzSchoolParticipation, OzipzMaterial, OzipzDistribution,
   OzipzScheduleEvent, OzipzJrwaCase, OzipzPublication, OzipzFacility, OzipzDictionaryItem,
@@ -56,10 +58,20 @@ export class SqliteDatabaseService implements IOzipzDatabaseService {
     return rows.map((row) => row.month_key);
   }
 
+  async getMonthClassifications(): Promise<MonthClassifications> {
+    const rows = await this.db.select<Array<{ month_key: string; classification: string | null }>>("SELECT month_key, classification FROM ozipz_closed_months");
+    const result: MonthClassifications = {};
+    for (const row of rows) {
+      const classification = parseMonthClassification(row.classification);
+      if (classification) result[row.month_key] = classification;
+    }
+    return result;
+  }
+
   async setMonthClosed(monthKey: string, closed: boolean): Promise<void> {
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(monthKey)) throw new Error("Nieprawidłowy miesiąc.");
     if (closed) {
-      await this.db.execute("INSERT OR IGNORE INTO ozipz_closed_months (month_key, closed_at) VALUES ($1, $2)", [monthKey, new Date().toISOString()]);
+      await this.db.execute(`INSERT OR IGNORE INTO ozipz_closed_months (month_key, closed_at, classification) VALUES ($1, $2, ${CURRENT_CLASSIFICATION_SQL})`, [monthKey, new Date().toISOString()]);
     } else {
       await this.db.execute("DELETE FROM ozipz_closed_months WHERE month_key = $1", [monthKey]);
     }

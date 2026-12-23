@@ -1,5 +1,7 @@
+import { isPublicationForm } from "../../utils/actionForms";
 import { useState, useMemo, useCallback } from "react";
 import { toast } from "sonner";
+import { copyTextToClipboard } from "../../utils/emailUtils";
 import type { OzipzJrwaCase, OzipzDictionaryItem, OzipzStaff, OzipzAction } from "../../types/ozipz.types";
 import { useJrwa, useDictionaries, useStaff, useActions } from "../../store/useOzipzDbStore";
 import { useModalStore } from "../../store/useModalStore";
@@ -74,9 +76,10 @@ export function JrwaSection(props: JrwaSectionProps) {
   // Podgląd szczegółów / metryki sprawy
   const [selectedCaseForDetails, setSelectedCaseForDetails] = useState<OzipzJrwaCase | null>(null);
 
-  const handleCopySign = useCallback((id: string, sign: string) => {
-    if (navigator?.clipboard?.writeText) {
-      navigator.clipboard.writeText(sign);
+  const handleCopySign = useCallback(async (id: string, sign: string) => {
+    if (!(await copyTextToClipboard(sign))) {
+      toast.error("Nie udało się skopiować znaku");
+      return;
     }
     setCopiedId(id);
     toast.success(`Skopiowano znak: ${sign}`);
@@ -105,7 +108,7 @@ export function JrwaSection(props: JrwaSectionProps) {
         (a) => a.jrwaCaseId === c.id || (Boolean(c.fullCaseSign) && a.jrwaSign === c.fullCaseSign)
       );
       const pending = related.filter(
-        (a) => a.ezdStatus === "do_ezd" || (!a.ezdStatus && a.actionType !== "Publikacja media")
+        (a) => a.ezdStatus === "do_ezd" || (!a.ezdStatus && !isPublicationForm(a))
       ).length;
       map.set(c.id, { total: related.length, pendingEzd: pending });
     });
@@ -114,12 +117,13 @@ export function JrwaSection(props: JrwaSectionProps) {
 
   // Statystyki KPI
   const stats = useMemo(() => {
-    const total = cases.length;
-    const inProgress = cases.filter(
+    const yearCases = selectedYear === "all" ? cases : cases.filter((c) => String(c.year) === selectedYear);
+    const total = yearCases.length;
+    const inProgress = yearCases.filter(
       (c) => c.status !== "zakonczona" && c.status !== "zarchiwizowana"
     ).length;
-    const completed = cases.filter((c) => c.status === "zakonczona").length;
-    const distinctSymbols = new Set(cases.map((c) => c.jrwaSymbol)).size;
+    const completed = yearCases.filter((c) => c.status === "zakonczona").length;
+    const distinctSymbols = new Set(yearCases.map((c) => c.jrwaSymbol)).size;
 
     return {
       total,
@@ -127,7 +131,7 @@ export function JrwaSection(props: JrwaSectionProps) {
       completed,
       distinctSymbols,
     };
-  }, [cases]);
+  }, [cases, selectedYear]);
 
   // Filtrowane sprawy
   const filteredCases = useMemo(() => {
@@ -182,17 +186,18 @@ export function JrwaSection(props: JrwaSectionProps) {
     let count = 0;
     if (search.trim()) count++;
     if (selectedSymbol !== "all") count++;
-    if (selectedYear !== "all") count++;
+    // Bieżący rok to widok domyślny, więc sam nie liczy się jako filtr.
+    if (selectedYear !== String(currentYear)) count++;
     if (selectedStatus !== "all") count++;
     if (selectedEducator !== "all") count++;
     if (requiresEzdFilter) count++;
     return count;
-  }, [search, selectedSymbol, selectedYear, selectedStatus, selectedEducator, requiresEzdFilter]);
+  }, [search, selectedSymbol, selectedYear, selectedStatus, selectedEducator, requiresEzdFilter, currentYear]);
 
   const handleClearFilters = useCallback(() => {
     setSearch("");
     setSelectedSymbol("all");
-    setSelectedYear("all");
+    setSelectedYear(String(new Date().getFullYear()));
     setSelectedStatus("all");
     setSelectedEducator("all");
     setRequiresEzdFilter(false);
@@ -203,6 +208,7 @@ export function JrwaSection(props: JrwaSectionProps) {
       {/* KPI Stats Header (zwijany) */}
       {showKpiSummary && (
         <JrwaStatsHeader
+          periodLabel={selectedYear === "all" ? "Wszystkie lata" : `Teczki z roku ${selectedYear}`}
           totalCases={stats.total}
           inProgressCases={stats.inProgress}
           completedCases={stats.completed}

@@ -1,3 +1,4 @@
+import { isPublicationForm } from "../../../utils/actionForms";
 import type { OzipzAction, OzipzPublication } from "../../../types/ozipz.types";
 
 /**
@@ -134,8 +135,8 @@ export function actionPublicationTitle(action: Pick<OzipzAction, "title" | "prog
   return isGenericActionTitle(action) && note ? note : action.title;
 }
 
-export const isPublicationAction = (a: Pick<OzipzAction, "actionType" | "sourceInfo">) =>
-  /^publikacja media/i.test(a.actionType || "") || /^publikacja media/i.test(a.sourceInfo?.split(" - ").pop() || "");
+export const isPublicationAction = (a: Pick<OzipzAction, "actionType" | "actionTypeId" | "sourceInfo">) =>
+  isPublicationForm({ actionType: a.actionType, actionTypeId: a.actionTypeId }) || /^publikacja media/i.test(a.sourceInfo?.split(" - ").pop() || "");
 
 export function buildPublicationRegistry(publications: OzipzPublication[], actions: OzipzAction[]): RegistryEntry[] {
   const publicationByAction = new Map<string, OzipzPublication>();

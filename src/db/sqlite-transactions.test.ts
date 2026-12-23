@@ -724,7 +724,7 @@ describe("SQLite: transakcje obejmujące wiele tabel", () => {
   });
 
   describe("Fresh database", () => {
-    it("starts completely empty – no built-in dictionaries", async () => {
+    it("starts empty except for the permanent recipient groups", async () => {
       const fresh = createInMemorySqlite();
       await initTables(fresh);
       const empty = new SqliteDatabaseService(fresh);
@@ -733,7 +733,8 @@ describe("SQLite: transakcje obejmujące wiele tabel", () => {
       expect(await empty.getStaff()).toEqual([]);
       expect(await empty.getFacilities()).toEqual([]);
       expect(await empty.getContacts()).toEqual([]);
-      expect(await empty.getDictionaryItems()).toEqual([]);
+      const dictionaryTypes = new Set((await empty.getDictionaryItems()).map((d) => d.dictType));
+      expect([...dictionaryTypes]).toEqual(["recipientGroup"]);
     });
   });
 });

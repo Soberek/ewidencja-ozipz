@@ -12,6 +12,7 @@ export interface ActionSqlRow {
   id: string;
   title: string;
   action_type: string;
+  action_type_id?: string | null;
   date: string;
   facility_id: string | null;
   facility_name: string;
@@ -222,6 +223,7 @@ export interface DictionarySqlRow {
   postal_code?: string | null;
   kind?: string | null;
   gis_category?: string | null;
+  form_kind?: string | null;
   is_system: number;
   created_at: string;
   updated_at: string;

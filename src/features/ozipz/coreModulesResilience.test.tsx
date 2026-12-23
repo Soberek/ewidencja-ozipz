@@ -692,7 +692,7 @@ describe("Moduły główne: izolacja zdarzeń i odporność na uszkodzoną pami�
       expect(handleActionClick).toHaveBeenCalledWith(mockAction);
       handleActionClick.mockClear();
 
-      const dateEl = screen.getByText(mockAction.date);
+      const dateEl = screen.getByText("18.05.2026");
       fireEvent.click(dateEl);
       expect(handleActionClick).toHaveBeenCalledTimes(1);
       expect(handleActionClick).toHaveBeenCalledWith(mockAction);

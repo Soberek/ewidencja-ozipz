@@ -36,6 +36,28 @@ describe("DictionaryDialog Component", () => {
     expect(screen.queryByText(/Klasyfikacja Interwencji JRWA/)).toBeNull();
   });
 
+  it("podpowiada rodzaj formy z nazwy, a nierozpoznanej nie zapisze bez wyboru", async () => {
+    const handleSave = vi.fn();
+    render(
+      <DictionaryDialog isOpen={true} onClose={vi.fn()} onSave={handleSave} onUpdate={vi.fn()} editingItem={null} defaultCategory="activityType" />
+    );
+    const name = screen.getByPlaceholderText("np. Prelekcja multimedialna, Spotkanie z rodzicami...");
+    const kind = screen.getByLabelText(/Rodzaj formy/) as HTMLSelectElement;
+    fireEvent.change(name, { target: { value: "Kontrola w szkole" } });
+    await waitFor(() => expect(kind.value).toBe("kontrola"));
+
+    fireEvent.change(name, { target: { value: "Lekcja o zdrowiu" } });
+    await waitFor(() => expect(kind.value).toBe(""));
+    fireEvent.click(screen.getByRole("button", { name: /Dodaj do Słownika/i }));
+    await waitFor(() => expect(screen.getAllByText(/Wybierz rodzaj formy – decyduje/).length).toBeGreaterThan(0));
+    expect(handleSave).not.toHaveBeenCalled();
+
+    fireEvent.change(kind, { target: { value: "prelekcja" } });
+    fireEvent.change(name, { target: { value: "Wizytacja lekcji" } });
+    fireEvent.click(screen.getByRole("button", { name: /Dodaj do Słownika/i }));
+    await waitFor(() => expect(handleSave).toHaveBeenCalledWith(expect.objectContaining({ label: "Wizytacja lekcji", formKind: "prelekcja" })));
+  });
+
   it("calls onSave with chosen kind when submitting a new JRWA symbol", async () => {
     const handleSave = vi.fn();
     const handleClose = vi.fn();
@@ -220,7 +242,7 @@ describe("DictionaryDialog Component", () => {
     expect(name).toHaveProperty("readOnly", true);
     expect(screen.getByDisplayValue("uczniowie")).toHaveProperty("readOnly", true);
     expect(screen.getByText(/Grupa jest użyta w 1 działaniach/)).toBeDefined();
-    expect(screen.queryByText(/nie zaktualizuje ich automatycznie/)).toBeNull();
+    expect(screen.queryByText(/Zmiana przepisze ją/)).toBeNull();
 
     fireEvent.change(screen.getByDisplayValue("Stary opis"), { target: { value: "Nowy opis" } });
     fireEvent.click(screen.getByRole("button", { name: /Zapisz zmiany/i }));
@@ -242,5 +264,14 @@ describe("DictionaryDialog Component", () => {
     expect(handleSave).not.toHaveBeenCalled();
     cleanup();
     useOzipzDbStore.setState({ dictionaryItems: [] });
+  });
+});
+
+describe("kategoria używanej pozycji", () => {
+  it("cannot be changed for a system item", () => {
+    const item = { id: "f1", dictType: "activityType" as const, code: "prelekcja", label: "Prelekcja", isSystem: true, createdAt: "", updatedAt: "" };
+    render(<DictionaryDialog isOpen onClose={vi.fn()} onSave={vi.fn()} onUpdate={vi.fn()} editingItem={item} defaultCategory="activityType" />);
+    expect(screen.getByText(/Kategorii pozycji systemowej lub używanej/)).toBeTruthy();
+    expect((screen.getByRole("button", { name: /Formy Działań/ }) as HTMLButtonElement).disabled).toBe(true);
   });
 });

@@ -57,7 +57,6 @@ interface SavedActionFilters {
   selectedMunicipalities: string[];
   selectedPrograms: string[];
   selectedActivityTypes: string[];
-  selectedTopics: string[];
   educatorFilter: string;
   ezdFilter: string;
 }
@@ -75,7 +74,7 @@ function readSavedFilters(): Partial<SavedActionFilters> {
     for (const key of ["quickFilterEzd", "quickFilterProgramOnly", "materialsOnlyFilter"] as const) {
       if (typeof raw[key] === "boolean") result[key] = raw[key];
     }
-    for (const key of ["selectedMunicipalities", "selectedPrograms", "selectedActivityTypes", "selectedTopics"] as const) {
+    for (const key of ["selectedMunicipalities", "selectedPrograms", "selectedActivityTypes"] as const) {
       const value = raw[key];
       if (Array.isArray(value)) result[key] = value.filter((item): item is string => typeof item === "string");
     }
@@ -108,7 +107,6 @@ export function useActionFilterState(options: UseActionFilterStateOptions = {}) 
   const [selectedMunicipalities, setSelectedMunicipalities] = useState<string[]>(saved.selectedMunicipalities ?? []);
   const [selectedPrograms, setSelectedPrograms] = useState<string[]>(saved.selectedPrograms ?? []);
   const [selectedActivityTypes, setSelectedActivityTypes] = useState<string[]>(saved.selectedActivityTypes ?? []);
-  const [selectedTopics, setSelectedTopics] = useState<string[]>(saved.selectedTopics ?? []);
   const [educatorFilter, setEducatorFilter] = useState(saved.educatorFilter ?? "");
   const [ezdFilter, setEzdFilter] = useState(saved.ezdFilter ?? "all");
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
@@ -117,21 +115,20 @@ export function useActionFilterState(options: UseActionFilterStateOptions = {}) 
   const setMunicipalityFilter = useCallback((val: string) => setSelectedMunicipalities(val ? [val] : []), []);
   const setProgramFilter = useCallback((val: string) => setSelectedPrograms(val ? [val] : []), []);
   const setActivityTypeFilter = useCallback((val: string) => setSelectedActivityTypes(val ? [val] : []), []);
-  const setTopicFilter = useCallback((val: string) => setSelectedTopics(val ? [val] : []), []);
 
   /** Przywraca widok domyślny: bieżący miesiąc i rok, aktywne działania, publikacje schowane. */
   const handleClearFilters = useCallback(() => {
     setSearch(""); setSelectedMonth(defaultMonth); setYearFilter(defaultYear); setPeriodFilter("");
     setStatusFilter(DEFAULT_STATUS_FILTER); setPublicationsMode(DEFAULT_PUBLICATIONS_MODE);
     setQuickFilterEzd(false); setQuickFilterProgramOnly(false); setMaterialsOnlyFilter(false);
-    setSelectedMunicipalities([]); setSelectedPrograms([]); setSelectedActivityTypes([]); setSelectedTopics([]);
+    setSelectedMunicipalities([]); setSelectedPrograms([]); setSelectedActivityTypes([]);
     setEducatorFilter(""); setEzdFilter("all");
   }, [defaultMonth, defaultYear]);
 
   useEffect(() => {
     const filters: SavedActionFilters = {
       statusFilter, publicationsMode, quickFilterEzd, quickFilterProgramOnly, materialsOnlyFilter,
-      selectedMunicipalities, selectedPrograms, selectedActivityTypes, selectedTopics, educatorFilter, ezdFilter,
+      selectedMunicipalities, selectedPrograms, selectedActivityTypes, educatorFilter, ezdFilter,
     };
     try {
       localStorage.setItem(ACTION_FILTERS_STORAGE_KEY, JSON.stringify(filters));
@@ -139,7 +136,7 @@ export function useActionFilterState(options: UseActionFilterStateOptions = {}) 
     } catch { /* Preferencja widoku nie jest krytyczna. */ }
   }, [
     statusFilter, publicationsMode, quickFilterEzd, quickFilterProgramOnly, materialsOnlyFilter,
-    selectedMunicipalities, selectedPrograms, selectedActivityTypes, selectedTopics, educatorFilter, ezdFilter,
+    selectedMunicipalities, selectedPrograms, selectedActivityTypes, educatorFilter, ezdFilter,
   ]);
 
   useEffect(() => {
@@ -166,7 +163,6 @@ export function useActionFilterState(options: UseActionFilterStateOptions = {}) 
     selectedMunicipalities, setSelectedMunicipalities,
     selectedPrograms, setSelectedPrograms,
     selectedActivityTypes, setSelectedActivityTypes,
-    selectedTopics, setSelectedTopics,
     educatorFilter, setEducatorFilter,
     ezdFilter, setEzdFilter,
     isAdvancedOpen, setIsAdvancedOpen,
@@ -176,8 +172,6 @@ export function useActionFilterState(options: UseActionFilterStateOptions = {}) 
     setProgramFilter,
     activityTypeFilter: selectedActivityTypes[0] || "",
     setActivityTypeFilter,
-    topicFilter: selectedTopics[0] || "",
-    setTopicFilter,
     handleClearFilters,
   };
 }

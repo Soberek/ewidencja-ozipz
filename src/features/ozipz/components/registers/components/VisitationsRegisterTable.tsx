@@ -3,8 +3,10 @@ import type { OzipzAction, OzipzFacility } from "../../../types/ozipz.types";
 import {
   formatActionIzrzNumber,
   formatActionPrzedmiot,
+  formatActionRegisterDate,
   formatActionLocationDetails,
 } from "../../../utils/registerPresentation";
+import { topicText } from "../../../utils/topicText";
 
 export interface VisitationsRegisterTableProps {
   actions: OzipzAction[];
@@ -38,7 +40,7 @@ export function VisitationsRegisterTable({
       accessorKey: "date",
       cell: ({ row }) => (
         <span className="text-xs font-medium text-muted-foreground whitespace-nowrap">
-          {row.date || "—"}
+          {formatActionRegisterDate(row) || "—"}
         </span>
       ),
     },
@@ -60,12 +62,12 @@ export function VisitationsRegisterTable({
             >
               {displaySubject}
             </span>
-            {row.topic && row.topic !== row.title && row.topic !== r.subject ? (
+            {topicText(row.topic) && topicText(row.topic) !== row.title && topicText(row.topic) !== r.subject ? (
               <span
                 className="text-[11px] text-muted-foreground line-clamp-1 truncate block"
-                title={row.topic}
+                title={topicText(row.topic)}
               >
-                {row.topic}
+                {topicText(row.topic)}
               </span>
             ) : null}
           </div>
@@ -136,8 +138,6 @@ export function VisitationsRegisterTable({
       defaultSortDirection="desc"
       entityLabel="wizytacji i kontroli"
       totalCount={actions.length}
-      enableExport={true}
-      exportFileName="rejestr_wizytacji_i_kontroli.csv"
       onRowClick={onActionClick}
       rowClassName={() => "hover:bg-muted/40 cursor-pointer transition-colors"}
     />

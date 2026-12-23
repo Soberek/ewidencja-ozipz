@@ -2,20 +2,13 @@
  * Moduł analizy i raportowania akcji „Bezpieczne Wakacje / Ferie” (JRWA 966.14)
  */
 
+import { isAdultRecipient } from "./recipientGroupCatalog";
 import type { OzipzAction } from "../types/ozipz.types";
 import { isVacationAction, resolveActivityFormLabel } from "./vacationReporting";
 
 export const BEZPIECZNE_WAKACJE_JRWA = '966.14';
 
-export function isAdultGrupa(name: string | null | undefined): boolean {
-  const normalized = String(name || '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .toLowerCase();
-  return /rodzic|opiekun|kadra|nauczyciel|dorosli|senior|media|przedstawiciel|pracownik|instytucj/.test(
-    normalized
-  );
-}
+export const isAdultGrupa = isAdultRecipient;
 
 export function ageRangeLabel(
   od: number | null | undefined,

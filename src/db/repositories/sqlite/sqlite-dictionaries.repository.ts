@@ -1,9 +1,12 @@
+import { isCatalogGroupId } from "../../../features/ozipz/utils/recipientGroupCatalog";
 import type { OzipzDictionaryItem } from "../../../features/ozipz/types/ozipz.types";
 import type { ISqlDatabase, DictionarySqlRow, RegisterMappingSave } from "../../types";
 import { Mappers } from "../../mappers";
 import type { IDictionariesRepository } from "../interfaces";
 import { generateId } from "../id-generator";
+import { mergeDictionaryUpdates, storedFormKind } from "../dictionary-updates";
 import {
+  RECIPIENT_GROUP_BUILT_IN_MESSAGE,
   RECIPIENT_GROUP_DELETE_MESSAGE,
   RECIPIENT_GROUP_LOCKED_MESSAGE,
   RECIPIENT_GROUP_TYPE,
@@ -26,22 +29,19 @@ export class SqliteDictionariesRepository implements IDictionariesRepository {
     }
     const id = generateId("dict");
     const now = new Date().toISOString();
-    const newItem: OzipzDictionaryItem = { ...item, id, createdAt: now, updatedAt: now };
+    const newItem: OzipzDictionaryItem = { ...item, formKind: storedFormKind(item), id, createdAt: now, updatedAt: now };
     await this.db.execute(
-      "INSERT INTO ozipz_dictionaries (id, dict_type, code, label, description, postal_code, kind, gis_category, is_system, created_at, updated_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)",
-      [newItem.id, newItem.dictType, newItem.code, newItem.label, newItem.description || null, newItem.postalCode || null, newItem.kind || null, newItem.gisCategory || null, newItem.isSystem ? 1 : 0, newItem.createdAt, newItem.updatedAt]
+      "INSERT INTO ozipz_dictionaries (id, dict_type, code, label, description, postal_code, kind, gis_category, form_kind, is_system, created_at, updated_at) VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12)",
+      [newItem.id, newItem.dictType, newItem.code, newItem.label, newItem.description || null, newItem.postalCode || null, newItem.kind || null, newItem.gisCategory || null, newItem.formKind || null, newItem.isSystem ? 1 : 0, newItem.createdAt, newItem.updatedAt]
     );
     return newItem;
   }
 
   async updateDictionaryItem(id: string, updates: Partial<OzipzDictionaryItem>): Promise<void> {
-    const now = new Date().toISOString();
     const current = (await this.getDictionaryItems()).find((d) => d.id === id);
     if (!current) return;
-    const cleanUpdates = Object.fromEntries(
-      Object.entries(updates).filter(([, v]) => v !== undefined)
-    );
-    const merged = { ...current, ...cleanUpdates, updatedAt: now };
+    const merged = mergeDictionaryUpdates(current, updates);
+    if (isCatalogGroupId(id) && changesRecipientGroupIdentity(current, merged)) throw new Error(RECIPIENT_GROUP_BUILT_IN_MESSAGE);
     if (current.dictType === RECIPIENT_GROUP_TYPE || merged.dictType === RECIPIENT_GROUP_TYPE) {
       const conflict = recipientGroupConflict(await this.getDictionaryItems(), { id, label: merged.label, code: merged.code });
       if (conflict && merged.dictType === RECIPIENT_GROUP_TYPE) throw new Error(conflict);
@@ -50,9 +50,16 @@ export class SqliteDictionariesRepository implements IDictionariesRepository {
       }
     }
     await this.db.execute(
-      "UPDATE ozipz_dictionaries SET code = $1, label = $2, description = $3, postal_code = $4, kind = $5, gis_category = $6, updated_at = $7 WHERE id = $8",
-      [merged.code, merged.label, merged.description || null, merged.postalCode || null, merged.kind || null, merged.gisCategory || null, merged.updatedAt, id]
+      "UPDATE ozipz_dictionaries SET dict_type = $1, code = $2, label = $3, description = $4, postal_code = $5, kind = $6, gis_category = $7, form_kind = $8, is_system = $9, updated_at = $10 WHERE id = $11",
+      [merged.dictType, merged.code, merged.label, merged.description || null, merged.postalCode || null, merged.kind || null, merged.gisCategory || null, merged.formKind || null, merged.isSystem ? 1 : 0, merged.updatedAt, id]
     );
+    if (current.dictType === "activityType" && merged.dictType === "activityType" && current.code !== merged.code) {
+      // Konfiguracja rejestrów urzędowych wskazuje formę po kodzie.
+      await this.db.execute(
+        "UPDATE ozipz_dictionaries SET code = $1, label = $2, updated_at = $3 WHERE dict_type = 'register_mapping' AND code = $4 AND NOT EXISTS (SELECT 1 FROM ozipz_dictionaries WHERE dict_type = 'register_mapping' AND code = $5)",
+        [merged.code, merged.code, merged.updatedAt, current.code, merged.code]
+      );
+    }
   }
 
   /** Czy jakiekolwiek działanie wskazuje tę grupę odbiorców (to samo sprawdza wyzwalacz w bazie). */
@@ -92,8 +99,8 @@ export class SqliteDictionariesRepository implements IDictionariesRepository {
         } else {
           const id = generateId("dict");
           await this.db.execute(
-            "INSERT INTO ozipz_dictionaries (id, dict_type, code, label, description, is_system, created_at, updated_at) VALUES ($1, 'register_mapping', $2, $3, $4, 0, $5, $5)",
-            [id, mapping.activityType, mapping.activityType, description, now]
+            "INSERT INTO ozipz_dictionaries (id, dict_type, code, label, description, is_system, created_at, updated_at) VALUES ($1, 'register_mapping', $2, $3, $4, 0, $5, $6)",
+            [id, mapping.activityType, mapping.activityType, description, now, now]
           );
           existing.set(mapping.activityType, id);
         }

@@ -1,6 +1,8 @@
+import { topicText } from "../topicText";
 import type { OzipzAction } from "../../types/ozipz.types";
 import { isActionCountedInReports } from "../calculators/actionMetrics";
 import { safeParseDate } from "../dateUtils";
+import { resolveAnnexFormLabel } from "../actionForms";
 import {
   isProgramAction,
   extractCleanJrwaSymbol,
@@ -16,43 +18,6 @@ import type {
   ProgramsData,
   AggregatedMiernikData,
 } from "./annexTypes";
-
-const ACTION_TYPE_MATCHERS: [RegExp, string][] = [
-  [/publikacja_x|portal x|twitter|tweet/, "Publikacja media (Portal X)"],
-  [/publikacja_fb|facebook|post fb/, "Publikacja media (Facebook)"],
-  [/publikacja_strona|strona|gov\.pl|portal www|publikacja internetowa/, "Publikacja media (Strona)"],
-  [/^prelekcj|warsztat|pogadanka|zajęcia/, "Prelekcja (warsztat)"],
-  [/^wyk[lł]ad/, "Wykład"],
-  [/^pismo|list intencyjny|korespondencja/, "Pismo (list intencyjny)"],
-  [/^konkurs|quiz|turniej/, "Konkurs (quiz)"],
-  [/^dystrybucja|rozdzielnik/, "Dystrybucja"],
-  [/^stoisko|punkt informacyjny/, "Stoisko edukacyjno-informacyjne"],
-  [/^sprawozdanie|miernik|raport/, "Sprawozdanie (z programu, miernik, tytoń)"],
-  [/^wizytacja|kontrola/, "Wizytacja"],
-  [/^narada/, "Narada"],
-  [/^szkolenie|konferencja/, "Szkolenie"],
-  [/happening|event|przemarsz/, "Happening (przemarsz, gra, event)"],
-  [/rozmowa|instruktaż/, "Rozmowa indywidualna (instruktaż)"],
-  [/wywiad/, "Wywiad do mediów"],
-];
-
-/**
- * Zwraca znormalizowaną etykietę formy działania ze słownika OZiPZ.
- */
-export function getNormalizedActionType(action: Partial<OzipzAction>): string {
-  const raw = String(action.actionType || "").trim() || String(action.title || "").trim();
-  const lower = raw.toLowerCase();
-
-  for (const [regex, label] of ACTION_TYPE_MATCHERS) {
-    if (regex.test(lower)) return label;
-  }
-
-  if (raw.length <= 50 && !raw.includes("http") && !raw.includes("#")) {
-    return raw;
-  }
-
-  return "Prelekcja (warsztat)";
-}
 
 const TITLE_INTERVENTIONS: [RegExp, string][] = [
   [/wzw|wirusow|zoltaczk|zakazn/, "Profilaktyka chorób zakaźnych (Podstępne WZW, Jesień bez infekcji, grypa)"],
@@ -100,13 +65,12 @@ export function resolveInterventionName(
 
   // 3. Jeśli ma określoną tematykę zdrowotną w polu topic
   if (
-    action.topic &&
-    action.topic.trim() &&
+    topicText(action.topic) &&
     action.topic !== "Działania nieprogramowe" &&
     action.topic !== "Ogólne OZiPZ / Promocja Zdrowia" &&
     action.topic !== "Program profilaktyczny"
   ) {
-    return action.topic.trim();
+    return topicText(action.topic);
   }
 
   // 4. Dopasowanie tematyki na podstawie słów kluczowych z tytułu / treści
@@ -114,10 +78,6 @@ export function resolveInterventionName(
   const normalizedTitle = title.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   for (const [regex, label] of TITLE_INTERVENTIONS) {
     if (regex.test(normalizedTitle)) return label;
-  }
-
-  if (action.topic && action.topic.trim()) {
-    return action.topic.trim();
   }
 
   return isProg ? "Program profilaktyczny" : "Promocja zdrowego stylu życia i edukacja zdrowotna";
@@ -148,7 +108,7 @@ export function buildReportAnnexRows(
     const isProg = isProgramAction(action, interventionMap);
     const kind: ReportAnnexKind = isProg ? "programowe" : "nieprogramowe";
     const programName = resolveInterventionName(action, isProg, interventionNames);
-    const actionName = getNormalizedActionType(action);
+    const actionName = resolveAnnexFormLabel(action);
     if (isOutsideMiernik(isProg, actionName)) return;
     const cleanJrwa = resolveReportingJrwaSymbol(action, knownSymbols) || "";
     const key = `${kind}|${programName}|${actionName}`;
@@ -281,7 +241,7 @@ export function aggregateActionsToProgramsData(
     const isProg = isProgramAction(action, interventionMap);
     const programType = isProg ? "PROGRAMOWE" : "NIEPROGRAMOWE";
     const programName = resolveInterventionName(action, isProg, interventionNames);
-    const actionName = getNormalizedActionType(action);
+    const actionName = resolveAnnexFormLabel(action);
 
     if (isOutsideMiernik(isProg, actionName)) return;
 

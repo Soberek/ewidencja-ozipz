@@ -4,6 +4,7 @@ import { Chip, ChipGroup } from "@/components/ui/chip";
 import { ClearFiltersButton, FilterBar } from "@/components/ui/filter-bar";
 import { SearchInput } from "@/components/ui/search-input";
 import { Select, SearchableSelect, type SelectOption } from "@/components/ui/select";
+import { compareJrwa } from "../../../utils/calculators/jrwaClassification";
 import type { OzipzDictionaryItem } from "../../../types/ozipz.types";
 
 export interface RegistersFilterBarProps {
@@ -25,6 +26,8 @@ export interface RegistersFilterBarProps {
   onExportExcel: () => void;
   onExportCsv: () => void;
   isConfigTab?: boolean;
+  /** Lata z działaniami i rok bieżący. */
+  availableYears?: string[];
 }
 
 export function RegistersFilterBar({
@@ -46,16 +49,16 @@ export function RegistersFilterBar({
   onExportExcel,
   onExportCsv,
   isConfigTab = false,
+  availableYears = [String(new Date().getFullYear())],
 }: RegistersFilterBarProps) {
   if (isConfigTab) return null;
 
+  const sortedSymbols = [...jrwaSymbols].sort((a, b) => compareJrwa(a.code, b.code));
+  const programSymbols = sortedSymbols.filter((s) => s.kind === "PROGRAMOWE");
   const currentYear = new Date().getFullYear();
   const yearOptions: SelectOption[] = [
     { value: "", label: "Wszystkie lata" },
-    ...Array.from({ length: 5 }, (_, i) => {
-      const y = String(currentYear - i);
-      return { value: y, label: `Rok ${y}` };
-    }),
+    ...availableYears.map((y) => ({ value: y, label: `Rok ${y}` })),
   ];
 
   const monthOptions: SelectOption[] = [
@@ -76,7 +79,7 @@ export function RegistersFilterBar({
 
   const jrwaOptions: SelectOption[] = [
     { value: "", label: "Wszystkie symbole JRWA" },
-    ...jrwaSymbols.map((s) => ({
+    ...sortedSymbols.map((s) => ({
       value: s.code,
       label: `${s.code} — ${s.label}`,
     })),
@@ -125,8 +128,8 @@ export function RegistersFilterBar({
           >
             Bieżący rok
           </Chip>
-          <span className="ml-2 mr-0.5 text-[11px] font-semibold text-muted-foreground">JRWA:</span>
-          {jrwaSymbols.filter((s) => s.kind === "PROGRAMOWE").map(({ code: symbol }) => (
+          {programSymbols.length > 0 && <span className="ml-2 mr-0.5 text-[11px] font-semibold text-muted-foreground">JRWA:</span>}
+          {programSymbols.map(({ code: symbol }) => (
             <Chip key={symbol} active={jrwa === symbol} onClick={() => onJrwaChange(jrwa === symbol ? "" : symbol)}>
               {symbol}
             </Chip>

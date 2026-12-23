@@ -1,5 +1,5 @@
 import { Card } from "@/components/ui/card";
-import { TrendingUp } from "lucide-react";
+import { BarChart3 } from "lucide-react";
 
 export interface ActionTypeStatItem {
   type: string;
@@ -11,33 +11,45 @@ interface DashboardActivityTypeCardProps {
   typeStats: ActionTypeStatItem[];
 }
 
+const VISIBLE_LIMIT = 6;
+
 export function DashboardActivityTypeCard({ typeStats }: DashboardActivityTypeCardProps) {
+  const visible = typeStats.slice(0, VISIBLE_LIMIT);
+  const rest = typeStats.slice(VISIBLE_LIMIT);
+  const max = visible[0]?.count || 1;
+
   return (
-    <Card className="p-3.5 bg-card border border-border rounded-[3px] shadow-none space-y-2.5">
-      <h3 className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
-        <TrendingUp className="size-3.5 text-indigo-600 dark:text-indigo-400" />
-        Struktura Form Działań
+    <Card className="space-y-2.5 p-3.5">
+      <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-foreground">
+        <BarChart3 className="size-3.5 shrink-0 text-primary" />
+        Formy działań {new Date().getFullYear()}
       </h3>
-      <div className="space-y-1.5 text-xs">
-        {typeStats.length === 0 ? (
-          <p className="text-[11px] text-muted-foreground py-2 text-center">
-            Brak zarejestrowanych działań
-          </p>
-        ) : (
-          typeStats.slice(0, 5).map((stat) => (
-            <div
-              key={stat.type}
-              className="flex items-center justify-between text-[11px] py-0.5 border-b border-border/60 last:border-0"
-            >
-              <span className="capitalize text-muted-foreground">{stat.type.replace("_", " ")}</span>
-              <div className="flex items-center gap-2 font-mono">
-                <span className="font-bold text-foreground">{stat.count} dz.</span>
-                <span className="text-muted-foreground text-[10px]">({stat.participants} os.)</span>
+      {typeStats.length === 0 ? (
+        <p className="text-xs text-muted-foreground">Brak działań w bieżącym roku.</p>
+      ) : (
+        <ul className="space-y-2 text-xs">
+          {visible.map((stat) => (
+            <li key={stat.type} className="space-y-1">
+              <div className="flex items-baseline justify-between gap-2">
+                <span className="min-w-0 break-words text-foreground first-letter:uppercase">{stat.type.replace(/_/g, " ")}</span>
+                <span className="shrink-0 tabular-nums text-muted-foreground">
+                  <strong className="text-foreground">{stat.count}</strong>
+                  {stat.participants > 0 && ` · ${stat.participants.toLocaleString("pl-PL")} os.`}
+                </span>
               </div>
-            </div>
-          ))
-        )}
-      </div>
+              <div className="h-1 rounded-full bg-muted" aria-hidden="true">
+                <div className="h-full rounded-full bg-primary/70" style={{ width: `${(stat.count / max) * 100}%` }} />
+              </div>
+            </li>
+          ))}
+          {rest.length > 0 && (
+            <li className="flex justify-between gap-2 text-muted-foreground">
+              <span>Pozostałe formy ({rest.length})</span>
+              <strong className="tabular-nums text-foreground">{rest.reduce((sum, stat) => sum + stat.count, 0)}</strong>
+            </li>
+          )}
+        </ul>
+      )}
     </Card>
   );
 }

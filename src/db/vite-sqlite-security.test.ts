@@ -13,7 +13,7 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllEnvs(); cleanup.splice(0).reve
 function setup() {
   const directory = mkdtempSync(join(tmpdir(), "ozipz-http-"));
   cleanup.push(() => rmSync(directory, { recursive: true, force: true }));
-  const plugin = viteSqlitePlugin(join(directory, "ozipz.db"));
+  const plugin = viteSqlitePlugin(join(directory, "ozipz.db"), 300);
   cleanup.push(() => (plugin.closeBundle as () => void)());
   let middleware!: (req: IncomingMessage, res: ServerResponse, next: () => void) => void;
   (plugin.configureServer as (server: ViteDevServer) => void)({ middlewares: { use: (handler: typeof middleware) => { middleware = handler; } } } as unknown as ViteDevServer);
@@ -54,6 +54,17 @@ it("prevents a second tab from reading, committing or joining an active transact
   expect((await request("/api/db/query", { query: "SELECT * FROM probe", session: "two" })).data).toEqual([]);
   expect((await request("/api/db/execute", { query: "BEGIN IMMEDIATE", session: "two" })).status).toBe(200);
   expect((await request("/api/db/execute", { query: "COMMIT", session: "two" })).status).toBe(200);
+});
+
+it("lets a second tab wait for a short transaction instead of failing", async () => {
+  const { request, authorize } = setup(); await authorize();
+  await request("/api/db/execute", { query: "CREATE TABLE probe(value TEXT)" });
+  await request("/api/db/execute", { query: "BEGIN IMMEDIATE" });
+  await request("/api/db/execute", { query: "INSERT INTO probe VALUES('first')" });
+  const waiting = request("/api/db/query", { query: "SELECT value FROM probe", session: "two" });
+  await new Promise((resolve) => setTimeout(resolve, 60));
+  expect((await request("/api/db/execute", { query: "COMMIT" })).status).toBe(200);
+  expect(await waiting).toEqual({ status: 200, data: [{ value: "first" }] });
 });
 
 it("keeps the query endpoint read-only so transaction tracking cannot be bypassed", async () => {

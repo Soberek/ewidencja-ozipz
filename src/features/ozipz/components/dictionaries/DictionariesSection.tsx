@@ -1,7 +1,8 @@
 import { useState, useMemo, useCallback, useRef, useEffect } from "react";
 import { useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
-import { AlertTriangle, Search } from "lucide-react";
+import { copyTextToClipboard } from "../../utils/emailUtils";
+import { AlertTriangle, Plus, Search } from "lucide-react";
 import type { OzipzDictionaryItem } from "../../types/ozipz.types";
 import { DICTIONARY_CATEGORIES_CONFIG } from "../../constants";
 import { useDictionaries } from "../../store/useOzipzDbStore";
@@ -19,7 +20,8 @@ import { DictionariesCategoryTabs } from "./components/DictionariesCategoryTabs"
 import { DictionariesFilterBar, type DictionaryUsageFilter } from "./components/DictionariesFilterBar";
 import { DictionariesTableView } from "./components/DictionariesTableView";
 import { getCategoryDef, isJrwaCategory } from "./dictionaryCategoryMeta";
-import { useDictionaryUsageIndex } from "./useDictionaryUsageIndex";
+import { useDictionaryUsageIndex, useValuesOutsideDictionary } from "./useDictionaryUsageIndex";
+import { catalogGroupByCode } from "../../utils/recipientGroupCatalog";
 
 export interface DictionariesSectionProps {
   dictionaryItems?: OzipzDictionaryItem[];
@@ -33,7 +35,8 @@ const CATEGORY_PARAM = "kategoria";
 
 function matchesSearch(item: OzipzDictionaryItem, query: string): boolean {
   if (!query) return true;
-  return [item.code, item.label, item.description, item.postalCode].some((v) =>
+  const group = item.dictType === "recipientGroup" ? catalogGroupByCode(item.code)?.category : undefined;
+  return [item.code, item.label, item.description, item.postalCode, group].some((v) =>
     normalizeDictionaryValue(v).includes(query)
   );
 }
@@ -58,6 +61,8 @@ export function DictionariesSection(props: DictionariesSectionProps) {
   const fallbackCategory = defaultCategory && defaultCategory !== "all" ? defaultCategory : "activityType";
   const urlCategory = searchParams.get(CATEGORY_PARAM);
   const selectedCategory = urlCategory || fallbackCategory;
+
+  const missingValues = useValuesOutsideDictionary(selectedCategory, dictionaryItems);
 
   const [search, setSearch] = useState("");
   const [systemFilter, setSystemFilter] = useState<string>("all");
@@ -127,6 +132,12 @@ export function DictionariesSection(props: DictionariesSectionProps) {
         toast.error("Grupa odbiorców jest użyta w działaniach – nie można jej usunąć.");
         return;
       }
+      const usage = usageIndex.get(item.id);
+      if (isJrwaCategory(item.dictType) && usage?.total) {
+        // Bez symbolu w słowniku działania programowe zmieniłyby się w sprawozdaniach w nieprogramowe.
+        toast.error(`Symbol JRWA jest używany (${usage.byModule.map((m) => `${m.module}: ${m.count}`).join(", ")}) – nie można go usunąć.`);
+        return;
+      }
       setPendingDelete(item);
     },
     [dictionaryItems, usageIndex]
@@ -144,6 +155,7 @@ export function DictionariesSection(props: DictionariesSectionProps) {
           postalCode: item.postalCode,
           kind: item.kind,
           gisCategory: item.gisCategory,
+          formKind: item.formKind,
           isSystem: false,
         },
       });
@@ -151,8 +163,22 @@ export function DictionariesSection(props: DictionariesSectionProps) {
     [openModal]
   );
 
-  const handleCopyCode = useCallback((id: string, code: string) => {
-    void navigator.clipboard?.writeText(code).catch(() => undefined);
+  /** Kod z rekordu („pakiet_programowy”) zostaje kodem, a nazwa jest z niego podpowiadana. */
+  const handleAddMissing = (value: string) => {
+    const isSymbol = isJrwaCategory(selectedCategory);
+    const isCode = isSymbol || /^[a-z0-9_-]+$/.test(value);
+    const label = isCode ? value.replace(/[_-]+/g, " ").replace(/^./, (c) => c.toLocaleUpperCase("pl")) : value;
+    openModal("dictionary", {
+      category: selectedCategory,
+      initialValues: { dictType: selectedCategory, label: isSymbol ? "" : label, code: isCode ? value : "", isSystem: false },
+    });
+  };
+
+  const handleCopyCode = useCallback(async (id: string, code: string) => {
+    if (!(await copyTextToClipboard(code))) {
+      toast.error("Nie udało się skopiować kodu");
+      return;
+    }
     setCopiedCodeId(id);
     toast.success(`Skopiowano kod: ${code}`);
     setTimeout(() => setCopiedCodeId(null), 2000);
@@ -300,6 +326,29 @@ export function DictionariesSection(props: DictionariesSectionProps) {
               onClearFilters={handleClearFilters}
             />
           </div>
+
+          {missingValues.length > 0 && (
+            <div className="rounded-[3px] border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+              <div className="flex items-start gap-1.5">
+                <AlertTriangle className="mt-px size-3.5 shrink-0" />
+                <span>Te wartości są zapisane w rekordach, ale nie ma ich w słowniku – nie da się ich wybrać w formularzu. Kliknij, aby dodać:</span>
+              </div>
+              <div className="mt-1.5 flex flex-wrap gap-1.5">
+                {missingValues.map(({ value, count, modules }) => (
+                  <button
+                    key={value}
+                    type="button"
+                    onClick={() => handleAddMissing(value)}
+                    title={modules.join(", ")}
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-[2px] border border-amber-300 bg-background px-1.5 py-px font-medium text-foreground hover:bg-muted dark:border-amber-800"
+                  >
+                    <Plus className="size-3" />
+                    {value} <span className="font-mono text-muted-foreground">{count}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
           {otherCategoryHits.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5 rounded-[3px] border border-dashed border-border bg-muted/30 px-3 py-2 text-[11px] text-muted-foreground">

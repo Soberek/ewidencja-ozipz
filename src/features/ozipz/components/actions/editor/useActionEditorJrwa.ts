@@ -1,3 +1,4 @@
+import { MAX_CASE_NUMBER } from "../../../utils/jrwaNumberingUtils";
 import { localActionDate, isNoJrwaActionType } from "./editorUtils";
 import { useState, useMemo } from "react";
 import type { UseFormSetValue, UseFormWatch } from "react-hook-form";
@@ -208,7 +209,7 @@ export function useActionEditorJrwa({
       const sym = match[1];
       const caseNum = parseInt(match[2], 10);
       const yr = parseInt(match[3], 10);
-      if (caseNum > 0 && caseNum !== yr && caseNum < 1000) {
+      if (caseNum > 0 && caseNum !== yr && caseNum <= MAX_CASE_NUMBER) {
         setValue("jrwaCaseId", "");
         setAutoCreateJrwaCase(true);
         setSelectedJrwaSymbol(sym);
@@ -254,7 +255,7 @@ export function useActionEditorJrwa({
         const sym = getProgramJrwaSymbol(prog);
         setSelectedJrwaSymbol(sym);
         // Znak nadajemy tylko nowym wpisom (np. z planu pracy lub kopii) — nie istniejącym działaniom otwartym do edycji.
-        if (sym && !action.jrwaSign && !action.id && !isNoJrwaActionType(action.actionType)) {
+        if (sym && !action.jrwaSign && !action.id && !isNoJrwaActionType(action)) {
           const year = Number(String(action.date || "").slice(0, 4)) || new Date().getFullYear();
           applyGeneratedSign(generateNextJrwaSign({ symbol: sym, year, actions, jrwaCases }));
         }

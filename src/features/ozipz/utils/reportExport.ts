@@ -1,7 +1,15 @@
 import type { OzipzAction } from "../types/ozipz.types";
+import { getActionEzdState, type ActionEzdState } from "../components/actions/actionEzdStatus";
 import { csvCell } from "@/lib/csv";
 import { downloadBlob } from "./downloadHelper";
 import { downloadFullReportWorkbook } from "./reportAnnex";
+
+const EZD_STATE_LABELS: Record<ActionEzdState, string> = {
+  registered: "W EZD",
+  pending: "Do EZD",
+  not_applicable: "Nie dotyczy",
+  publication: "Nie dotyczy",
+};
 
 function recipientCount(action: OzipzAction) {
   return (Number(action.participantsCount) || 0);
@@ -11,8 +19,10 @@ function materialCount(action: OzipzAction) {
   return Number(action.materialsDistributedCount) || 0;
 }
 
-export function buildHealthPromotionReportCsv(actions: readonly OzipzAction[]) {
-  const header = ["Data", "Zadanie", "JRWA", "Forma", "Status", "Działania", "Odbiorcy", "Materiały"];
+/** `detailed` dokłada miejsce, program i prowadzącego (eksport z rejestru działań). */
+export function buildHealthPromotionReportCsv(actions: readonly OzipzAction[], { detailed = false } = {}) {
+  const header = ["Data", "Zadanie", "JRWA", "Forma", "Status", "Działania", "Odbiorcy", "Materiały",
+    ...(detailed ? ["Placówka", "Gmina", "Program", "Prowadzący", "Nr IZRZ", "Status EZD"] : [])];
   const rows = actions.map((action) => [
     action.date,
     action.title,
@@ -22,6 +32,14 @@ export function buildHealthPromotionReportCsv(actions: readonly OzipzAction[]) {
     Number(action.numberOfActions) || 1,
     recipientCount(action),
     materialCount(action),
+    ...(detailed ? [
+      action.facilityName || "",
+      action.municipality || "",
+      action.programName || "",
+      action.leadEducator || "",
+      action.izrzSign || "",
+      EZD_STATE_LABELS[getActionEzdState(action)],
+    ] : []),
   ]);
   return "\uFEFF" + [header, ...rows].map((row) => row.map(csvCell).join(";")).join("\r\n");
 }

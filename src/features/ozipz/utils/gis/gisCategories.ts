@@ -1,6 +1,6 @@
 import type { GisCategory, OzipzAction, OzipzDictionaryItem } from "../../types/ozipz.types";
 import { GisCategorySchema } from "../../schemas/ozipzCoreSchemas";
-import { resolveReportingJrwaSymbol } from "../calculators/jrwaClassification";
+import { frozenClassification, resolveReportingJrwaSymbol } from "../calculators/jrwaClassification";
 import type { GisReportCategoryId } from "./gisReportTypes";
 
 export interface GisCategoryConfig {
@@ -54,5 +54,7 @@ export function resolveActionGisCategory(
   gisCategoryMap: ReadonlyMap<string, GisCategory>
 ): ResolvedGisCategory {
   const symbol = resolveReportingJrwaSymbol(action);
+  const frozen = frozenClassification(action);
+  if (frozen) return { symbol, category: symbol ? frozen.symbols[symbol]?.gis ?? null : null };
   return { symbol, category: symbol ? gisCategoryMap.get(symbol) ?? null : null };
 }

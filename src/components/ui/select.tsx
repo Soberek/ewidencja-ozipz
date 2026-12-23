@@ -2,6 +2,7 @@ import React, {
   useState,
   useRef,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useCallback,
   useId,
@@ -13,6 +14,13 @@ import type { SelectOption, SelectOptionInput, SelectProps } from "./select.type
 import { SelectDropdown } from "./SelectDropdown";
 
 export type { SelectOption, SelectOptionInput, SelectProps };
+
+/** Wysokość rozwiniętej listy z polem wyszukiwania (max-h-60 + pasek). */
+const DROPDOWN_HEIGHT = 300;
+
+/** Bez wielkich liter i polskich znaków, żeby „zlobek” znalazł „Żłobek”. */
+const searchText = (value: string) =>
+  value.toLowerCase().replace(/ł/g, "l").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
 export function Select({
   value = "",
@@ -68,13 +76,10 @@ export function Select({
   // Filtrowane opcje na podstawie wyszukiwania
   const filteredOptions = useMemo(() => {
     if (!searchQuery.trim()) return normalizedOptions;
-    const q = searchQuery.toLowerCase().trim();
+    const words = searchText(searchQuery).split(/\s+/).filter(Boolean);
     return normalizedOptions.filter((opt) => {
-      const labelMatch = opt.label.toLowerCase().includes(q);
-      const valueMatch = opt.value.toLowerCase().includes(q);
-      const descMatch = opt.description ? opt.description.toLowerCase().includes(q) : false;
-      const groupMatch = opt.group ? opt.group.toLowerCase().includes(q) : false;
-      return labelMatch || valueMatch || descMatch || groupMatch;
+      const text = searchText([opt.label, opt.value, opt.description, opt.group].filter(Boolean).join(" "));
+      return words.every((word) => text.includes(word));
     });
   }, [normalizedOptions, searchQuery]);
 
@@ -128,6 +133,23 @@ export function Select({
     return () => {
       document.removeEventListener("mousedown", handleClickOutside);
     };
+  }, [isOpen]);
+
+  // Pole przy dolnej krawędzi ekranu (lub okna dialogowego) rozwija listę w górę, żeby była widoczna.
+  const [openUpwards, setOpenUpwards] = useState(false);
+  useLayoutEffect(() => {
+    const container = containerRef.current;
+    if (!isOpen || !container) return;
+    let top = 0;
+    let bottom = window.innerHeight;
+    for (let el = container.parentElement; el && el !== document.body; el = el.parentElement) {
+      if (!/auto|scroll|hidden/.test(getComputedStyle(el).overflowY)) continue;
+      const box = el.getBoundingClientRect();
+      top = Math.max(top, box.top);
+      bottom = Math.min(bottom, box.bottom);
+    }
+    const field = container.getBoundingClientRect();
+    setOpenUpwards(bottom - field.bottom < DROPDOWN_HEIGHT && field.top - top >= DROPDOWN_HEIGHT);
   }, [isOpen]);
 
   // Po otwarciu skup focus na polu wyszukiwania
@@ -307,7 +329,7 @@ export function Select({
             )}
           </div>
 
-          <div className={cn("flex items-center gap-1 shrink-0 ml-1.5", clearable && selectedOption && !disabled && "ml-7")}>
+          <div className={cn("flex items-center gap-1 shrink-0 ml-1.5", clearable && value && selectedOption && !disabled && "ml-7")}>
             <ChevronDown
               className={cn(
                 "size-3.5 text-muted-foreground transition-transform duration-200",
@@ -317,7 +339,7 @@ export function Select({
           </div>
         </button>
 
-        {clearable && selectedOption && !disabled && (
+        {clearable && value && selectedOption && !disabled && (
           <button
             type="button"
             aria-label="Wyczyść wybór"
@@ -347,6 +369,7 @@ export function Select({
         <SelectDropdown
           listboxId={`${selectId}-listbox`}
           dropdownClassName={dropdownClassName}
+          openUpwards={openUpwards}
           searchable={searchable}
           searchQuery={searchQuery}
           setSearchQuery={setSearchQuery}

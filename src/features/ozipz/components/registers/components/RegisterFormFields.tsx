@@ -236,7 +236,7 @@ export function RegisterFormFields({
           <Input
             id="register-jrwa"
             {...register("jrwaSign")}
-            placeholder="np. PSSE.OZiPZ.9011.1.2026"
+            placeholder={`np. PSSE.OZiPZ.9011.1.${new Date().getFullYear()}`}
             className="text-xs h-9 font-mono"
           />
         </div>

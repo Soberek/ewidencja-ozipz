@@ -1,3 +1,4 @@
+import type { MonthClassifications } from "../features/ozipz/utils/monthClassification";
 import { resolveReferenceNames } from "./reference-names";
 import type {
   OzipzAction, OzipzProgram, OzipzSchoolParticipation, OzipzMaterial, OzipzDistribution,
@@ -52,6 +53,8 @@ export class FallbackDatabaseService implements IOzipzDatabaseService {
   }
 
   async getClosedMonths(): Promise<string[]> { return [...getStoredClosedMonths()].filter((month) => typeof month === "string" && /^\d{4}-(0[1-9]|1[0-2])$/.test(month)).sort(); }
+  /** Magazyn awaryjny przeglądarki nie zamraża klasyfikacji – robi to baza SQLite. */
+  async getMonthClassifications(): Promise<MonthClassifications> { return {}; }
   async setMonthClosed(monthKey: string, closed: boolean): Promise<void> {
     if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(monthKey)) throw new Error("Nieprawidłowy miesiąc.");
     await withBrowserStorageRollback(["ozipz_actions", "oz.closedMonths"], async () => {
