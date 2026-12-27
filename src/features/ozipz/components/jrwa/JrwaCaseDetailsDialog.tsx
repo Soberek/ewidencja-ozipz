@@ -76,8 +76,8 @@ export function JrwaCaseDetailsDialog({
         onClick={handleStatusChange}
         className={`text-xs h-8 gap-1.5 font-semibold cursor-pointer ${
           isClosed
-            ? "text-blue-600 border-blue-500/30 hover:bg-blue-500/10"
-            : "text-emerald-600 border-emerald-500/30 hover:bg-emerald-500/10"
+            ? "text-info border-info/30 hover:bg-info/10"
+            : "text-success border-success/30 hover:bg-success/10"
         }`}
       >
         <CheckCircle2 className="size-3.5" />
@@ -123,8 +123,8 @@ export function JrwaCaseDetailsDialog({
           variant={isClosed ? "outline" : "default"}
           className={`text-[11px] font-bold px-2.5 py-0.5 ${
             isClosed
-              ? "border-emerald-500/30 text-emerald-600 bg-emerald-500/10"
-              : "bg-blue-600 text-white"
+              ? "border-success/30 text-success bg-success/10"
+              : "bg-info text-info-foreground"
           }`}
         >
           {isClosed ? "Sprawa Zakończona" : "Sprawa W Toku"}
@@ -156,7 +156,7 @@ export function JrwaCaseDetailsDialog({
             >
               {copied ? (
                 <>
-                  <Check className="size-3.5 text-white" /> Skopiowano!
+                  <Check className="size-3.5" /> Skopiowano!
                 </>
               ) : (
                 <>

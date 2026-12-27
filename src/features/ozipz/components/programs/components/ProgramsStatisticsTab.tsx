@@ -38,7 +38,7 @@ function ProgressCell({ done, total }: { done: number; total: number }) {
         <span className="ml-1 text-[10px] text-muted-foreground">({value}%)</span>
       </div>
       <div className="h-1 rounded-full bg-muted overflow-hidden">
-        <div className={value === 100 ? "h-full bg-emerald-500" : "h-full bg-primary"} style={{ width: `${value}%` }} />
+        <div className={value === 100 ? "h-full bg-success" : "h-full bg-primary"} style={{ width: `${value}%` }} />
       </div>
     </div>
   );
@@ -100,7 +100,7 @@ const programColumns: ColumnDef<ProgramStatisticsRow>[] = [
     align: "right",
     cell: ({ row }) =>
       row.withoutCoordinator > 0 ? (
-        <span className="font-mono text-xs font-semibold text-amber-700 dark:text-amber-400">{row.withoutCoordinator}</span>
+        <span className="font-mono text-xs font-semibold text-warning">{row.withoutCoordinator}</span>
       ) : (
         <span className="text-muted-foreground text-xs">–</span>
       ),
@@ -153,9 +153,9 @@ function SchoolList({ row }: { row: ProgramStatisticsRow }) {
             <td className="py-1 pr-3 text-muted-foreground">{school.municipality}</td>
             <td className="py-1 pr-3 text-muted-foreground">{school.facilityType || "–"}</td>
             <td className="py-1 pr-3 text-right font-mono">{number(school.pupils)}</td>
-            <td className="py-1 pr-3">{school.hasDeclaration ? "złożona" : <span className="text-amber-700 dark:text-amber-400">brak</span>}</td>
-            <td className="py-1 pr-3">{school.hasFinalReport ? <span className="text-emerald-700 dark:text-emerald-400">złożone</span> : "oczekuje"}</td>
-            <td className="py-1 pr-3">{school.hasLecture ? <span className="text-emerald-700 dark:text-emerald-400">przeprowadzona</span> : <span className="text-amber-700 dark:text-amber-400">brak</span>}</td>
+            <td className="py-1 pr-3">{school.hasDeclaration ? "złożona" : <span className="text-warning">brak</span>}</td>
+            <td className="py-1 pr-3">{school.hasFinalReport ? <span className="text-success">złożone</span> : "oczekuje"}</td>
+            <td className="py-1 pr-3">{school.hasLecture ? <span className="text-success">przeprowadzona</span> : <span className="text-warning">brak</span>}</td>
             <td className="py-1">{school.hasFile ? <Paperclip className="size-3 text-primary" aria-label="Jest plik zgłoszenia" /> : "–"}</td>
           </tr>
         ))}

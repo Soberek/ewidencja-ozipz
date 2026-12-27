@@ -4,24 +4,24 @@
 
 @layer base {
   :root {
-    --background: 30 14% 97%;
-    --foreground: 20 12% 11%;
+    --background: 240 9% 97%;
+    --foreground: 240 10% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 20 12% 11%;
+    --card-foreground: 240 10% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 20 12% 11%;
+    --popover-foreground: 240 10% 11%;
 
     /* pomarańcz marki; każdy kolor semantyczny czytelny także jako drobny tekst (min. 4,5:1) */
-    --primary: 15 86% 41%;
+    --primary: 16 90% 41%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 30 12% 94%;
-    --secondary-foreground: 20 10% 18%;
+    --secondary: 240 6% 93%;
+    --secondary-foreground: 240 8% 18%;
 
-    --muted: 30 12% 95%;
-    --muted-foreground: 24 6% 39%;
+    --muted: 240 7% 95%;
+    --muted-foreground: 240 4% 41%;
 
     --accent: 18 90% 95%;
     --accent-foreground: 15 86% 36%;
@@ -38,31 +38,31 @@
     --info: 217 80% 44%;
     --info-foreground: 0 0% 100%;
 
-    --border: 28 11% 88%;
-    --input: 28 9% 78%;
-    --ring: 15 86% 41%;
+    --border: 240 7% 90%;
+    --input: 240 5% 81%;
+    --ring: 16 90% 41%;
 
-    --radius: 6px;
+    --radius: 8px;
   }
 
   .dark {
-    --background: 20 7% 8%;
-    --foreground: 30 12% 94%;
+    --background: 240 8% 6%;
+    --foreground: 240 9% 94%;
 
-    --card: 20 6% 11%;
-    --card-foreground: 30 12% 94%;
+    --card: 240 7% 10%;
+    --card-foreground: 240 9% 94%;
 
-    --popover: 20 6% 14%;
-    --popover-foreground: 30 12% 94%;
+    --popover: 240 7% 13%;
+    --popover-foreground: 240 9% 94%;
 
     --primary: 18 92% 62%;
     --primary-foreground: 18 50% 8%;
 
-    --secondary: 20 5% 18%;
-    --secondary-foreground: 30 12% 94%;
+    --secondary: 240 5% 18%;
+    --secondary-foreground: 240 9% 94%;
 
-    --muted: 20 5% 17%;
-    --muted-foreground: 28 7% 67%;
+    --muted: 240 5% 16%;
+    --muted-foreground: 240 5% 66%;
 
     --accent: 16 45% 18%;
     --accent-foreground: 20 92% 70%;
@@ -79,8 +79,8 @@
     --info: 213 94% 62%;
     --info-foreground: 217 60% 9%;
 
-    --border: 20 5% 21%;
-    --input: 20 5% 30%;
+    --border: 240 5% 18%;
+    --input: 240 5% 28%;
     --ring: 18 92% 62%;
   }
 }
@@ -91,6 +91,7 @@
   }
   html {
     color-scheme: light;
+    accent-color: hsl(var(--primary));
   }
   html.dark {
     color-scheme: dark;
@@ -98,6 +99,10 @@
   body {
     @apply bg-background text-foreground antialiased;
     text-rendering: optimizeLegibility;
+  }
+  b,
+  strong {
+    font-weight: 600;
   }
   ::selection {
     background: hsl(var(--primary) / 0.2);
@@ -153,4 +158,3 @@
     display: none !important;
   }
 }
-

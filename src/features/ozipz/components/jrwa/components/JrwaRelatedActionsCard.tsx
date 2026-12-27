@@ -29,7 +29,7 @@ export function JrwaRelatedActionsCard({ relatedActions }: JrwaRelatedActionsCar
         ) : (
           <Badge
             variant="outline"
-            className="bg-emerald-50 text-emerald-800 border-emerald-200 text-[10px] font-semibold"
+            className="bg-success/10 text-success border-success/25 text-[10px] font-semibold"
           >
             Wszystkie w EZD
           </Badge>
@@ -59,7 +59,7 @@ export function JrwaRelatedActionsCard({ relatedActions }: JrwaRelatedActionsCar
               ) : (
                 <Badge
                   variant="outline"
-                  className="bg-emerald-50 text-emerald-800 border-emerald-200 text-[10px] font-semibold"
+                  className="bg-success/10 text-success border-success/25 text-[10px] font-semibold"
                 >
                   w EZD
                 </Badge>

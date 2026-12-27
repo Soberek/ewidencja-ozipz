@@ -74,7 +74,7 @@ export function ActionEditorFooter({
   const summary = [title, ...details].filter(Boolean).join(" · ");
 
   return (
-    <footer className="sticky bottom-0 z-20 grid gap-2 border-t border-border bg-card/95 px-4 py-2.5 shadow-md backdrop-blur lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+    <footer className="sticky bottom-0 z-20 grid gap-2 rounded-xl border border-border bg-card/95 px-4 py-2.5 shadow-lg backdrop-blur lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
       <div className="min-w-0 space-y-1 text-xs">
       {/* Jedna linia podsumowania skracana na końcu — pełna treść w podpowiedzi, a wartości i tak widać w formularzu. */}
       {summary && (
@@ -85,10 +85,10 @@ export function ActionEditorFooter({
         </p>
       )}
         {!isReadOnly && missingFields && (
-          <p className={missingFields.length ? "text-amber-700 dark:text-amber-300" : "text-emerald-700 dark:text-emerald-300"}>
+          <p className={missingFields.length ? "text-warning" : "text-success"}>
             {missingFields.length ? `Uzupełnij: ${missingFields.join(", ")}` : `Gotowe do zapisu (${SAVE_SHORTCUT})`}
             {!missingFields.length && warnings.length > 0 &&
-              <span className="text-amber-700 dark:text-amber-300"> · Sprawdź: {warnings.join(", ")}</span>}
+              <span className="text-warning"> · Sprawdź: {warnings.join(", ")}</span>}
           </p>
         )}
       </div>

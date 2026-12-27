@@ -49,7 +49,7 @@ export function DistributionMaterialCard({
     <div className="p-3 bg-muted/20 border border-border/70 rounded-md space-y-3">
       <div className="space-y-1.5">
         <label htmlFor="distribution-material" className="font-bold text-foreground flex items-center gap-1.5 text-xs">
-          <Package className="size-3.5 text-emerald-600" />
+          <Package className="size-3.5 text-success" />
           <span>
             Wybierz Materiał z Katalogu <span className="text-destructive">*</span>
           </span>

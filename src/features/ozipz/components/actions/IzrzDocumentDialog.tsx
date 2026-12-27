@@ -163,7 +163,7 @@ export function IzrzDocumentDialog({ isOpen, onClose, action }: IzrzDocumentDial
               </p>
             )}
             {warnings.length > 0 && (
-              <ul className="space-y-1 text-amber-700 dark:text-amber-400" aria-label="Braki w dokumencie">
+              <ul className="space-y-1 text-warning" aria-label="Braki w dokumencie">
                 {warnings.map((warning) => (
                   <li key={warning} className="flex items-start gap-2">
                     <AlertTriangle className="size-4 shrink-0" />

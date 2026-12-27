@@ -193,7 +193,7 @@ export function RozdzielnikTemplatesPanel({ programName, items, onApply }: Rozdz
         </Button>
         {currentItems.length === 0 && <p className="text-[11px] text-muted-foreground">Dodaj materiały w formularzu, aby zapisać zestaw.</p>}
         {trimmedName && templates?.some((t) => t.name.toLowerCase() === trimmedName.toLowerCase()) && (
-          <p className="text-[11px] text-amber-700 dark:text-amber-400">Szablon o tej nazwie istnieje — zostanie nadpisany.</p>
+          <p className="text-[11px] text-warning">Szablon o tej nazwie istnieje — zostanie nadpisany.</p>
         )}
       </form>
 

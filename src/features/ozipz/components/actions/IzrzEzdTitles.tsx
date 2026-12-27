@@ -42,7 +42,7 @@ export function IzrzEzdTitles({ titles, className = "px-4 py-3 border-b border-b
               className="h-7 w-28 shrink-0 gap-1.5 px-2 text-xs"
               aria-label={`Kopiuj: ${title.label}`}
             >
-              {copiedId === title.id ? <Check className="size-3.5 text-emerald-600" /> : <Copy className="size-3.5" />}
+              {copiedId === title.id ? <Check className="size-3.5 text-success" /> : <Copy className="size-3.5" />}
               {copiedId === title.id ? "Skopiowano" : "Kopiuj"}
             </Button>
           </li>

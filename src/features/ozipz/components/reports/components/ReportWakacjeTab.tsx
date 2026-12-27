@@ -44,7 +44,7 @@ export function ReportWakacjeTab({
         <CardContent className="p-3.5">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="flex size-9 items-center justify-center rounded-md border border-amber-300 bg-amber-50 text-amber-800">
+              <div className="flex size-9 items-center justify-center rounded-md border border-warning/25 bg-warning/10 text-warning">
                 <Sun className="size-5" />
               </div>
               <div>

@@ -34,7 +34,7 @@ export function GisReportListItem({
       className={cn(
         "flex flex-col gap-2 border-b border-dashed px-4 py-2.5 transition-colors last:border-0 sm:flex-row sm:items-center sm:justify-between",
         isManual
-          ? "border-amber-200/70 border-l-4 border-l-amber-500 bg-amber-50/40 pl-3.5 dark:border-amber-900/50 dark:bg-amber-950/20"
+          ? "border-warning/25 border-l-4 border-l-warning bg-warning/5 pl-3.5"
           : "border-border hover:bg-muted/40"
       )}
     >
@@ -43,7 +43,7 @@ export function GisReportListItem({
           {label}
         </span>
         {manualHint && (
-          <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-amber-800 dark:text-amber-300">
+          <span className="mt-0.5 inline-flex items-center gap-1 text-[11px] font-medium text-warning">
             <AlertCircle className="size-3 shrink-0" aria-hidden="true" />
             <span>{manualHint}</span>
           </span>
@@ -52,7 +52,7 @@ export function GisReportListItem({
 
       <div className="flex min-w-[140px] shrink-0 items-center gap-1.5 sm:justify-end">
         {isManual ? (
-          <span className="inline-flex items-center gap-1.5 rounded-sm border border-amber-300 bg-amber-100/90 px-2.5 py-1 text-xs font-bold text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+          <span className="inline-flex items-center gap-1.5 rounded-sm border border-warning/25 bg-warning/10 px-2.5 py-1 text-xs font-bold text-warning">
             <FileEdit className="size-3 shrink-0" aria-hidden="true" />
             <span>{manualBadgeText}</span>
           </span>

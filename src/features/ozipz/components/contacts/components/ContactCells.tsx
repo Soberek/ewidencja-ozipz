@@ -7,11 +7,11 @@ import { extractEmails, mailtoHref, parseEmails } from "../../../utils/emailUtil
 
 const ROLE_BADGE_CLASS: Record<ContactRole, string> = {
   coordinator:
-    "bg-purple-50 text-purple-800 border-purple-200 dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-900",
+    "bg-purple-500/10 text-purple-700 border-transparent dark:text-purple-300",
   director:
-    "bg-amber-50 text-amber-800 border-amber-200 dark:bg-amber-950/40 dark:text-amber-300 dark:border-amber-900",
+    "bg-warning/10 text-warning border-transparent",
   pedagogue:
-    "bg-teal-50 text-teal-800 border-teal-200 dark:bg-teal-950/40 dark:text-teal-300 dark:border-teal-900",
+    "bg-teal-500/10 text-teal-800 border-transparent dark:text-teal-300",
   other:
     "bg-muted/40 text-foreground border-border",
 };
@@ -50,7 +50,7 @@ function CopyButton({ value, copyKey, copiedId, onCopy, label }: CopyButtonProps
       aria-label={label}
     >
       {copiedId === copyKey ? (
-        <Check className="size-3 text-emerald-600" />
+        <Check className="size-3 text-success" />
       ) : (
         <Copy className="size-3" />
       )}
@@ -80,7 +80,7 @@ export function ContactEmail({ id, value, copiedId, onCopy }: ContactFieldProps)
         onClick={(e) => e.stopPropagation()}
         className={cn(
           "hover:underline truncate max-w-[200px]",
-          valid ? "text-blue-700 dark:text-blue-400" : "text-amber-700 dark:text-amber-400"
+          valid ? "text-info" : "text-warning"
         )}
         title={valid ? value : `${value} – adres wygląda na niepoprawny`}
       >
@@ -162,7 +162,7 @@ export function ContactIssuesIndicator({ issues }: { issues: string[] }) {
     <Tooltip>
       <TooltipTrigger asChild>
         <span
-          className="inline-flex items-center text-amber-600 dark:text-amber-400"
+          className="inline-flex items-center text-warning"
           aria-label={`Do uzupełnienia: ${issues.join(", ")}`}
           onClick={(e) => e.stopPropagation()}
         >

@@ -15,14 +15,14 @@ it("remembers table font size after remount and restores the default", () => {
   expect(localStorage.getItem("oz.actionsTableFontSize")).toBe("11");
   view.unmount();
   render(<ActionsTableView {...props} />);
-  expect((screen.getByLabelText("Czcionka tabeli") as HTMLInputElement).value).toBe("11");
+  expect(screen.getByLabelText("Czcionka tabeli").textContent).toBe("11 px");
   fireEvent.click(screen.getByRole("button", { name: "Przywróć 12 px" }));
   expect(localStorage.getItem("oz.actionsTableFontSize")).toBe("12");
 });
 it("ignores invalid saved sizes", () => {
   localStorage.setItem("oz.actionsTableFontSize", "200");
   render(<ActionsTableView {...props} />);
-  expect((screen.getByLabelText("Czcionka tabeli") as HTMLInputElement).value).toBe("12");
+  expect(screen.getByLabelText("Czcionka tabeli").textContent).toBe("12 px");
 });
 it("uses the same solid color for codes and labels and different colors for action forms", () => {
   expect(getActionTypeSolidColor("prelekcja")).toBe(getActionTypeSolidColor("Prelekcja (warsztat)"));

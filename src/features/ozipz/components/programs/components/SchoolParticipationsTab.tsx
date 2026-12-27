@@ -169,10 +169,10 @@ export function SchoolParticipationsTab({
             <strong className="text-foreground">{totals.facilities}</strong> · uczniowie ogółem:{" "}
             <strong className="text-foreground">{totals.pupils.toLocaleString("pl-PL")}</strong>
             {totals.withoutCoordinator > 0 && (
-              <span className="text-amber-700 dark:text-amber-400"> · bez koordynatora: {totals.withoutCoordinator}</span>
+              <span className="text-warning"> · bez koordynatora: {totals.withoutCoordinator}</span>
             )}
             {totals.withoutLecture > 0 && (
-              <span className="text-amber-700 dark:text-amber-400"> · bez prelekcji: {totals.withoutLecture}</span>
+              <span className="text-warning"> · bez prelekcji: {totals.withoutLecture}</span>
             )}
           </p>
           {supportsParticipationFiles() && (

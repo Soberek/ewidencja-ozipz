@@ -4,6 +4,7 @@ import { EmptyState } from "@/components/ui/empty-state";
 import { DataTableHeader } from "./data-table/data-table-header";
 import { DataTablePagination } from "./data-table/data-table-pagination";
 import { DataTableRow } from "./data-table/data-table-row";
+import { DataTableSortControl } from "./data-table/data-table-sort-control";
 import { DataTableToolbar } from "./data-table/data-table-toolbar";
 import { exportDataTableToCsv } from "./data-table/data-table-export";
 import { useUIStore } from "@/features/ozipz/store/useUIStore";
@@ -14,6 +15,7 @@ export type { ColumnDef, SortDirection, PresetFilterOption, DataTableProps, Tabl
 export function DataTable<T>({
   data,
   columns,
+  dataColumns,
   keyExtractor = (item: T) => ((item as Record<string, unknown>)?.id as string) ?? String(item),
   defaultSortField,
   defaultSortDirection = "asc",
@@ -101,7 +103,7 @@ export function DataTable<T>({
   // Sorting
   const sortedData = useMemo(() => {
     if (!sortField) return filteredData;
-    const col = columns.find((c) => c.id === sortField);
+    const col = columns.find((c) => c.id === sortField) ?? dataColumns?.find((c) => c.id === sortField);
     if (!col) return filteredData;
 
     const list = [...filteredData];
@@ -130,12 +132,12 @@ export function DataTable<T>({
     });
 
     return list;
-  }, [filteredData, columns, sortField, sortDirection]);
+  }, [filteredData, columns, dataColumns, sortField, sortDirection]);
 
   // CSV Export
   const handleExportCsv = useCallback(() => {
-    exportDataTableToCsv(columns, sortedData, exportFileName);
-  }, [columns, sortedData, exportFileName]);
+    exportDataTableToCsv(dataColumns ?? columns, sortedData, exportFileName);
+  }, [columns, dataColumns, sortedData, exportFileName]);
 
   // Pagination calculation
   const totalItems = sortedData.length;
@@ -210,6 +212,15 @@ export function DataTable<T>({
         showDensityToggle={showDensityToggle}
         density={effectiveDensity}
         onToggleDensity={toggleGlobalDensity}
+        sortControl={dataColumns && (
+          <DataTableSortControl
+            options={dataColumns.map((col) => ({ id: col.id, label: typeof col.header === "string" ? col.header : col.id }))}
+            field={sortField}
+            direction={sortDirection}
+            onFieldChange={setSortField}
+            onDirectionChange={setSortDirection}
+          />
+        )}
         headerRightActions={headerRightActions}
         hasExpandable={hasExpandable}
         hasRows={paginatedData.length > 0}

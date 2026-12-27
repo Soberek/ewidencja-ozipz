@@ -33,9 +33,9 @@ export function LetterHeaderKancelariaCard({
         <div className="space-y-1">
           <label htmlFor="letter-direction" className="font-bold text-foreground flex items-center gap-1 text-xs">
             {direction === "wychodzace" ? (
-              <Send className="size-3 text-blue-600" />
+              <Send className="size-3 text-info" />
             ) : (
-              <Inbox className="size-3 text-emerald-600" />
+              <Inbox className="size-3 text-success" />
             )}
             <span>Kierunek Pisma</span>
           </label>

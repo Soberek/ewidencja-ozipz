@@ -260,7 +260,7 @@ export function PublicationDialog({
 
           <div className="space-y-1">
             <label className="font-semibold text-foreground flex items-center gap-1 text-xs">
-              <Eye className="size-3 text-emerald-600" /> Szacowany Zasięg Odbiorców
+              <Eye className="size-3 text-success" /> Szacowany Zasięg Odbiorców
             </label>
             <Input
               type="number"

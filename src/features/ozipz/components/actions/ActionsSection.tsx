@@ -2,6 +2,7 @@ import { useState, useMemo, useCallback, useEffect } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { toast } from "sonner";
 import { Lock, Plus } from "lucide-react";
+import { ResultsCount } from "@/components/ui/filter-bar";
 import { Button } from "@/components/ui/button";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import type { OzipzAction, OzipzDistribution, HealthPromotionTab } from "../../types/ozipz.types";
@@ -252,14 +253,7 @@ export function ActionsSection(props: ActionsSectionProps) {
     <TooltipProvider delayDuration={150}>
       <div className="space-y-2 min-w-0">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h1 className="text-lg font-bold tracking-tight flex items-center gap-2">
-            Rejestr działań
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-mono font-medium bg-muted text-muted-foreground border border-border">
-              {filteredActions.length !== actions.length
-                ? `${filteredActions.length} / ${actions.length}`
-                : actions.length}
-            </span>
-          </h1>
+          <ResultsCount label="Działania" shown={filteredActions.length} total={actions.length} className="text-xs" />
           <div className="flex items-center gap-1.5">
             <Button variant="outline" onClick={() => { setIsMonthModalOpen(true); void refreshClosedMonths(); }} className="font-medium">
               <Lock className="size-3 text-muted-foreground" />

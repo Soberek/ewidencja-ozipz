@@ -101,9 +101,9 @@ export function ProgramsCatalogTab({
           return jrwa ? (
             <Badge
               variant="outline"
-              className="bg-blue-50 text-blue-800 border-blue-200 font-mono text-[11px] dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
+              className="bg-info/10 text-info border-info/25 font-mono text-[11px]"
             >
-              <Bookmark className="size-3 mr-1 inline text-blue-600" />
+              <Bookmark className="size-3 mr-1 inline text-info" />
               {jrwa}
             </Badge>
           ) : (
@@ -121,7 +121,7 @@ export function ProgramsCatalogTab({
           return kind ? (
             <ProgramKindBadge kind={kind} />
           ) : (
-            <span className="text-xs text-amber-700 dark:text-amber-400" title="Symbol bez rodzaju w słowniku JRWA – działania liczą się jako nieprogramowe">
+            <span className="text-xs text-warning" title="Symbol bez rodzaju w słowniku JRWA – działania liczą się jako nieprogramowe">
               brak rodzaju
             </span>
           );
@@ -161,7 +161,7 @@ export function ProgramsCatalogTab({
               {PROGRAM_STATUS_LABELS[row.status] || row.status || "Nieznany"}
             </Badge>
           ) : (
-            <Badge className="bg-emerald-100 text-emerald-800 border-0 text-[10px] font-semibold flex items-center gap-1 dark:bg-emerald-950/60 dark:text-emerald-300">
+            <Badge className="bg-success/10 text-success border-0 text-[10px] font-semibold flex items-center gap-1">
               <CheckCircle2 className="size-3" />
               Aktywny
             </Badge>

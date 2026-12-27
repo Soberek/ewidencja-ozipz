@@ -59,7 +59,7 @@ export function AutoBackupCard() {
       </p>
 
       {status?.lastError && (
-        <div role="alert" className="flex items-start gap-2 text-xs font-semibold text-amber-800 dark:text-amber-300">
+        <div role="alert" className="flex items-start gap-2 text-xs font-semibold text-warning">
           <AlertTriangle className="size-4 shrink-0" />
           Ostatnia kopia automatyczna nie powiodła się: {status.lastError}
         </div>

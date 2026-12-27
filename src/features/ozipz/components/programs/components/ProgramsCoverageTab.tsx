@@ -50,7 +50,7 @@ function CoverageBar({ done, total }: { done: number; total: number }) {
   const value = percent(done, total);
   return (
     <div className="mt-2 h-1 rounded-full bg-muted overflow-hidden">
-      <div className={value === 100 ? "h-full bg-emerald-500" : "h-full bg-primary"} style={{ width: `${value}%` }} />
+      <div className={value === 100 ? "h-full bg-success" : "h-full bg-primary"} style={{ width: `${value}%` }} />
     </div>
   );
 }
@@ -66,15 +66,15 @@ function StatusCell({ entry, programName }: { entry?: FacilityProgramEntry; prog
   if (isSigned(entry)) {
     return (
       <span role="img" aria-label={`${programName}: zgłoszona`} title="Zgłoszona" className="inline-flex">
-        <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden />
+        <CheckCircle2 className="size-4 text-success" aria-hidden />
       </span>
     );
   }
   const label = `${programName}: brak zgłoszenia${entry.actions ? ` (działania w rejestrze: ${entry.actions})` : ""}`;
   return (
     <span role="img" aria-label={label} title={label} className="inline-flex items-center gap-0.5">
-      <CircleDashed className="size-4 text-amber-600 dark:text-amber-400" aria-hidden />
-      {entry.actions > 0 && <span className="font-mono text-[10px] font-semibold text-amber-700 dark:text-amber-400">{entry.actions}</span>}
+      <CircleDashed className="size-4 text-warning" aria-hidden />
+      {entry.actions > 0 && <span className="font-mono text-[10px] font-semibold text-warning">{entry.actions}</span>}
     </span>
   );
 }
@@ -195,7 +195,7 @@ export function ProgramsCoverageTab({
         align: "right",
         cell: ({ row }) => (
           <span
-            className={`font-mono text-xs font-semibold ${row.missing > 0 ? "text-amber-700 dark:text-amber-400" : "text-emerald-700 dark:text-emerald-400"}`}
+            className={`font-mono text-xs font-semibold ${row.missing > 0 ? "text-warning" : "text-success"}`}
           >
             {row.signed}/{row.signed + row.missing}
           </span>
@@ -234,10 +234,10 @@ export function ProgramsCoverageTab({
             />
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted-foreground">
               <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="size-3.5 text-emerald-600 dark:text-emerald-400" aria-hidden /> zgłoszona
+                <CheckCircle2 className="size-3.5 text-success" aria-hidden /> zgłoszona
               </span>
               <span className="inline-flex items-center gap-1">
-                <CircleDashed className="size-3.5 text-amber-600 dark:text-amber-400" aria-hidden /> brak zgłoszenia (liczba = działania w rejestrze)
+                <CircleDashed className="size-3.5 text-warning" aria-hidden /> brak zgłoszenia (liczba = działania w rejestrze)
               </span>
               <span>· nie dotyczy</span>
               <span>

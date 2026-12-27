@@ -64,7 +64,7 @@ export function JrwaSignGeneratorCard({
               disabled={isReadOnly}
               className={`rounded-md px-2 py-1 text-xs transition-colors cursor-pointer flex items-center gap-1 ${
         jrwaSymbol === c.code
-         ? "bg-blue-600 text-white font-bold shadow-xs"
+         ? "bg-info text-info-foreground font-bold shadow-xs"
          : "bg-background text-foreground hover:bg-muted border border-border"
        }`}
             >
@@ -132,11 +132,11 @@ export function JrwaSignGeneratorCard({
       </div>
 
       {/* Podgląd wygenerowanego pełnego znaku sprawy */}
-      <div className="flex items-center justify-between p-2 rounded-sm bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
+      <div className="flex items-center justify-between p-2 rounded-sm bg-info/10 border border-info/25">
         <div className="flex items-center gap-1.5 min-w-0">
-          <Bookmark className="size-4 text-blue-600 dark:text-blue-400 shrink-0" />
+          <Bookmark className="size-4 text-info shrink-0" />
           <span className="text-xs text-foreground shrink-0">Pełny znak sprawy:</span>
-          <span className="font-mono text-xs font-bold text-blue-900 dark:text-blue-300 ml-1 truncate">
+          <span className="font-mono text-xs font-bold text-info ml-1 truncate">
             {fullCaseSign}
           </span>
         </div>
@@ -149,8 +149,8 @@ export function JrwaSignGeneratorCard({
         >
           {copied ? (
             <>
-              <Check className="size-3 text-emerald-600 dark:text-emerald-400" />
-              <span className="text-emerald-600 dark:text-emerald-400">Skopiowano</span>
+              <Check className="size-3 text-success" />
+              <span className="text-success">Skopiowano</span>
             </>
           ) : (
             <>

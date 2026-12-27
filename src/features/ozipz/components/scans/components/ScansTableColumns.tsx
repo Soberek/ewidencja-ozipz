@@ -56,7 +56,7 @@ export function createScanColumns({
       cell: ({ row }) => (
         <div className="flex flex-col text-xs">
           <span className="font-bold text-foreground">{row.facilityName}</span>
-          {row.programName && <span className="text-[10px] text-indigo-600 font-semibold">{row.programName}</span>}
+          {row.programName && <span className="text-[10px] text-muted-foreground font-semibold">{row.programName}</span>}
         </div>
       ),
     },

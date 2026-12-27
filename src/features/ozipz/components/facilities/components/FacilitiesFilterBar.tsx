@@ -136,7 +136,7 @@ export function FacilitiesFilterBar({
         active={filters.onlyWithIssues}
         onClick={() => onFiltersChange({ onlyWithIssues: !filters.onlyWithIssues })}
         title="Placówki z brakami lub niespójnymi danymi"
-        icon={<AlertTriangle className={filters.onlyWithIssues ? undefined : "text-amber-500"} />}
+        icon={<AlertTriangle className={filters.onlyWithIssues ? undefined : "text-warning"} />}
         count={issuesCount}
         className="h-8"
       >

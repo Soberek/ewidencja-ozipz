@@ -28,7 +28,7 @@ interface SpreadsheetImportDialogProps<T> {
 function IssueList({ issues, tone }: { issues: ImportIssue[]; tone: "error" | "warning" }) {
   if (issues.length === 0) return null;
   return (
-    <ul className={`max-h-40 overflow-y-auto rounded-md border p-2 text-xs space-y-0.5 ${tone === "error" ? "border-destructive/30 bg-destructive/5" : "border-amber-500/30 bg-amber-500/5"}`}>
+    <ul className={`max-h-40 overflow-y-auto rounded-md border p-2 text-xs space-y-0.5 ${tone === "error" ? "border-destructive/30 bg-destructive/5" : "border-warning/30 bg-warning/5"}`}>
       {issues.map((issue) => (
         <li key={`${issue.row}-${issue.message}`}>Wiersz {issue.row}: {issue.message}</li>
       ))}
@@ -132,7 +132,7 @@ export function SpreadsheetImportDialog<T>({
         {preview && (
           <div className="space-y-2">
             <p className="flex items-center gap-1.5 font-semibold text-foreground">
-              <CheckCircle2 className="size-4 text-emerald-600" />
+              <CheckCircle2 className="size-4 text-success" />
               Nowych: {preview.toCreate.length}
               {preview.toUpdate.length > 0 && <> · do uzupełnienia istniejących: {preview.toUpdate.length}</>}
             </p>
@@ -142,7 +142,7 @@ export function SpreadsheetImportDialog<T>({
               </p>
             )}
             <IssueList issues={preview.errors} tone="error" />
-            {preview.warnings.length > 0 && <p className="font-semibold text-amber-700 dark:text-amber-400">Uwagi:</p>}
+            {preview.warnings.length > 0 && <p className="font-semibold text-warning">Uwagi:</p>}
             <IssueList issues={preview.warnings} tone="warning" />
             {total === 0 && <p className="text-muted-foreground">Brak wierszy do zaimportowania.</p>}
           </div>

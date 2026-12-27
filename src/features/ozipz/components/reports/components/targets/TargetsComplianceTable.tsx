@@ -32,7 +32,7 @@ const fmt = (n: number) => n.toLocaleString("pl-PL");
 export function ComplianceStatusBadge({ status }: { status: OzipzReportComplianceStatus }) {
   if (status === "zgodne") {
     return (
-      <Badge variant="outline" className="text-[10px] font-semibold py-0.5 px-2 bg-emerald-50 text-emerald-800 border-emerald-300 dark:bg-emerald-950/60 dark:text-emerald-300">
+      <Badge variant="outline" className="text-[10px] font-semibold py-0.5 px-2 bg-success/10 text-success border-success/25">
         <CheckCircle2 className="size-3 mr-1 inline" />
         Zgodne
       </Badge>
@@ -40,7 +40,7 @@ export function ComplianceStatusBadge({ status }: { status: OzipzReportComplianc
   }
   if (status === "rozbieznosc") {
     return (
-      <Badge variant="outline" className="text-[10px] font-semibold py-0.5 px-2 bg-red-50 text-red-700 border-red-200 dark:bg-red-950/40 dark:text-red-300">
+      <Badge variant="outline" className="text-[10px] font-semibold py-0.5 px-2 bg-destructive/10 text-destructive border-destructive/25">
         <AlertTriangle className="size-3 mr-1 inline" />
         Rozbieżność
       </Badge>
@@ -62,7 +62,7 @@ function RecordedCell({ comparison, metric, active }: { comparison: OzipzReportC
       <span className="font-bold text-foreground">{fmt(comparison.recorded[metric])}</span>
       {active && diff !== 0 && (
         <span
-          className="ml-1 text-[10px] font-semibold text-red-600 dark:text-red-400"
+          className="ml-1 text-[10px] font-semibold text-destructive"
           title="Ewidencja minus sprawozdanie"
         >
           ({diff > 0 ? "+" : ""}{fmt(diff)})

@@ -45,7 +45,7 @@ export function ContactsStatsHeader({
           footer={
             <div className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-muted" aria-hidden="true">
               <div
-                className={cn("h-full rounded-full", incomplete ? "bg-amber-500" : "bg-emerald-500")}
+                className={cn("h-full rounded-full", incomplete ? "bg-warning" : "bg-success")}
                 style={{ width: `${completeness}%` }}
               />
             </div>

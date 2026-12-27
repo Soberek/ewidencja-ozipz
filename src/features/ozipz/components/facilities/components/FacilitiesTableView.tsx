@@ -30,7 +30,7 @@ const stop = (e: MouseEvent) => e.stopPropagation();
 
 function ContactLink({ href, icon: Icon, children, mono }: { href: string; icon: typeof Mail; children: string; mono?: boolean }) {
   return (
-    <a href={href} onClick={stop} className={`flex min-w-0 items-center gap-1 text-[11px] text-blue-700 hover:underline dark:text-blue-400 ${mono ? "font-mono" : ""}`}>
+    <a href={href} onClick={stop} className={`flex min-w-0 items-center gap-1 text-[11px] text-info hover:underline ${mono ? "font-mono" : ""}`}>
       <Icon className="size-3 shrink-0 text-muted-foreground" />
       <span className="truncate">{children}</span>
     </a>
@@ -95,7 +95,7 @@ export function FacilitiesTableView({
                 <Tooltip>
                   <TooltipTrigger asChild>
                     <span
-                      className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-400"
+                      className="mt-0.5 shrink-0 text-warning"
                       aria-label={`Do uzupełnienia: ${rowIssues.length}`}
                       onClick={stop}
                     >
@@ -112,12 +112,12 @@ export function FacilitiesTableView({
             </div>
             <div className="flex flex-wrap items-center gap-1 pl-5">
               {row.isComplex && (
-                <Badge className="border-0 bg-purple-100 px-1 py-0 text-[10px] text-purple-800 dark:bg-purple-950/60 dark:text-purple-300">
+                <Badge className="border-0 bg-secondary px-1 py-0 text-[10px] text-secondary-foreground">
                   Zespół · {childrenMap.get(row.id)?.length || 0} jedn.
                 </Badge>
               )}
               {parent && (
-                <span className="flex min-w-0 items-center gap-1 text-[11px] text-purple-700 dark:text-purple-400" title={`Wchodzi w skład: ${parent.name}`}>
+                <span className="flex min-w-0 items-center gap-1 text-[11px] text-muted-foreground" title={`Wchodzi w skład: ${parent.name}`}>
                   <Layers className="size-2.5 shrink-0" />
                   <span className="line-clamp-1 break-words">{parent.name}</span>
                 </span>
@@ -143,7 +143,7 @@ export function FacilitiesTableView({
           {row.educationTypes?.length ? (
             <div className="flex flex-wrap gap-1">
               {row.educationTypes.map((et) => (
-                <span key={et} className="rounded border border-blue-200/70 bg-blue-50 px-1.5 py-0.5 text-[10px] font-medium text-blue-700 dark:border-blue-800/70 dark:bg-blue-950/60 dark:text-blue-300">
+                <span key={et} className="rounded border border-info/25 bg-info/10 px-1.5 py-0.5 text-[10px] font-medium text-info">
                   {et}
                 </span>
               ))}
@@ -228,7 +228,7 @@ export function FacilitiesTableView({
           <IconAction label="Edytuj placówkę" onClick={() => onEdit(row)} className="text-muted-foreground hover:text-foreground">
             <Edit className="size-3.5" />
           </IconAction>
-          <IconAction label="Usuń placówkę" onClick={() => onDelete(row.id)} className="text-red-500 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950/40">
+          <IconAction label="Usuń placówkę" onClick={() => onDelete(row.id)} className="text-destructive hover:bg-destructive/10 hover:text-destructive">
             <Trash2 className="size-3.5" />
           </IconAction>
         </div>
@@ -274,7 +274,7 @@ export function FacilitiesTableView({
           if (units.length === 0) return null;
           return (
             <div className="ml-6 space-y-1.5 rounded-md border border-dashed border-border bg-muted/30 p-3">
-              <p className="text-[11px] font-semibold text-purple-900 dark:text-purple-300">
+              <p className="text-[11px] font-semibold text-foreground">
                 Jednostki w składzie zespołu ({units.length}):
               </p>
               <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3">

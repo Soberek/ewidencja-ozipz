@@ -134,7 +134,7 @@ export function AdnotacjaDialog({ open, onOpenChange, event, onSave }: Adnotacja
           error={errors.powodKod?.message as string}
                   />
         {dynamicReasons.length === 0 && (
-          <p className="text-xs text-amber-700 dark:text-amber-400 pl-1 pt-0.5">
+          <p className="text-xs text-warning pl-1 pt-0.5">
             Słownik „Powody Adnotacji i Odroczeń” jest pusty. Dodaj powody w module Słowniki.
           </p>
         )}

@@ -105,7 +105,7 @@ export function ActionQuickStart({ state: s, data }: {
     `Zapisano zmiany w szablonie „${template.title}”.`
   );
 
-  return <TooltipProvider delayDuration={600}><section aria-label="Szablony" className="space-y-2 rounded-md border border-border bg-muted/30 p-3">
+  return <TooltipProvider delayDuration={600}><section aria-label="Szablony" className="space-y-2 rounded-lg border border-border bg-card p-4 shadow-xs">
     <div className="flex flex-wrap items-center gap-2">
       <h2 className="text-sm font-semibold">
         <button type="button" className="flex items-center gap-1 rounded-sm hover:text-primary" aria-expanded={listOpen}

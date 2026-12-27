@@ -57,7 +57,7 @@ export function JrwaCasesTable({
                 title="Kopiuj pełny znak sprawy do schowka"
               >
                 {isCopied ? (
-                  <Check className="size-3 text-emerald-600 dark:text-emerald-400" />
+                  <Check className="size-3 text-success" />
                 ) : (
                   <Copy className="size-3" />
                 )}
@@ -95,9 +95,9 @@ export function JrwaCasesTable({
         cell: ({ row }) => (
           <Badge
             variant="outline"
-            className="bg-blue-50 text-blue-800 border-blue-200 font-mono text-[11px] dark:bg-blue-950/40 dark:text-blue-300 dark:border-blue-800"
+            className="bg-info/10 text-info border-info/25 font-mono text-[11px]"
           >
-            <Bookmark className="size-3 mr-1 inline text-blue-600" />
+            <Bookmark className="size-3 mr-1 inline text-info" />
             {row.jrwaSymbol}
           </Badge>
         ),
@@ -124,9 +124,9 @@ export function JrwaCasesTable({
             return (
               <Badge
                 variant="outline"
-                className="bg-emerald-50 text-emerald-800 border-emerald-200 text-[10px] font-semibold flex items-center gap-1 w-fit dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800"
+                className="bg-success/10 text-success border-success/25 text-[10px] font-semibold flex items-center gap-1 w-fit"
               >
-                <CheckCircle2 className="size-3 text-emerald-600 dark:text-emerald-400" />
+                <CheckCircle2 className="size-3 text-success" />
                 Zakończona
               </Badge>
             );
@@ -145,9 +145,9 @@ export function JrwaCasesTable({
           return (
             <Badge
               variant="outline"
-              className="bg-amber-50 text-amber-800 border-amber-200 text-[10px] font-semibold flex items-center gap-1 w-fit dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800"
+              className="bg-warning/10 text-warning border-warning/25 text-[10px] font-semibold flex items-center gap-1 w-fit"
             >
-              <Clock className="size-3 text-amber-600 dark:text-amber-400" />
+              <Clock className="size-3 text-warning" />
               W toku
             </Badge>
           );
@@ -162,7 +162,7 @@ export function JrwaCasesTable({
             return (
               <Badge
                 variant="outline"
-                className="bg-destructive/10 text-destructive border-destructive/30 text-[10px] font-semibold flex items-center gap-1 w-fit dark:bg-destructive/20 dark:text-red-300 dark:border-destructive/50"
+                className="bg-destructive/10 text-destructive border-destructive/30 text-[10px] font-semibold flex items-center gap-1 w-fit"
               >
                 <Clock className="size-2.5 text-destructive" />
                 ! Wymaga EZD ({ezdInfo.pendingEzd})
@@ -173,9 +173,9 @@ export function JrwaCasesTable({
             return (
               <Badge
                 variant="outline"
-                className="bg-emerald-50 text-emerald-800 border-emerald-200 text-[10px] font-semibold flex items-center gap-1 w-fit dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800"
+                className="bg-success/10 text-success border-success/25 text-[10px] font-semibold flex items-center gap-1 w-fit"
               >
-                <CheckCircle2 className="size-2.5 text-emerald-600 dark:text-emerald-400" />
+                <CheckCircle2 className="size-2.5 text-success" />
                 w EZD ({ezdInfo.total})
               </Badge>
             );

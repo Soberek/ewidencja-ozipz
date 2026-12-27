@@ -57,7 +57,7 @@ export function MetricCard({
 }: MetricCardProps) {
   const isClickable = Boolean(onClick);
   const titleNode = (
-    <p className="truncate text-xs font-semibold text-muted-foreground">{title}</p>
+    <p className="truncate text-xs font-medium text-muted-foreground">{title}</p>
   );
 
   return (
@@ -75,13 +75,13 @@ export function MetricCard({
       } : undefined}
       className={cn(
         "group w-full text-left transition-all",
-        compact ? "p-2" : "p-3",
-        isClickable && "cursor-pointer select-none hover:shadow-xs hover:border-foreground/30 active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+        compact ? "p-2" : "p-4",
+        isClickable && "cursor-pointer select-none hover:shadow-md hover:border-input active:scale-[0.99] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
         active && "ring-1 ring-primary ring-offset-1",
         className
       )}
     >
-      <div className="flex items-center justify-between gap-2">
+      <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
           {badge ? (
             <div className="flex items-center gap-1.5">
@@ -94,7 +94,7 @@ export function MetricCard({
           <p
             className={cn(
               "font-bold tabular-nums tracking-tight text-foreground truncate",
-              compact ? "mt-0.5 text-lg leading-tight" : "mt-1 text-2xl leading-tight"
+              compact ? "mt-0.5 text-lg leading-tight" : "mt-1.5 text-[1.75rem] leading-none"
             )}
           >
             {value}
@@ -112,7 +112,7 @@ export function MetricCard({
         </div>
       </div>
       {subtext && (
-        <p className="mt-1 truncate text-[11px] text-muted-foreground">
+        <p className="mt-1.5 truncate text-[11px] text-muted-foreground">
           {subtext}
         </p>
       )}

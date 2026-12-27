@@ -115,7 +115,7 @@ export function ReportHeaderCard({
               {exportPending === "xlsx" ? (
                 <Loader2 className="size-3.5 animate-spin mr-1" />
               ) : (
-                <FileSpreadsheet className="size-3.5 text-emerald-600 dark:text-emerald-400 mr-1" />
+                <FileSpreadsheet className="size-3.5 text-success mr-1" />
               )}
               Eksport XLS
             </Button>
@@ -218,9 +218,9 @@ export function ReportHeaderCard({
           </Alert>
         )}
         {exportSuccess && (
-          <Alert className="mt-2.5 rounded-md border-emerald-500/30 bg-emerald-500/10 py-1.5 text-xs text-emerald-800 dark:text-emerald-300">
-            <Check className="size-3.5 text-emerald-600 dark:text-emerald-400 mr-1 inline" />
-            <AlertDescription className="text-emerald-800 dark:text-emerald-300 font-medium inline">
+          <Alert className="mt-2.5 rounded-md border-success/30 bg-success/10 py-1.5 text-xs text-success">
+            <Check className="size-3.5 text-success mr-1 inline" />
+            <AlertDescription className="text-success font-medium inline">
               {exportSuccess}
             </AlertDescription>
           </Alert>

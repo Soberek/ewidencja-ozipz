@@ -92,7 +92,7 @@ export function SettingsSection() {
 
   return (
     <div className="space-y-4 select-none max-w-4xl">
-      <Card className={databaseInfo?.degraded ? "p-4 border-amber-500/40 bg-amber-500/10 shadow-none space-y-2" : "p-4 bg-card border-border shadow-none space-y-2"}>
+      <Card className={databaseInfo?.degraded ? "p-4 border-warning/40 bg-warning/10 shadow-none space-y-2" : "p-4 bg-card border-border shadow-none space-y-2"}>
         <h3 className="text-sm font-extrabold text-foreground flex items-center gap-2">
           <Database className="size-4 text-primary" />
           Baza Danych i Środowisko Aplikacji
@@ -102,14 +102,14 @@ export function SettingsSection() {
         </p>
 
         {databaseInfo?.degraded && (
-          <div role="alert" className="flex items-start gap-2 text-xs font-semibold text-amber-800 dark:text-amber-300">
+          <div role="alert" className="flex items-start gap-2 text-xs font-semibold text-warning">
             <AlertTriangle className="size-4 shrink-0" />
             Tryb awaryjny: dane są zapisane tylko w tym profilu przeglądarki. Utwórz kopię przed dalszą pracą.
           </div>
         )}
 
         {databaseInfo?.mode === "tauri-sqlite" && (databaseInfo.storage ? databaseInfo.storage !== "local" : isRiskyDatabaseLocation(databaseInfo.location)) && (
-          <div role="alert" className="flex items-start gap-2 text-xs font-semibold text-amber-800 dark:text-amber-300">
+          <div role="alert" className="flex items-start gap-2 text-xs font-semibold text-warning">
             <AlertTriangle className="size-4 shrink-0" />
             {databaseInfo.storage === "cloud" ? "Baza leży w folderze synchronizowanym z chmurą." : "Baza leży na dysku sieciowym."}{" "}
             Aplikacja pracuje w trybie zgodności (bez WAL) i nie pozwala otworzyć bazy na dwóch komputerach naraz.

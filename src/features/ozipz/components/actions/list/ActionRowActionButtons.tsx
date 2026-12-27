@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { FileText, Copy, Edit, Package, Trash2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { RowActionButton } from "@/components/ui/row-action-button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import type { OzipzAction } from "../../../types/ozipz.types";
 
@@ -39,116 +38,52 @@ export function ActionRowActionButtons({
   const [isConfirmOpen, setIsConfirmOpen] = useState(false);
   useEffect(() => { if (isClosed || locksStatus !== "ready") setIsConfirmOpen(false); }, [isClosed, locksStatus]);
 
+  const isLocked = isClosed || locksStatus !== "ready";
+  const lockReason = locksStatus === "error"
+    ? "Nie można odczytać blokad miesięcy"
+    : locksStatus === "loading" ? "Wczytywanie blokad miesięcy" : undefined;
+
   return (
     <>
-      <div className="flex flex-wrap items-center justify-end gap-0.5">
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="sm"
-              aria-label="Karta IZRZ / Drukuj"
-              disabled={!canGenerateIzrz}
-              onClick={(e) => {
-                e.stopPropagation();
-                if (canGenerateIzrz) onOpenIzrz(row);
-              }}
-              className="h-6 w-6 p-0 text-blue-600 hover:text-blue-800 hover:bg-blue-50 dark:hover:bg-blue-950/50 disabled:opacity-30 cursor-pointer"
-            >
-              <FileText className="size-3.5" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>
-            {isPub
-              ? "Publikacja nie wymaga IZRZ"
-              : isCancelled
-              ? "Działanie odwołane"
-              : "Karta IZRZ / Drukuj"}
-          </TooltipContent>
-        </Tooltip>
-
+      {/* Jeden rząd i stałe miejsca: ta sama ikona jest w każdym wierszu w tej samej kolumnie. */}
+      <div className="-mt-1 flex items-center justify-end">
         {onPrintRozdzielnik && (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="sm"
-                aria-label="Drukuj rozdzielnik"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onPrintRozdzielnik(row);
-                }}
-                className="h-6 w-6 p-0 text-emerald-600 hover:text-emerald-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 cursor-pointer"
-              >
-                <Package className="size-3.5" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>Drukuj rozdzielnik materiałów</TooltipContent>
-          </Tooltip>
+          <RowActionButton
+            label="Drukuj rozdzielnik"
+            tooltip="Drukuj rozdzielnik materiałów"
+            icon={Package}
+            className="size-6"
+            onClick={() => onPrintRozdzielnik(row)}
+          />
         )}
-
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="sm"
-              aria-label="Edytuj działanie"
-              disabled={isClosed || locksStatus !== "ready"}
-              onClick={(e) => {
-                e.stopPropagation();
-                onEdit(row);
-              }}
-              className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground disabled:opacity-30 cursor-pointer"
-            >
-              <Edit className="size-3.5" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>
-            {locksStatus === "error" ? "Nie można odczytać blokad miesięcy" : locksStatus === "loading" ? "Wczytywanie blokad miesięcy" : isClosed ? "Miesiąc zablokowany – kliknij wiersz, aby podejrzeć" : "Edytuj działanie"}
-          </TooltipContent>
-        </Tooltip>
-
+        <RowActionButton
+          label="Karta IZRZ / Drukuj"
+          tooltip={isPub ? "Publikacja nie wymaga IZRZ" : isCancelled ? "Działanie odwołane" : undefined}
+          icon={FileText}
+          className="size-6 disabled:opacity-30"
+          disabled={!canGenerateIzrz}
+          onClick={() => onOpenIzrz(row)}
+        />
+        <RowActionButton
+          label="Edytuj działanie"
+          tooltip={lockReason ?? (isClosed ? "Miesiąc zablokowany – kliknij wiersz, aby podejrzeć" : undefined)}
+          icon={Edit}
+          className="size-6 disabled:opacity-30"
+          disabled={isLocked}
+          onClick={() => onEdit(row)}
+        />
         {onDuplicate && (
-          <Tooltip>
-            <TooltipTrigger asChild>
-              <Button
-                variant="ghost"
-                size="sm"
-                title="Kopiuj zadanie"
-                aria-label="Kopiuj zadanie"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onDuplicate(row);
-                }}
-                className="h-6 w-6 p-0 text-muted-foreground hover:text-foreground cursor-pointer"
-              >
-                <Copy className="size-3.5" />
-              </Button>
-            </TooltipTrigger>
-            <TooltipContent>Kopiuj zadanie</TooltipContent>
-          </Tooltip>
+          <RowActionButton label="Kopiuj zadanie" icon={Copy} className="size-6" onClick={() => onDuplicate(row)} />
         )}
-
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              variant="ghost"
-              size="sm"
-              aria-label="Usuń działanie"
-              disabled={isClosed || locksStatus !== "ready"}
-              onClick={(e) => {
-                e.stopPropagation();
-                setIsConfirmOpen(true);
-              }}
-              className="h-6 w-6 p-0 text-red-500 hover:text-red-700 hover:bg-red-50 dark:hover:bg-red-950/50 disabled:opacity-30 cursor-pointer"
-            >
-              <Trash2 className="size-3.5" />
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent>
-            {locksStatus === "error" ? "Nie można odczytać blokad miesięcy" : locksStatus === "loading" ? "Wczytywanie blokad miesięcy" : isClosed ? "Miesiąc zablokowany" : "Usuń działanie"}
-          </TooltipContent>
-        </Tooltip>
+        <RowActionButton
+          label="Usuń działanie"
+          tooltip={lockReason ?? (isClosed ? "Miesiąc zablokowany" : undefined)}
+          icon={Trash2}
+          className="size-6 text-muted-foreground disabled:opacity-30"
+          tone="destructive"
+          disabled={isLocked}
+          onClick={() => setIsConfirmOpen(true)}
+        />
       </div>
 
       <ConfirmDialog

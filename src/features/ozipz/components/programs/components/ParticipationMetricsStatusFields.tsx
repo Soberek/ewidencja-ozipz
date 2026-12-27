@@ -74,7 +74,7 @@ export function ParticipationMetricsStatusFields({
         <div className="sm:col-span-2 border-t border-border/60 pt-2">
           {registerLectures.length > 0 ? (
             <div className="flex items-start gap-2 text-xs">
-              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+              <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-success" />
               <div>
                 <p className="font-semibold text-foreground">Prelekcja przeprowadzona – w rejestrze działań</p>
                 {registerLectures.map((action) => (

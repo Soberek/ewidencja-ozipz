@@ -150,7 +150,7 @@ function AppContent() {
         <AppHeader />
 
         {databaseInfo?.degraded && (
-          <div role="alert" className="flex flex-wrap items-center gap-3 border-b border-amber-500/40 bg-amber-500/10 p-3 text-sm">
+          <div role="alert" className="flex flex-wrap items-center gap-3 border-b border-warning/40 bg-warning/10 p-3 text-sm">
             <AlertTriangle className="size-4 shrink-0" />
             <span className="flex-1">Tryb awaryjny: SQLite jest niedostępne. Dane zapisujesz tylko w tym profilu przeglądarki.</span>
             <Button size="sm" variant="outline" onClick={retryDatabaseConnection}>Połącz ponownie</Button>
@@ -159,7 +159,7 @@ function AppContent() {
           </div>
         )}
 
-        <main id="main-content" tabIndex={-1} className="flex-1 overflow-y-auto p-3 md:p-4">
+        <main id="main-content" tabIndex={-1} className="flex-1 overflow-y-auto p-3 pt-1 md:px-5 md:pb-5 md:pt-1">
           <ErrorBoundary FallbackComponent={ViewErrorFallback} resetKeys={[pathname]}>
           {pathname === "/ustawienia" ? (
             <Suspense fallback={<ViewLoadingFallback />}><SettingsSection /></Suspense>

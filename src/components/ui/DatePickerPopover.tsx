@@ -134,7 +134,7 @@ export function DatePickerPopover({
             key={w}
             className={cn(
               "text-[10px] font-bold py-0.5",
-              idx >= 5 ? "text-amber-600/80 dark:text-amber-400/80" : "text-muted-foreground"
+              idx >= 5 ? "text-warning" : "text-muted-foreground"
             )}
           >
             {w}
@@ -161,7 +161,7 @@ export function DatePickerPopover({
                 ? "border border-primary font-bold text-primary hover:bg-primary/15"
                 : day.isCurrentMonth
                 ? day.isWeekend
-                  ? "text-amber-700 dark:text-amber-300 hover:bg-muted font-medium"
+                  ? "text-warning hover:bg-muted font-medium"
                   : "text-foreground hover:bg-muted"
                 : "text-muted-foreground/40 hover:bg-muted/50 text-[11px]",
               day.isDisabled && "opacity-30 cursor-not-allowed pointer-events-none"

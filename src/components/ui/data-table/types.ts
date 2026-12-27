@@ -31,6 +31,11 @@ export interface PresetFilterOption {
 export interface DataTableProps<T> {
   data: T[];
   columns: ColumnDef<T>[];
+  /**
+   * Pola rekordu niezależne od widocznych kolumn (gdy jedna kolumna łączy kilka pól).
+   * Po nich działa eksport CSV i lista „Sortuj” na pasku tabeli.
+   */
+  dataColumns?: ColumnDef<T>[];
   keyExtractor?: (item: T) => string;
   defaultSortField?: string;
   defaultSortDirection?: SortDirection;

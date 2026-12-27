@@ -233,7 +233,7 @@ export function ProgramDialog({
       {/* Grupa Docelowa */}
       <div className="space-y-1">
         <label className="font-semibold text-foreground flex items-center gap-1 text-xs">
-          <Users className="size-3 text-indigo-600" /> Grupa Docelowa / Odbiorcy
+          <Users className="size-3 text-primary" /> Grupa Docelowa / Odbiorcy
         </label>
         <Input
           type="text"

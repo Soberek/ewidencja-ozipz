@@ -202,7 +202,7 @@ export function RegisterFormFields({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
         <div className="space-y-1">
           <label htmlFor="register-program" className="font-medium text-foreground flex items-center gap-1 text-xs">
-            <Sparkles className="size-3.5 text-purple-600 dark:text-purple-400" />
+            <Sparkles className="size-3.5 text-primary" />
             <span>Powiązany Program:</span>
           </label>
           <SearchableSelect
@@ -230,7 +230,7 @@ export function RegisterFormFields({
 
         <div className="space-y-1">
           <label htmlFor="register-jrwa" className="font-medium text-foreground flex items-center gap-1 text-xs">
-            <Bookmark className="size-3.5 text-blue-600 dark:text-blue-400" />
+            <Bookmark className="size-3.5 text-info" />
             <span>Znak sprawy JRWA:</span>
           </label>
           <Input

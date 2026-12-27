@@ -20,17 +20,17 @@ export interface FilterBarProps extends Omit<React.HTMLAttributes<HTMLDivElement
 export function FilterBar({ children, actions, rows, className, ...props }: FilterBarProps) {
   return (
     <div
-      className={cn("rounded-md border border-border bg-card p-2.5 space-y-2 select-none", className)}
+      className={cn("rounded-lg border border-border bg-card p-3 shadow-xs space-y-2.5 select-none", className)}
       {...props}
     >
       {(children || actions) && (
         <div className="flex flex-wrap items-center gap-2">
-          {children && <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2">{children}</div>}
+          {children && <div className="flex min-w-0 flex-[1_1_280px] flex-wrap items-center gap-2">{children}</div>}
           {actions && <div className="ml-auto flex shrink-0 flex-wrap items-center gap-1.5">{actions}</div>}
         </div>
       )}
       {rows && (
-        <div className={cn("space-y-2", (children || actions) && "border-t border-border/60 pt-2")}>{rows}</div>
+        <div className={cn("space-y-2", (children || actions) && "pt-0.5")}>{rows}</div>
       )}
     </div>
   );

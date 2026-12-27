@@ -111,9 +111,9 @@ export function ScheduleTableView({
                 <div className="space-y-0.5" title={symbol ? `${progName} (JRWA ${symbol})` : progName}>
                   <Badge
                     variant="outline"
-                    className="bg-purple-50 text-purple-800 border-purple-200 text-[10px] max-w-full dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800 flex items-center gap-1"
+                    className="bg-secondary text-secondary-foreground border-transparent text-[10px] max-w-full flex items-center gap-1"
                   >
-                    <ShieldCheck className="size-3 text-purple-600 dark:text-purple-400 shrink-0" />
+                    <ShieldCheck className="size-3 text-muted-foreground shrink-0" />
                     <span className="line-clamp-2 break-words whitespace-normal leading-tight">{progName}</span>
                   </Badge>
                   {symbol && <p className="text-[10px] font-mono text-muted-foreground">JRWA {symbol}</p>}
@@ -122,10 +122,10 @@ export function ScheduleTableView({
               {campaignName && (
                 <Badge
                   variant="outline"
-                  className="bg-sky-50 text-sky-800 border-sky-200 text-[10px] max-w-full dark:bg-sky-950/40 dark:text-sky-300 dark:border-sky-800 flex items-center gap-1"
+                  className="bg-info/10 text-info border-info/25 text-[10px] max-w-full flex items-center gap-1"
                   title={`Akcja profilaktyczna: ${campaignName}`}
                 >
-                  <Megaphone className="size-3 text-sky-600 dark:text-sky-400 shrink-0" />
+                  <Megaphone className="size-3 text-info shrink-0" />
                   <span className="line-clamp-2 break-words whitespace-normal leading-tight">{campaignName}</span>
                 </Badge>
               )}
@@ -154,7 +154,7 @@ export function ScheduleTableView({
           const status = row.status;
 
           if (effStatus === "wykonane") {
-            const badge = <Badge className="bg-emerald-100 text-emerald-800 border-0 text-[10px] font-semibold flex items-center gap-1 dark:bg-emerald-950/60 dark:text-emerald-300 hover:bg-emerald-200">
+            const badge = <Badge className="bg-success/10 text-success border-0 text-[10px] font-semibold flex items-center gap-1 hover:bg-success/20">
               <CheckCircle2 className="size-3" />
               Wykonane {row.isAutoDone ? "(Auto)" : ""}
             </Badge>;
@@ -185,7 +185,7 @@ export function ScheduleTableView({
                 className="cursor-pointer"
                 title="Oznacz jako wykonane"
               >
-                <Badge className="bg-amber-100 text-amber-800 border-0 text-[10px] font-semibold flex items-center gap-1 dark:bg-amber-950/60 dark:text-amber-300 hover:bg-amber-200">
+                <Badge className="bg-warning/10 text-warning border-0 text-[10px] font-semibold flex items-center gap-1 hover:bg-warning/20">
                   <Clock className="size-3" />
                   W trakcie
                 </Badge>
@@ -204,7 +204,7 @@ export function ScheduleTableView({
                 className="cursor-pointer"
                 title="Edytuj status i powód odroczenia"
               >
-                <Badge className="bg-orange-100 text-orange-800 border-0 text-[10px] font-semibold flex items-center gap-1 dark:bg-orange-950/60 dark:text-orange-300 hover:bg-orange-200">
+                <Badge className="bg-warning/10 text-warning border-0 text-[10px] font-semibold flex items-center gap-1 hover:bg-warning/20">
                   <RotateCcw className="size-3" />
                   Odroczone
                 </Badge>
@@ -223,7 +223,7 @@ export function ScheduleTableView({
                 className="cursor-pointer"
                 title="Edytuj status i powód odwołania"
               >
-                <Badge className="bg-red-100 text-red-800 border-0 text-[10px] font-semibold flex items-center gap-1 dark:bg-red-950/60 dark:text-red-300 hover:bg-red-200">
+                <Badge className="bg-destructive/10 text-destructive border-0 text-[10px] font-semibold flex items-center gap-1 hover:bg-destructive/20">
                   <XCircle className="size-3" />
                   Odwołane
                 </Badge>
@@ -241,7 +241,7 @@ export function ScheduleTableView({
               className="cursor-pointer"
               title="Kliknij, aby zmienić status"
             >
-              <Badge className="bg-blue-100 text-blue-800 border-0 text-[10px] font-semibold flex items-center gap-1 dark:bg-blue-950/60 dark:text-blue-300 hover:bg-blue-200">
+              <Badge className="bg-info/10 text-info border-0 text-[10px] font-semibold flex items-center gap-1 hover:bg-info/20">
                 <Clock className="size-3" />
                 Zaplanowane
               </Badge>
@@ -263,7 +263,7 @@ export function ScheduleTableView({
                   e.stopPropagation();
                   onViewAdnotacja(row);
                 }}
-                className="h-6 text-[10px] px-1.5 gap-1 border-orange-300 text-orange-800 bg-orange-50 hover:bg-orange-100 dark:bg-orange-950/40 dark:text-orange-300 cursor-pointer"
+                className="h-6 text-[10px] px-1.5 gap-1 border-warning/25 text-warning bg-warning/10 hover:bg-warning/20 cursor-pointer"
               >
                 <FileText className="size-2.5" />
                 <span>Adnotacja</span>
@@ -321,7 +321,7 @@ export function ScheduleTableView({
                     e.stopPropagation();
                     setDeleteEvent(row);
                   }}
-                  className="h-7 w-7 p-0 text-red-500 hover:text-red-700 hover:bg-red-50 cursor-pointer"
+                  className="h-7 w-7 p-0 text-destructive hover:text-destructive hover:bg-destructive/10 cursor-pointer"
                 >
                   <Trash2 className="size-3.5" />
                 </Button>

@@ -75,7 +75,7 @@ export function DictionariesTableView({
               aria-label={`Kopiuj kod ${row.code}`}
               className="text-muted-foreground hover:text-foreground cursor-pointer p-0.5"
             >
-              {copiedCodeId === row.id ? <Check className="size-3 text-emerald-600" /> : <Copy className="size-3" />}
+              {copiedCodeId === row.id ? <Check className="size-3 text-success" /> : <Copy className="size-3" />}
             </button>
           </div>
         ),
@@ -92,7 +92,7 @@ export function DictionariesTableView({
               {row.postalCode && (
                 <Badge
                   variant="outline"
-                  className="font-mono text-[10px] bg-blue-50 text-blue-700 border-blue-200 dark:bg-blue-950/60 dark:text-blue-300 dark:border-blue-800 px-1.5 py-0"
+                  className="font-mono text-[10px] bg-info/10 text-info border-info/25 px-1.5 py-0"
                 >
                   {row.postalCode}
                 </Badge>
@@ -175,7 +175,7 @@ export function DictionariesTableView({
           return (
             <Tooltip>
               <TooltipTrigger asChild>
-                <span className="inline-flex cursor-help items-center rounded-sm bg-blue-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                <span className="inline-flex cursor-help items-center rounded-sm bg-info/10 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-info">
                   {usage.total}
                 </span>
               </TooltipTrigger>
@@ -203,12 +203,12 @@ export function DictionariesTableView({
         sortable: true,
         cell: ({ row }) =>
           row.isSystem ? (
-            <Badge className="bg-emerald-100 text-emerald-800 border-0 text-[10px] font-semibold inline-flex items-center gap-1 dark:bg-emerald-950/60 dark:text-emerald-300">
+            <Badge className="bg-success/10 text-success border-0 text-[10px] font-semibold inline-flex items-center gap-1">
               <ShieldCheck className="size-3" />
               Systemowy
             </Badge>
           ) : (
-            <Badge className="bg-amber-100 text-amber-800 border-0 text-[10px] font-semibold inline-flex items-center gap-1 dark:bg-amber-950/60 dark:text-amber-300">
+            <Badge className="bg-warning/10 text-warning border-0 text-[10px] font-semibold inline-flex items-center gap-1">
               <UserPlus className="size-3" />
               Własny
             </Badge>

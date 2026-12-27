@@ -44,7 +44,7 @@ export function DataTableHeader<T>({
   };
 
   return (
-    <thead className="border-b border-border bg-muted/40 font-semibold text-muted-foreground text-xs">
+    <thead className="border-y border-border bg-muted font-medium text-muted-foreground text-xs">
       <tr>
         {selectable && (
           <th scope="col" className={cn(isCompact ? "w-8 px-2 py-1.5" : "w-9 px-2.5 py-2", "text-center")}>
@@ -82,7 +82,7 @@ export function DataTableHeader<T>({
               }}
               className={cn(
                 isCompact ? "px-2.5 py-1.5 text-[11px]" : "px-3 py-2 text-xs",
-                "text-left font-semibold",
+                "text-left font-medium",
                 col.align === "center" && "text-center",
                 col.align === "right" && "text-right",
                 col.id === "actions" && "sticky right-0 z-10 border-l border-border/60 bg-muted",
@@ -94,7 +94,7 @@ export function DataTableHeader<T>({
                   type="button"
                   onClick={() => onSort(col.id, col)}
                   className={cn(
-                    "group flex items-center gap-1.5 hover:text-foreground font-semibold transition-colors cursor-pointer text-left w-full",
+                    "group flex items-center gap-1.5 hover:text-foreground font-medium transition-colors cursor-pointer text-left w-full",
                     col.align === "center" && "justify-center",
                     col.align === "right" && "justify-end"
                   )}

@@ -9,10 +9,10 @@ import { topicText } from "../../../utils/topicText";
 import { channelFamilyOf, type ChannelFamily } from "../matching/publicationMatcher";
 
 const CHANNEL_STYLE: Record<ChannelFamily, { icon: LucideIcon; className: string }> = {
-  gov: { icon: Globe, className: "bg-blue-500/10 text-blue-700 dark:text-blue-300 border-blue-500/20" },
-  x: { icon: Twitter, className: "bg-sky-500/10 text-sky-700 dark:text-sky-300 border-sky-500/20" },
+  gov: { icon: Globe, className: "bg-info/10 text-info border-info/20" },
+  x: { icon: Twitter, className: "bg-info/10 text-info border-info/20" },
   fb: { icon: Facebook, className: "bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border-indigo-500/20" },
-  other: { icon: Newspaper, className: "bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border-emerald-500/20" },
+  other: { icon: Newspaper, className: "bg-success/10 text-success border-success/20" },
 };
 
 interface CreatePublicationColumnsOptions {

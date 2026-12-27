@@ -72,7 +72,7 @@ describe("Katalog programów", () => {
   });
 });
 
-describe("Rejestr działań – kolumna programu", () => {
+describe("Rejestr działań – rodzaj programu", () => {
   const programCell = (action: Partial<OzipzAction>) => {
     const column = createActionColumns({
       onToggleSelect: () => {},
@@ -85,18 +85,18 @@ describe("Rejestr działań – kolumna programu", () => {
       onEdit: () => {},
       onDelete: () => {},
       jrwaKindMap: KIND_MAP,
-    }).find((c) => c.id === "programName")!;
+    }).find((c) => c.id === "actionType")!;
     const row = { id: "a-1", title: "Wykład", actionType: "Wykład", ...action } as OzipzAction;
     render(<>{column.cell!({ row, index: 0, isExpanded: false, isSelected: false })}</>);
   };
 
   it("oznacza działanie rodzajem wybranego programu, nie znakiem sprawy", () => {
     programCell({ programId: "seniorzy", programName: "Seniorzy (Senior w roli głównej)", jrwaSign: "966.15.1.2026" });
-    expect(screen.getByText("PROGRAMOWE")).toBeTruthy();
+    expect(screen.getByText("programowe")).toBeTruthy();
   });
 
   it("działanie bez programu jest nieprogramowe, nawet ze znakiem z teczki programowej", () => {
     programCell({ jrwaSign: "OZiPZ.966.19.3.2026" });
-    expect(screen.getByText("NIEPROGRAMOWE")).toBeTruthy();
+    expect(screen.getByText("nieprogramowe")).toBeTruthy();
   });
 });

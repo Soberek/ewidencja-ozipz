@@ -70,8 +70,8 @@ export function ScheduleCalendarView({
                     {progLabel && (
                       <div className="pt-0.5">
                         {isProgrammatic ? (
-                          <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 text-[10px] font-bold max-w-full">
-                            <ShieldCheck className="size-3 text-indigo-600 dark:text-indigo-400 shrink-0" />
+                          <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-secondary text-secondary-foreground text-[10px] font-bold max-w-full">
+                            <ShieldCheck className="size-3 text-muted-foreground shrink-0" />
                             <span className="truncate">{progLabel}</span>
                           </div>
                         ) : (
@@ -146,22 +146,22 @@ export function ScheduleCalendarView({
 
                   <div className="flex items-center justify-between pt-1 border-t text-[10px]">
                     {isDone && (
-                      <span className="text-emerald-700 dark:text-emerald-300 font-semibold flex items-center gap-1">
+                      <span className="text-success font-semibold flex items-center gap-1">
                         <CheckCircle2 className="size-3" /> Zrealizowane {enriched.isAutoDone ? "(Auto)" : ""}
                       </span>
                     )}
                     {isPostponed && (
-                      <span className="text-amber-700 dark:text-amber-300 font-semibold flex items-center gap-1">
+                      <span className="text-warning font-semibold flex items-center gap-1">
                         <AlertTriangle className="size-3" /> {enriched.effectiveStatus === "odwolane" ? "Odwołane" : "Odroczone"}
                       </span>
                     )}
                     {!isDone && !isPostponed && (
-                      <span className="text-sky-700 dark:text-sky-300 font-semibold flex items-center gap-1">
+                      <span className="text-info font-semibold flex items-center gap-1">
                         <Clock className="size-3" /> {enriched.effectiveStatus === "w_trakcie" ? "W trakcie" : "Zaplanowane"}
                       </span>
                     )}
                     {e.annotationReasonCode && (
-                      <span className="text-amber-700 dark:text-amber-300 font-medium">
+                      <span className="text-warning font-medium">
                         Adnotacja
                       </span>
                     )}

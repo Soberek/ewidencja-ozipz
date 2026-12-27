@@ -20,7 +20,6 @@ function ToolsOverview() {
   return (
     <div className="space-y-3">
       <div>
-        <h2 className="text-sm font-bold">Narzędzia</h2>
         <p className="text-xs text-muted-foreground">Druki i generatory pomocnicze. Wybierz narzędzie, aby je otworzyć.</p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">

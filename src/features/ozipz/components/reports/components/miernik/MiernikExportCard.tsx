@@ -51,7 +51,7 @@ export function MiernikExportCard({
     <Card className="rounded-md border border-border/80 bg-gradient-to-br from-card via-card to-muted/20 shadow-none p-4 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2.5">
         <div className="flex items-center gap-2">
-          <div className="p-1.5 bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 rounded">
+          <div className="p-1.5 bg-success/10 text-success rounded">
             <FileSpreadsheet className="size-4" />
           </div>
           <div>
@@ -66,7 +66,7 @@ export function MiernikExportCard({
 
         <Badge
           variant="outline"
-          className="text-[10px] font-mono border-emerald-300 bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300"
+          className="text-[10px] font-mono border-success/25 bg-success/10 text-success"
         >
           Wzorzec WSSE/GIS
         </Badge>
@@ -130,7 +130,7 @@ export function MiernikExportCard({
         <Button
           onClick={onExportZal1}
           disabled={isExporting !== null || totalActions === 0}
-          className="h-10 text-xs font-bold gap-2 bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer shadow-none justify-start px-3"
+          className="h-10 text-xs font-bold gap-2 bg-success hover:bg-success/90 text-success-foreground cursor-pointer shadow-none justify-start px-3"
         >
           {isExporting === "zal1" ? <Loader2 className="size-4 animate-spin" /> : <Download className="size-4" />}
           <div className="text-left leading-tight">
@@ -142,7 +142,7 @@ export function MiernikExportCard({
         <Button
           onClick={onExportZal2}
           disabled={isExporting !== null || totalActions === 0}
-          className="h-10 text-xs font-bold gap-2 bg-sky-600 hover:bg-sky-700 text-white cursor-pointer shadow-none justify-start px-3"
+          className="h-10 text-xs font-bold gap-2 bg-info hover:bg-info/90 text-info-foreground cursor-pointer shadow-none justify-start px-3"
         >
           {isExporting === "zal2" ? <Loader2 className="size-4 animate-spin" /> : <TrendingUp className="size-4" />}
           <div className="text-left leading-tight">
@@ -157,7 +157,7 @@ export function MiernikExportCard({
           disabled={isExporting !== null || totalActions === 0}
           className="h-10 text-xs font-bold gap-2 text-foreground border-input hover:bg-muted cursor-pointer justify-start px-3"
         >
-          {isExporting === "excel" ? <Loader2 className="size-4 animate-spin" /> : <FileSpreadsheet className="size-4 text-emerald-600" />}
+          {isExporting === "excel" ? <Loader2 className="size-4 animate-spin" /> : <FileSpreadsheet className="size-4 text-success" />}
           <div className="text-left leading-tight">
             <span>Miernik Budżetowy</span>
             <span className="block text-[10px] font-normal text-muted-foreground">Standardowy Excel</span>
@@ -170,7 +170,7 @@ export function MiernikExportCard({
           disabled={isExporting !== null || yearActionsCount === 0}
           className="h-10 text-xs font-bold gap-2 text-foreground border-input hover:bg-muted cursor-pointer justify-start px-3"
         >
-          {isExporting === "full" ? <Loader2 className="size-4 animate-spin" /> : <Layers className="size-4 text-purple-600" />}
+          {isExporting === "full" ? <Loader2 className="size-4 animate-spin" /> : <Layers className="size-4 text-muted-foreground" />}
           <div className="text-left leading-tight">
             <span>Pełny Skoroszyt</span>
             <span className="block text-[10px] font-normal text-muted-foreground">4 Arkusze Analityczne</span>

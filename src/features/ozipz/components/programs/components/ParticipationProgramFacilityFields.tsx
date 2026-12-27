@@ -211,7 +211,7 @@ export function ParticipationProgramFacilityFields({
           </p>
         )}
         {existingEntries.length > 0 && (
-          <p role="alert" className="flex items-start gap-1.5 text-[11px] font-semibold text-amber-700 dark:text-amber-400">
+          <p role="alert" className="flex items-start gap-1.5 text-[11px] font-semibold text-warning">
             <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
             <span>
               Ta placówka jest już zgłoszona do tego programu w roku {schoolYear}

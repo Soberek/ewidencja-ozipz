@@ -66,8 +66,8 @@ function CountBadge({ count, isActive }: { count?: number; isActive: boolean }) 
   return (
     <span
       className={cn(
-        "ml-auto rounded-full px-1.5 font-mono text-[10px] font-semibold leading-4 tabular-nums",
-        isActive ? "bg-primary/15 text-primary" : "bg-muted text-muted-foreground group-hover:bg-background"
+        "ml-auto text-[11px] font-medium tabular-nums",
+        isActive ? "text-foreground" : "text-muted-foreground"
       )}
     >
       {count > 999 ? "999+" : count}
@@ -169,8 +169,8 @@ export function OzipzSidebar(props: OzipzSidebarProps) {
             "group relative flex h-8 w-full items-center gap-2.5 rounded-md px-2.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             isCollapsed && "justify-center px-0",
             isActive
-              ? "bg-primary/10 font-semibold text-primary before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-r-full before:bg-primary"
-              : "font-medium text-muted-foreground hover:bg-muted hover:text-foreground"
+              ? "bg-card font-semibold text-foreground shadow-sm dark:bg-secondary"
+              : "font-medium text-muted-foreground hover:bg-foreground/5 hover:text-foreground"
           )}
         >
           <Icon className={cn("size-4 shrink-0", isActive ? "text-primary" : "text-muted-foreground group-hover:text-foreground")} />
@@ -190,20 +190,20 @@ export function OzipzSidebar(props: OzipzSidebarProps) {
       <aside
         aria-label="Menu główne"
         className={cn(
-          "flex h-screen shrink-0 flex-col border-r border-border bg-card transition-[width] duration-200 select-none",
+          "flex h-screen shrink-0 flex-col bg-background transition-[width] duration-200 select-none",
           isCollapsed ? "w-14" : "w-60"
         )}
       >
         {/* Nagłówek */}
-        <div className={cn("flex h-11 shrink-0 items-center border-b border-border px-3", isCollapsed ? "justify-center" : "justify-between gap-2")}>
+        <div className={cn("flex h-14 shrink-0 items-center px-3", isCollapsed ? "justify-center" : "justify-between gap-2")}>
           {!isCollapsed && (
             <Link to="/" className="flex min-w-0 items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary text-[11px] font-black text-primary-foreground">
+              <div className="flex size-8 shrink-0 items-center justify-center rounded-md bg-primary text-xs font-black text-primary-foreground">
                 OZ
               </div>
               <div className="min-w-0 leading-tight">
-                <span className="block truncate text-xs font-extrabold tracking-tight text-foreground">Ewidencja OZiPZ</span>
-                <span className="block truncate text-[10px] text-muted-foreground">PSSE Myślibórz</span>
+                <span className="block truncate text-[13px] font-bold tracking-tight text-foreground">Ewidencja OZiPZ</span>
+                <span className="block truncate text-[11px] text-muted-foreground">PSSE Myślibórz</span>
               </div>
             </Link>
           )}
@@ -221,18 +221,18 @@ export function OzipzSidebar(props: OzipzSidebarProps) {
         </div>
 
         {/* Szybkie akcje */}
-        <div className={cn("shrink-0 space-y-2 border-b border-border p-2", isCollapsed && "flex flex-col items-center")}>
+        <div className={cn("shrink-0 space-y-2 px-2 pb-2", isCollapsed && "flex flex-col items-center")}>
           <CollapsedTooltip isCollapsed={isCollapsed} label="Nowe działanie">
             <Link
               to={NEW_ACTION_PATH}
               aria-label={isCollapsed ? "Nowe działanie" : undefined}
               onMouseEnter={() => onHoverItem?.(NEW_ACTION_PATH)}
               className={cn(
-                "flex h-8 items-center justify-center gap-1.5 rounded-md bg-primary text-xs font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
+                "flex h-8 items-center justify-center gap-1.5 rounded-md border border-border bg-card text-xs font-semibold text-foreground shadow-xs transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
                 isCollapsed ? "size-8" : "w-full"
               )}
             >
-              <Plus className="size-4" />
+              <Plus className="size-4 text-primary" />
               {!isCollapsed && <span>Nowe działanie</span>}
             </Link>
           </CollapsedTooltip>
@@ -259,7 +259,7 @@ export function OzipzSidebar(props: OzipzSidebarProps) {
                 onKeyDown={handleSearchKeyDown}
                 placeholder="Przejdź do modułu…"
                 aria-label="Szukaj modułu"
-                className="h-7 w-full rounded-md border border-border bg-muted/40 pl-7 pr-7 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary/50 focus:bg-background focus:outline-none focus:ring-2 focus:ring-ring/30 [&::-webkit-search-cancel-button]:hidden"
+                className="h-7 w-full rounded-md border border-transparent bg-foreground/5 pl-7 pr-7 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary/50 focus:bg-card focus:outline-none focus:ring-2 focus:ring-ring/30 [&::-webkit-search-cancel-button]:hidden"
               />
               {search && (
                 <button
@@ -279,7 +279,7 @@ export function OzipzSidebar(props: OzipzSidebarProps) {
         </div>
 
         {/* Moduły */}
-        <div className="flex-1 space-y-3 overflow-y-auto px-2 py-3">
+        <div className="flex-1 space-y-4 overflow-y-auto px-2 py-2">
           {visibleGroups.map((group, groupIndex) => {
             const containsActive = group.items.some((item) => item.id === activeId);
             const isGroupOpen = isCollapsed || !!query || !collapsedGroups.includes(group.id);
@@ -296,7 +296,7 @@ export function OzipzSidebar(props: OzipzSidebarProps) {
                     disabled={!!query}
                     aria-expanded={isGroupOpen}
                     aria-controls={listId}
-                    className="group/heading mb-1 flex w-full items-center gap-1 rounded-md px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                    className="group/heading mb-1 flex w-full items-center gap-1 rounded-md px-2.5 py-0.5 text-[11px] font-medium text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
                   >
                     <span className="flex-1 truncate text-left">{group.label}</span>
                     {!isGroupOpen && containsActive && <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />}

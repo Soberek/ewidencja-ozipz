@@ -17,7 +17,7 @@ export interface FacilityCoverageDetailsProps {
 }
 
 const yesNo = (value: boolean, yes: string, no: string) =>
-  value ? <span className="text-emerald-700 dark:text-emerald-400">{yes}</span> : <span className="text-amber-700 dark:text-amber-400">{no}</span>;
+  value ? <span className="text-success">{yes}</span> : <span className="text-warning">{no}</span>;
 
 function ParticipationLine({
   participation,
@@ -36,11 +36,11 @@ function ParticipationLine({
   const lecture = participationLectureStatus(participation, lectureIndex).done;
   return (
     <li className="flex items-start gap-2 py-1.5 border-t border-border/50 first:border-t-0">
-      <CheckCircle2 className="size-3.5 mt-0.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
+      <CheckCircle2 className="size-3.5 mt-0.5 shrink-0 text-success" aria-hidden />
       <div className="min-w-0 flex-1">
         <p className="text-xs font-medium text-foreground">{programName}</p>
         <p className="text-[11px] text-muted-foreground">
-          {coordinators ? `koordynator: ${coordinators}` : <span className="text-amber-700 dark:text-amber-400">bez koordynatora</span>} · uczniowie: {Number(participation.pupilsCount) || 0} ·
+          {coordinators ? `koordynator: ${coordinators}` : <span className="text-warning">bez koordynatora</span>} · uczniowie: {Number(participation.pupilsCount) || 0} ·
           deklaracja: {yesNo(Boolean(participation.hasDeclaration), "złożona", "brak")} · sprawozdanie:{" "}
           {yesNo(Boolean(participation.hasFinalReport), "złożone", "oczekuje")} · prelekcja: {yesNo(lecture, "była", "brak")}
           {participation.facilityId !== facilityId && ` · zgłoszenie: ${participation.facilityName}`}
@@ -72,7 +72,7 @@ export function FacilityCoverageDetails({
   return (
     <div className="grid gap-x-6 gap-y-3 md:grid-cols-2 py-1">
       <section aria-label="Zgłoszenia placówki">
-        <h4 className="mb-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+        <h4 className="mb-1 text-[11px] font-semibold text-success">
           Zgłoszona do · {schoolYear} ({signed.length})
         </h4>
         {signed.length === 0 ? (
@@ -94,7 +94,7 @@ export function FacilityCoverageDetails({
       </section>
 
       <section aria-label="Programy bez zgłoszenia">
-        <h4 className="mb-1 text-[11px] font-semibold text-amber-700 dark:text-amber-400">
+        <h4 className="mb-1 text-[11px] font-semibold text-warning">
           Brak zgłoszenia ({missing.length})
         </h4>
         {missing.length === 0 ? (
@@ -105,11 +105,11 @@ export function FacilityCoverageDetails({
               const actions = row.programs[program.programId]?.actions ?? 0;
               return (
                 <li key={program.programId} className="flex items-center gap-2 py-1.5 border-t border-border/50 first:border-t-0">
-                  <CircleDashed className="size-3.5 shrink-0 text-amber-600 dark:text-amber-400" aria-hidden />
+                  <CircleDashed className="size-3.5 shrink-0 text-warning" aria-hidden />
                   <div className="min-w-0 flex-1">
                     <p className="text-xs font-medium text-foreground">{program.programName}</p>
                     {actions > 0 && (
-                      <p className="text-[11px] text-amber-700 dark:text-amber-400">Działania w rejestrze bez zgłoszenia: {actions}</p>
+                      <p className="text-[11px] text-warning">Działania w rejestrze bez zgłoszenia: {actions}</p>
                     )}
                   </div>
                   <Button

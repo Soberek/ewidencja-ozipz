@@ -219,7 +219,7 @@ export function JrwaDialog({
 
         {/* Błędy walidacji */}
         {Object.keys(errors).some((key) => key !== "root") && (
-          <p className="text-xs text-red-600">
+          <p className="text-xs text-destructive">
             Proszę uzupełnić wszystkie wymagane pola formularza.
           </p>
         )}

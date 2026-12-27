@@ -36,14 +36,14 @@ export function GisCategorizationPanel({ stats }: GisCategorizationPanelProps) {
         </p>
         <p className="text-xs text-muted-foreground">
           Złapane przez obszary GIS:{" "}
-          <span className={cn("font-bold", fullyCategorized ? "text-emerald-600" : "text-amber-600")}>
+          <span className={cn("font-bold", fullyCategorized ? "text-success" : "text-warning")}>
             Działania: {stats.categorizedActions} ({stats.categorizedPercentage.toFixed(1)}%) | Odbiorcy: {stats.categorizedRecipients}
           </span>
         </p>
 
         {problems.length > 0 && (
-          <div className="flex items-start gap-2.5 rounded-md border border-amber-200 bg-amber-50/80 p-3 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
-            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" />
+          <div className="flex items-start gap-2.5 rounded-md border border-warning/25 bg-warning/10 p-3 text-xs text-warning">
+            <AlertTriangle className="mt-0.5 size-4 shrink-0 text-warning" />
             <span>
               <strong>{problems.length}</strong> działań nie trafiło do żadnego obszaru — uzupełnij symbol JRWA lub kategorię GIS w Słownikach.
             </span>
@@ -78,7 +78,7 @@ export function GisCategorizationPanel({ stats }: GisCategorizationPanelProps) {
                     <span
                       className={cn(
                         "font-semibold",
-                        row.reason === "poza-sprawozdaniem" ? "text-muted-foreground" : "text-amber-700 dark:text-amber-400"
+                        row.reason === "poza-sprawozdaniem" ? "text-muted-foreground" : "text-warning"
                       )}
                     >
                       {" "}| {describeReason(row)}

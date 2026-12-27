@@ -77,14 +77,14 @@ export function DashboardKpiBanner({ actions, programs, participations, schedule
   return (
     <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
       {kpis.map(({ title, value, caption, details, icon: Icon, tab, actionLabel }) => (
-        <Card key={tab} className="relative min-w-0 p-3.5 transition-colors hover:border-foreground/30 hover:bg-muted/30">
+        <Card key={tab} className="relative min-w-0 p-4 transition-[border-color,box-shadow] hover:border-input hover:shadow-md">
           <div className="flex items-center justify-between gap-2">
-            <p className="text-xs font-semibold text-muted-foreground">{title}</p>
+            <p className="text-xs font-medium text-muted-foreground">{title}</p>
             <Icon className="size-4 shrink-0 text-muted-foreground" aria-hidden="true" />
           </div>
-          <p className="mt-1 text-2xl font-bold tabular-nums tracking-tight text-foreground">{formatCount(value)}</p>
+          <p className="mt-1.5 text-3xl font-bold tabular-nums tracking-tight text-foreground">{formatCount(value)}</p>
           <p className="text-[11px] text-muted-foreground">{caption}</p>
-          <div className="mt-2 flex flex-wrap justify-between gap-x-3 border-t border-border/70 pt-2 text-[11px] text-muted-foreground">
+          <div className="mt-3 flex flex-wrap justify-between gap-x-3 text-[11px] text-muted-foreground">
             {details.map(([label, detail]) => (
               <span key={label}>
                 {label}: <strong className="tabular-nums text-foreground">{detail}</strong>
@@ -95,7 +95,7 @@ export function DashboardKpiBanner({ actions, programs, participations, schedule
             type="button"
             aria-label={actionLabel}
             onClick={() => onNavigateTab(tab)}
-            className="absolute inset-0 cursor-pointer rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="absolute inset-0 cursor-pointer rounded-lg focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           />
         </Card>
       ))}

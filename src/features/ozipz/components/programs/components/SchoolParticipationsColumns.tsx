@@ -73,7 +73,7 @@ export function createSchoolParticipationsColumns({
           <div className="min-w-[180px] max-w-[300px] space-y-0.5">
             <Badge
               variant="outline"
-              className="bg-purple-50 text-purple-800 border-purple-200 text-[11px] dark:bg-purple-950/40 dark:text-purple-300 dark:border-purple-800 line-clamp-2 break-words leading-tight text-left whitespace-normal h-auto py-0.5"
+              className="bg-secondary text-secondary-foreground border-transparent w-fit text-[11px] line-clamp-2 break-words leading-tight text-left whitespace-normal h-auto py-0.5"
               title={programLabel}
             >
               {programLabel}
@@ -96,7 +96,7 @@ export function createSchoolParticipationsColumns({
         const coordinators = participationCoordinators(row);
         if (coordinators.length === 0) {
           return (
-            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-amber-700 dark:text-amber-400">
+            <span className="inline-flex items-center gap-1 text-[11px] font-medium text-warning">
               <AlertTriangle className="size-3" />
               Brak koordynatora
             </span>
@@ -150,7 +150,7 @@ export function createSchoolParticipationsColumns({
       cell: ({ row }) => (
         <div>
           {row.hasFinalReport ? (
-            <Badge className="bg-emerald-100 text-emerald-800 border-0 text-[10px] font-semibold flex items-center gap-1 dark:bg-emerald-950/60 dark:text-emerald-300">
+            <Badge className="bg-success/10 text-success border-0 text-[10px] font-semibold flex items-center gap-1">
               <CheckCircle2 className="size-3" />
               Złożone
             </Badge>
@@ -170,7 +170,7 @@ export function createSchoolParticipationsColumns({
         const status = lectureStatuses.get(row.id);
         if (!status?.done) {
           return (
-            <Badge variant="outline" className="text-amber-700 border-amber-300 text-[10px] dark:text-amber-400 dark:border-amber-800">
+            <Badge variant="outline" className="text-warning border-warning/25 text-[10px]">
               Brak
             </Badge>
           );
@@ -178,7 +178,7 @@ export function createSchoolParticipationsColumns({
         const [first, ...rest] = status.fromRegister;
         return (
           <div className="space-y-0.5" title={status.fromRegister.map((a) => `${formatDatePl(a.date)} – ${a.title}`).join("\n") || undefined}>
-            <Badge className="bg-emerald-100 text-emerald-800 border-0 text-[10px] font-semibold flex items-center gap-1 dark:bg-emerald-950/60 dark:text-emerald-300">
+            <Badge className="bg-success/10 text-success border-0 text-[10px] font-semibold flex items-center gap-1">
               <CheckCircle2 className="size-3" />
               Przeprowadzona
             </Badge>

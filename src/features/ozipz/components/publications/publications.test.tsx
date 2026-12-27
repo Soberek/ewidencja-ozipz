@@ -24,7 +24,7 @@ describe("PublicationsSection Component & Gov.pl Scraper", () => {
   it("renders publication list tab with correct item count and columns", () => {
     render(<PublicationsSection publications={mockPublications} />);
 
-    expect(screen.getByText("Publikacje i media")).toBeDefined();
+    expect(screen.getByRole("group", { name: "Widok modułu publikacji" })).toBeDefined();
     expect(screen.getByText("Europejski Tydzień Szczepień - komunikat")).toBeDefined();
     expect(screen.getByText("Jan Kowalski")).toBeDefined();
   });

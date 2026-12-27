@@ -53,7 +53,7 @@ function FieldIssues({ issues }: { issues: WorkDayRequestIssue[] }) {
       {issues.map((issue) => (
         <li
           key={issue.message}
-          className={cn("flex items-start gap-1 text-[11px]", issue.severity === "error" ? "text-destructive" : "text-amber-700 dark:text-amber-400")}
+          className={cn("flex items-start gap-1 text-[11px]", issue.severity === "error" ? "text-destructive" : "text-warning")}
         >
           {issue.severity === "error" ? <XCircle className="mt-px size-3 shrink-0" /> : <AlertTriangle className="mt-px size-3 shrink-0" />}
           {issue.message}
@@ -351,7 +351,7 @@ export function WorkDayRequestTool() {
             errors.length > 0
               ? "border-destructive/40 bg-destructive/5 text-destructive"
               : warnings.length > 0
-                ? "border-warning/40 bg-warning/10 text-amber-700 dark:text-amber-400"
+                ? "border-warning/40 bg-warning/10 text-warning"
                 : "border-success/30 bg-success/10 text-success"
           )}
           role="status"

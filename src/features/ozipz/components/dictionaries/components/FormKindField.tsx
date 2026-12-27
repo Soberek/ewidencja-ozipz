@@ -25,9 +25,9 @@ interface FormKindFieldProps {
 
 export function FormKindField({ field, error, kind, changedWhileUsed }: FormKindFieldProps) {
   return (
-    <div className="space-y-1.5 p-3 bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-800/40 rounded-md">
+    <div className="space-y-1.5 p-3 bg-info/5 border border-info/25 rounded-md">
       <label htmlFor="dictionary-form-kind" className="text-xs font-semibold text-foreground flex items-center gap-1.5">
-        <ClipboardList className="size-3.5 text-blue-600" />
+        <ClipboardList className="size-3.5 text-info" />
         <span>Rodzaj formy <span className="text-destructive">*</span></span>
       </label>
       <select
@@ -45,7 +45,7 @@ export function FormKindField({ field, error, kind, changedWhileUsed }: FormKind
           : "Rodzaj decyduje, gdzie działania są liczone w sprawozdaniach. Nazwę można zmieniać dowolnie."}
       </p>
       {changedWhileUsed && (
-        <p className="text-[10.5px] text-amber-700 dark:text-amber-400 font-medium leading-tight">
+        <p className="text-[10.5px] text-warning font-medium leading-tight">
           Forma ma już działania. Zmiana rodzaju przeliczy sprawozdania, także za zamknięte miesiące.
         </p>
       )}

@@ -91,12 +91,12 @@ export function ActionQuickRecipientGroupAdd({ initialName, groups, onClose, onA
           </p>}
         </div>
 
-        {exact && <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
+        {exact && <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-warning/40 bg-warning/10 p-3 text-sm">
           <span>Taka grupa już jest w słowniku: <strong>{exact.label}</strong>.</span>
           <Button type="button" size="sm" onClick={() => chooseExisting(exact)}>Użyj istniejącej</Button>
         </div>}
 
-        {similar.length > 0 && <div role="status" className="space-y-2 rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
+        {similar.length > 0 && <div role="status" className="space-y-2 rounded-md border border-warning/40 bg-warning/10 p-3 text-sm">
           <p className="flex items-center gap-1.5 font-medium"><AlertTriangle className="size-4 shrink-0" aria-hidden />Podobne grupy w słowniku – czy któraś pasuje?</p>
           <ul className="flex flex-wrap gap-1.5">
             {similar.map((item) => <li key={item.id}>

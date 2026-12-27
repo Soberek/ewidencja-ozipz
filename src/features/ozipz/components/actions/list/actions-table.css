@@ -1,34 +1,33 @@
 /* Tylko rejestr działań — nie zmienia pozostałych tabel aplikacji. */
+.actions-register table {
+  /* Stały układ: długie nazwy skracają się w komórce, zamiast rozpychać kolumny. Szerokości w em rosną z czcionką. */
+  table-layout: fixed;
+  min-width: calc(66em + 180px);
+  font-size: var(--actions-font-size);
+}
 .actions-register table :is(th, td) {
-  border: 1px solid #94a3b8;
+  /* Wprost, nie `inherit`: wiersz i nagłówek DataTable mają własny rozmiar (text-xs). */
+  font-size: var(--actions-font-size);
+  line-height: 1.4;
 }
 .actions-register table th {
-  background: #e2e8f0;
-  color: #1e293b;
-}
-.actions-register table :is(th, td),
-.actions-register table :is(th, td) :is(div, span, p, button) {
-  font-size: var(--actions-font-size) !important;
-  line-height: 1.3;
+  padding: 8px 10px;
 }
 .actions-register table td {
-  padding: 5px 6px;
+  padding: 9px 10px;
+  /* Pierwsze linie wszystkich komórek leżą na jednej wysokości, więc wiersz czyta się w poprzek. */
+  vertical-align: top;
 }
-.actions-register table th {
-  padding: 7px 6px;
-  letter-spacing: normal;
+/* Przyklejona kolumna przycisków ma krycie, więc powtarza kolor stanu wiersza. */
+/* Linia odcina przyciski tylko w wąskim oknie, gdy tabela przewija się pod nimi. */
+@media (min-width: 1280px) {
+  .actions-register table :is(th, td).sticky {
+    border-left: 0;
+  }
 }
-/* Przyklejona kolumna akcji ma krycie, więc powtarza kolor parzystego wiersza. */
-.actions-register tbody tr:nth-child(even):not(:hover) td.sticky {
-  background: #f6faff;
+.actions-register tbody tr:hover td.sticky {
+  background: linear-gradient(hsl(var(--muted) / 0.4), hsl(var(--muted) / 0.4)), hsl(var(--card));
 }
-.dark .actions-register tbody tr:nth-child(even):not(:hover) td.sticky {
-  background: var(--card);
-}
-.dark .actions-register table :is(th, td) {
-  border-color: #64748b;
-}
-.dark .actions-register table th {
-  background: #334155;
-  color: #f8fafc;
+.actions-register tbody tr.is-selected td.sticky {
+  background: linear-gradient(hsl(var(--primary) / 0.05), hsl(var(--primary) / 0.05)), hsl(var(--card));
 }

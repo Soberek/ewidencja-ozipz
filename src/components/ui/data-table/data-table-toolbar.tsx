@@ -23,6 +23,7 @@ export interface DataTableToolbarProps {
   showDensityToggle?: boolean;
   density: TableDensity;
   onToggleDensity: () => void;
+  sortControl?: React.ReactNode;
   headerRightActions?: React.ReactNode;
   hasExpandable?: boolean;
   hasRows?: boolean;
@@ -45,6 +46,7 @@ export function DataTableToolbar({
   showDensityToggle = true,
   density,
   onToggleDensity,
+  sortControl,
   headerRightActions,
   hasExpandable,
   hasRows,
@@ -52,7 +54,7 @@ export function DataTableToolbar({
   onToggleExpandAll,
 }: DataTableToolbarProps) {
   return (
-    <div className="p-2 bg-muted/20 border-b border-border flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div className="px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
       {/* Lewa strona: Filtry presetów lub wyszukiwarka lub licznik */}
       <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
         {presetFilters && presetFilters.presets.length > 0 ? (
@@ -71,7 +73,7 @@ export function DataTableToolbar({
                     onResetPage?.();
                   }}
                   className={cn(
-                    "px-2 py-0.5 rounded-sm text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer",
+                    "px-2 py-0.5 rounded-full text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer",
                     isActive
                       ? preset.activeClass || "bg-foreground text-background shadow-none"
                       : preset.badgeClass || "bg-muted hover:bg-accent text-muted-foreground hover:text-foreground"
@@ -127,6 +129,8 @@ export function DataTableToolbar({
             Wyświetlono: <strong className="text-foreground">{sortedCount}</strong> z {totalCount} {entityLabel}
           </span>
         )}
+
+        {sortControl}
 
         {enableExport && sortedCount > 0 && onExportCsv && (
           <Button

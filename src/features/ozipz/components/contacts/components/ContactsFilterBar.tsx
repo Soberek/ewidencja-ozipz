@@ -96,7 +96,7 @@ export function ContactsFilterBar({
               active={activeRole === "incomplete"}
               onClick={() => handleRoleChange(activeRole === "incomplete" ? "all" : "incomplete")}
               title="Kontakty bez telefonu i e-maila, z niepoprawnym e-mailem, bez placówki lub stanowiska"
-              icon={<AlertTriangle className={activeRole === "incomplete" ? undefined : "text-amber-500"} />}
+              icon={<AlertTriangle className={activeRole === "incomplete" ? undefined : "text-warning"} />}
               className="ml-1"
             >
               Do uzupełnienia ({incompleteCount})

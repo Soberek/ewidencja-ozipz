@@ -37,7 +37,7 @@ export function AdnotacjeListDialog({
       <DialogContent className="max-w-xl max-h-[85vh] overflow-y-auto">
         <DialogHeader>
           <div className="flex items-center gap-2">
-            <div className="p-2 rounded-md bg-orange-100 dark:bg-orange-950/60 text-orange-700 dark:text-orange-300">
+            <div className="p-2 rounded-md bg-warning/10 text-warning">
               <FileText className="w-5 h-5" />
             </div>
             <div>
@@ -51,7 +51,7 @@ export function AdnotacjeListDialog({
           <div className="p-4 rounded-md border bg-card space-y-3 shadow-sm">
             <div className="flex items-center justify-between border-b pb-2">
               <div className="font-bold text-sm text-foreground">{event.title}</div>
-              <Badge variant="outline" className="text-orange-700 dark:text-orange-300 border-orange-300 bg-orange-50 dark:bg-orange-950/40">
+              <Badge variant="outline" className="text-warning border-warning/25 bg-warning/10">
                 Adnotacja
               </Badge>
             </div>

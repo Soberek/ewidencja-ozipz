@@ -335,7 +335,7 @@ export function ContactDialog({
         {duplicates.length > 0 && (
           <div
             role="status"
-            className="rounded-md border border-amber-500/30 bg-amber-500/5 p-2.5 text-[11px] text-amber-800 dark:text-amber-300"
+            className="rounded-md border border-warning/30 bg-warning/5 p-2.5 text-[11px] text-warning"
           >
             <p className="flex items-center gap-1.5 font-semibold">
               <AlertTriangle className="size-3.5 shrink-0" />

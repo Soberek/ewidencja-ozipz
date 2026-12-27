@@ -113,7 +113,7 @@ export function EmailsCopyDialog({ open, onOpenChange, emails, description, cont
         {footnote && <> · {footnote}</>}
       </p>
       {invalid.length > 0 && (
-        <p className="flex items-start gap-1.5 text-[11px] text-amber-700 dark:text-amber-400">
+        <p className="flex items-start gap-1.5 text-[11px] text-warning">
           <AlertTriangle className="mt-px size-3 shrink-0" />
           <span>Pominięto niepoprawne adresy (popraw je w kartotece): {invalid.join(", ")}</span>
         </p>

@@ -21,7 +21,7 @@ export function DataTablePagination({
   onPageSizeChange,
 }: DataTablePaginationProps) {
   return (
-    <div className="p-2 bg-muted/20 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground select-none">
+    <div className="px-3 py-2 border-t border-border flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground select-none">
       <div className="flex items-center gap-2">
         <label className="flex items-center gap-2">
           <span>Wierszy na stronę:</span>

@@ -2,8 +2,8 @@ import { HelpCircle, Inbox, Send } from "lucide-react";
 
 export function JrwaInstructionCard() {
   return (
-    <div className="p-3.5 bg-blue-500/5 border border-blue-500/20 rounded-md space-y-2.5">
-      <span className="font-semibold text-[11px] text-blue-700 dark:text-blue-400 flex items-center gap-1.5">
+    <div className="p-3.5 bg-info/5 border border-info/20 rounded-md space-y-2.5">
+      <span className="font-semibold text-[11px] text-info flex items-center gap-1.5">
         <HelpCircle className="size-3.5" /> Prawidłowe Naniesienie Znaku na Dokumentację
       </span>
 

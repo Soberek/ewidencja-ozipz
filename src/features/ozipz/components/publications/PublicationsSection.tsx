@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Globe, FileText, Landmark, Twitter } from "lucide-react";
+import { FileText, Landmark, Twitter } from "lucide-react";
 import { SegmentedControl } from "@/components/ui/segmented-control";
 import type { OzipzPublication } from "../../types/ozipz.types";
 import { useActions, usePublications } from "../../store/useOzipzDbStore";
@@ -51,10 +51,6 @@ export function PublicationsSection(props: PublicationsSectionProps) {
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-bold text-foreground">
-            <Globe className="size-5 text-primary" />
-            <span>Publikacje i media</span>
-          </h2>
           <p className="text-xs text-muted-foreground">
             Ewidencja artykułów i postów edukacyjnych oraz import z portalu gov.pl i profilu X – z automatycznym sprawdzaniem, czy publikacja jest już w systemie.
           </p>

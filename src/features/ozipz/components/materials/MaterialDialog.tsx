@@ -203,7 +203,7 @@ export function MaterialDialog({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div className="space-y-1.5">
             <label htmlFor="material-type" className="font-semibold text-foreground flex items-center gap-1.5">
-              <Package className="size-3.5 text-emerald-600" />
+              <Package className="size-3.5 text-success" />
               <span>Typ / Nośnik Materiału <span className="text-destructive">*</span></span>
             </label>
             <Select
@@ -255,7 +255,7 @@ export function MaterialDialog({
         {/* Grupa Docelowa */}
         <div className="space-y-1.5">
           <label htmlFor="material-audience" className="font-semibold text-foreground flex items-center gap-1.5">
-            <Users className="size-3.5 text-indigo-600" />
+            <Users className="size-3.5 text-primary" />
             <span>Grupa Docelowa (Odbiorcy)</span>
           </label>
           <Input

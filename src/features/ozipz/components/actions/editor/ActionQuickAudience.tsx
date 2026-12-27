@@ -147,7 +147,7 @@ function AudienceItemRow({ state: s, group, item, index, recipientGroups, showAg
           onClick={() => s.handleDeleteItemFromGroup(group.id, item.id)}><Trash2 className="size-3.5" /></Button>
         : <span aria-hidden />}
     </div>
-    {outsideDictionary && <p role="status" className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-amber-700 dark:text-amber-300">
+    {outsideDictionary && <p role="status" className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-warning">
       <AlertTriangle className="size-3.5 shrink-0" aria-hidden />
       <span>„{outsideDictionary}” – wartość spoza słownika{s.audienceUntouched ? " (zapis archiwalny, zostanie zachowany, dopóki nie zmienisz odbiorców)" : ""}.</span>
       {canCreate && <Button type="button" variant="link" size="sm" className="h-auto p-0 text-xs" onClick={() => onCreate(outsideDictionary)}>

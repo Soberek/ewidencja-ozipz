@@ -1,5 +1,5 @@
-import { Badge } from "@/components/ui/badge";
 import { CheckCircle2, Clock } from "lucide-react";
+import { cn } from "@/lib/utils";
 import type { getActionEzdState } from "../actionEzdStatus";
 import { ACTION_TYPE_CODE_TO_LABEL } from "../editor/editorUtils";
 
@@ -60,65 +60,36 @@ export const ACTION_TYPE_COLOR_CONFIG: Record<string, string> = {
     "bg-emerald-200 text-emerald-950 border-emerald-400 dark:bg-emerald-900/80 dark:text-emerald-100 dark:border-emerald-600",
 };
 
-export function EzdBadge({ state }: { state: ReturnType<typeof getActionEzdState> }) {
-  if (state === "publication") {
-    return (
-      <Badge
-        variant="outline"
-        className="bg-sky-50 text-sky-800 border-sky-200 text-[10px] font-semibold flex items-center gap-1 w-fit py-0 px-1.5 h-4.5 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800"
-      >
-        Publikacja media
-      </Badge>
-    );
-  }
-  if (state === "not_applicable") {
-    return (
-      <Badge
-        variant="outline"
-        className="bg-muted/40 text-muted-foreground border-border text-[10px] font-semibold w-fit py-0 px-1.5 h-4.5"
-      >
-        nie dotyczy
-      </Badge>
-    );
-  }
-  if (state === "registered") {
-    return (
-      <Badge
-        variant="outline"
-        className="bg-emerald-50 text-emerald-800 border-emerald-200 text-[10px] font-semibold flex items-center gap-1 w-fit py-0 px-1.5 h-4.5 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800"
-      >
-        <CheckCircle2 className="size-2.5 text-emerald-600" />
-        w EZD
-      </Badge>
-    );
-  }
+/** Stan w EZD jako tekst z ikoną; kolor tylko tam, gdzie coś znaczy („do EZD” = jest co zrobić). */
+export function EzdStatus({ state }: { state: ReturnType<typeof getActionEzdState> }) {
+  if (state === "publication") return <span>Publikacja media</span>;
+  if (state === "not_applicable") return <span>nie dotyczy</span>;
+  const isRegistered = state === "registered";
+  const Icon = isRegistered ? CheckCircle2 : Clock;
   return (
-    <Badge
-      variant="outline"
-      className="bg-amber-50 text-amber-800 border-amber-200 text-[10px] font-semibold flex items-center gap-1 w-fit py-0 px-1.5 h-4.5 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800"
-    >
-      <Clock className="size-2.5 text-amber-600" />
-      do EZD
-    </Badge>
+    <span className={cn("inline-flex items-center gap-1 font-medium", isRegistered ? "text-success" : "text-warning")}>
+      <Icon className="size-3 shrink-0" />
+      <span>{isRegistered ? "w EZD" : "do EZD"}</span>
+    </span>
   );
 }
 
 export const ACTION_STATUS_CONFIG: Record<string, { label: string; className: string }> = {
   odroczone: {
     label: "Odroczone",
-    className: "bg-amber-50 text-amber-700 border-amber-300 dark:bg-amber-950/50 dark:text-amber-300 dark:border-amber-800",
+    className: "bg-warning/10 text-warning border-transparent",
   },
   odwolane: {
     label: "Odwołane",
-    className: "bg-red-50 text-red-700 border-red-300 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800",
+    className: "bg-destructive/10 text-destructive border-transparent",
   },
   cancelled: {
     label: "Odwołane",
-    className: "bg-red-50 text-red-700 border-red-300 dark:bg-red-950/50 dark:text-red-300 dark:border-red-800",
+    className: "bg-destructive/10 text-destructive border-transparent",
   },
 };
 
-// Nasycone kolory z białym tekstem do zwartego rejestru działań.
+// Nasycone kolory kropek przy formach działań w rejestrze.
 export function getActionTypeSolidColor(actionType?: string | null): string {
   const colors = ["#1d4ed8", "#92400e", "#4338ca", "#047857", "#6d28d9", "#be185d", "#0f766e", "#7e22ce", "#0e7490", "#c2410c", "#be123c", "#3f6212", "#0369a1", "#a21caf", "#b91c1c", "#334155", "#1e40af", "#065f46"];
   const entries = Object.entries(ACTION_TYPE_CODE_TO_LABEL);

@@ -69,6 +69,8 @@ const enterExitAnimations = plugin(({ addBase, addUtilities, matchUtilities, the
   );
 });
 
+const SANS = ['"Segoe UI Variable Text"', '"Segoe UI"', "system-ui", "-apple-system", "sans-serif"];
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: ["class"],
@@ -127,22 +129,35 @@ export default {
       },
       borderRadius: {
         none: "0px",
-        // Jedno źródło zaokrągleń: --radius w index.css. sm – elementy wewnątrz pól, md – pola i przyciski, lg – karty i okna.
-        xs: "calc(var(--radius) - 3px)",
+        // Jedno źródło zaokrągleń: --radius w index.css. sm – elementy wewnątrz pól, md – pola i przyciski, lg – karty, 2xl – okna.
+        xs: "calc(var(--radius) - 4px)",
         sm: "calc(var(--radius) - 2px)",
         DEFAULT: "var(--radius)",
         md: "var(--radius)",
-        lg: "calc(var(--radius) + 2px)",
-        xl: "calc(var(--radius) + 2px)",
-        "2xl": "calc(var(--radius) + 4px)",
-        "3xl": "calc(var(--radius) + 4px)",
+        lg: "calc(var(--radius) + 4px)",
+        xl: "calc(var(--radius) + 6px)",
+        "2xl": "calc(var(--radius) + 8px)",
+        "3xl": "calc(var(--radius) + 8px)",
         full: "9999px",
       },
       boxShadow: {
-        xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+        // Miękkie, warstwowe cienie: xs – karty i przyciski, md/lg – listy rozwijane, xl – okna.
+        xs: "0 1px 2px 0 rgb(18 18 28 / 0.05)",
+        sm: "0 1px 2px 0 rgb(18 18 28 / 0.05), 0 2px 6px -1px rgb(18 18 28 / 0.06)",
+        md: "0 2px 4px -1px rgb(18 18 28 / 0.05), 0 6px 16px -4px rgb(18 18 28 / 0.1)",
+        lg: "0 2px 6px -1px rgb(18 18 28 / 0.06), 0 12px 28px -6px rgb(18 18 28 / 0.16)",
+        xl: "0 4px 10px -2px rgb(18 18 28 / 0.08), 0 24px 56px -12px rgb(18 18 28 / 0.28)",
+      },
+      // Spokojniejsza typografia: „bold” w całej aplikacji to 600, najmocniejsze nagłówki 700.
+      fontWeight: {
+        bold: "600",
+        extrabold: "700",
+        black: "700",
       },
       fontFamily: {
-        sans: ['"Segoe UI Variable Text"', '"Segoe UI"', "system-ui", "-apple-system", "sans-serif"],
+        sans: SANS,
+        // Liczby, daty i znaki spraw: krój interfejsu z cyframi równej szerokości zamiast czcionki maszynowej.
+        mono: [SANS.join(", "), { fontFeatureSettings: '"tnum"' }],
       },
       backdropBlur: {
         xs: "2px",

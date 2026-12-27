@@ -164,7 +164,7 @@ export function ParticipationCoordinatorFields({
             </a>
           )}
           {!hasPhone(selected) && !hasEmail(selected) && (
-            <span className="inline-flex items-center gap-1 text-amber-700 dark:text-amber-400">
+            <span className="inline-flex items-center gap-1 text-warning">
               <AlertTriangle className="size-3" />
               Brak telefonu i e-maila – uzupełnij w Spisie Kontaktów
             </span>
@@ -193,7 +193,7 @@ export function ParticipationCoordinatorFields({
       )}
 
       {!draft && unlinkedName && (
-        <div role="status" className="space-y-1.5 rounded-md border border-amber-500/30 bg-amber-500/5 p-2 text-[11px] text-amber-800 dark:text-amber-300">
+        <div role="status" className="space-y-1.5 rounded-md border border-warning/30 bg-warning/5 p-2 text-[11px] text-warning">
           <p className="flex items-start gap-1.5">
             <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
             <span>

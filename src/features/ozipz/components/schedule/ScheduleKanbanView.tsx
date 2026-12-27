@@ -44,20 +44,16 @@ export function ScheduleKanbanView({
       <Card
         key={event.id}
         onClick={() => onOpenEdit(event)}
-        className="p-3 bg-background border shadow-none hover:border-primary/50 hover:shadow-xs cursor-pointer transition-colors space-y-2 text-xs"
+        className="p-3 hover:border-input hover:shadow-md cursor-pointer transition-[border-color,box-shadow] space-y-2 text-xs"
       >
         {/* Etykieta Programu Profilaktycznego */}
         {topicLabel && (
           <div className="flex items-center gap-1.5 flex-wrap">
             <Badge
-              variant={isProgrammatic ? "default" : "secondary"}
-              className={`text-[10px] font-semibold gap-1 ${
-                isProgrammatic
-                  ? "bg-primary/90 hover:bg-primary text-primary-foreground shadow-2xs"
-                  : ""
-              }`}
+              variant={isProgrammatic ? "primary-soft" : "secondary"}
+              className="text-[10px] font-semibold gap-1"
             >
-              {isProgrammatic && <ShieldCheck className="size-2.5 text-primary-foreground" />}
+              {isProgrammatic && <ShieldCheck className="size-2.5 text-primary" />}
               <span className="truncate max-w-[180px]">{topicLabel}</span>
             </Badge>
           </div>
@@ -136,10 +132,10 @@ export function ScheduleKanbanView({
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {/* Kolumna 1: Zaplanowane */}
-      <div className="space-y-3 bg-muted/30 p-3 rounded-md border">
-        <div className="flex items-center justify-between font-bold text-xs text-sky-800 dark:text-sky-300">
+      <div className="space-y-3 bg-secondary/60 p-3 rounded-xl">
+        <div className="flex items-center justify-between font-bold text-xs text-info">
           <span className="flex items-center gap-1.5">
-            <Clock className="size-4 text-sky-600" /> Do Realizacji
+            <Clock className="size-4 text-info" /> Do Realizacji
           </span>
           <Badge variant="secondary" className="font-mono text-xs">
             {plannedEvents.length}
@@ -157,12 +153,12 @@ export function ScheduleKanbanView({
       </div>
 
       {/* Kolumna 2: Zrealizowane */}
-      <div className="space-y-3 bg-muted/30 p-3 rounded-md border">
-        <div className="flex items-center justify-between font-bold text-xs text-emerald-800 dark:text-emerald-300">
+      <div className="space-y-3 bg-secondary/60 p-3 rounded-xl">
+        <div className="flex items-center justify-between font-bold text-xs text-success">
           <span className="flex items-center gap-1.5">
-            <CheckCircle2 className="size-4 text-emerald-600" /> Zrealizowane
+            <CheckCircle2 className="size-4 text-success" /> Zrealizowane
           </span>
-          <Badge variant="secondary" className="font-mono text-xs bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300">
+          <Badge variant="secondary" className="font-mono text-xs bg-success/10 text-success">
             {doneEvents.length}
           </Badge>
         </div>
@@ -178,12 +174,12 @@ export function ScheduleKanbanView({
       </div>
 
       {/* Kolumna 3: Odroczone */}
-      <div className="space-y-3 bg-muted/30 p-3 rounded-md border">
-        <div className="flex items-center justify-between font-bold text-xs text-amber-800 dark:text-amber-300">
+      <div className="space-y-3 bg-secondary/60 p-3 rounded-xl">
+        <div className="flex items-center justify-between font-bold text-xs text-warning">
           <span className="flex items-center gap-1.5">
-            <AlertTriangle className="size-4 text-amber-600" /> Odroczone / Odwołane
+            <AlertTriangle className="size-4 text-warning" /> Odroczone / Odwołane
           </span>
-          <Badge variant="secondary" className="font-mono text-xs bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300">
+          <Badge variant="secondary" className="font-mono text-xs bg-warning/10 text-warning">
             {postponedEvents.length}
           </Badge>
         </div>

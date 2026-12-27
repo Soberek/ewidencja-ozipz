@@ -32,7 +32,7 @@ function NavButton({ catKey, label, count, isActive, onSelect, icon }: NavButton
       className={cn(
         "group relative flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         isActive
-          ? "bg-primary/10 font-semibold text-primary before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-r-full before:bg-primary"
+          ? "bg-secondary font-semibold text-foreground"
           : "text-foreground hover:bg-muted"
       )}
     >
@@ -42,7 +42,7 @@ function NavButton({ catKey, label, count, isActive, onSelect, icon }: NavButton
         className={cn(
           "min-w-[1.75rem] rounded-sm px-1 py-px text-center font-mono text-[10px] tabular-nums",
           isActive
-            ? "bg-primary/15 text-primary"
+            ? "bg-card text-foreground"
             : "bg-muted text-muted-foreground"
         )}
       >

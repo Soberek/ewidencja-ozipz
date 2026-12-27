@@ -145,7 +145,7 @@ export function RozdzielnikBlankietDialog({
                   await onMarkDelivered(distribution.id);
                   onOpenChange(false);
                 }}
-                className="gap-1.5 text-emerald-700 border-emerald-300 bg-emerald-50 hover:bg-emerald-100"
+                className="gap-1.5 text-success border-success/25 bg-success/10 hover:bg-success/20"
               >
                 <CheckCircle2 className="size-4" />
                 Potwierdź wydanie

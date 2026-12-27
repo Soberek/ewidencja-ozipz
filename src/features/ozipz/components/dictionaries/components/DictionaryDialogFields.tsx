@@ -7,13 +7,13 @@ import type { OzipzDictionaryItem } from "../../../types/ozipz.types";
 /** Domyślny kod pocztowy gminy (słownik gmin). */
 export function DictionaryPostalCodeField({ field }: { field: UseFormRegisterReturn }) {
   return (
-      <div className="space-y-1.5 p-3 bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-800/40 rounded-md">
+      <div className="space-y-1.5 p-3 bg-info/5 border border-info/25 rounded-md">
         <label className="text-xs font-semibold text-foreground flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-blue-950 dark:text-blue-200">
-            <MapPin className="size-3.5 text-blue-600" />
+          <span className="flex items-center gap-1.5 text-info">
+            <MapPin className="size-3.5 text-info" />
             <span>Domyślny Kod Pocztowy Gminy</span>
           </span>
-          <span className="text-[10.5px] font-mono text-blue-600 dark:text-blue-400 font-semibold">
+          <span className="text-[10.5px] font-mono text-info font-semibold">
             Format: 74-XXX
           </span>
         </label>
@@ -23,7 +23,7 @@ export function DictionaryPostalCodeField({ field }: { field: UseFormRegisterRet
           {...field}
           className="h-8 text-xs font-mono font-semibold bg-background"
         />
-        <p className="text-[10.5px] text-blue-800/90 dark:text-blue-300/80 leading-tight">
+        <p className="text-[10.5px] text-info leading-tight">
           Kod pocztowy przypisany do tej gminy będzie automatycznie podpowiadany i uzupełniany przy wprowadzaniu
           placówek oświatowych.
         </p>

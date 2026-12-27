@@ -55,13 +55,11 @@ export function AppHeader({ isLoading }: AppHeaderProps) {
   const PageIcon = currentPage?.item.icon;
 
   return (
-    <header className="z-10 flex h-11 shrink-0 items-center justify-between gap-3 border-b border-border bg-card/80 px-3 backdrop-blur-md select-none md:px-4">
+    <header className="z-10 flex h-14 shrink-0 items-center justify-between gap-3 bg-background px-3 select-none md:px-5">
       <div className="flex min-w-0 items-center gap-2">
         {currentPage && PageIcon ? (
           <>
-            <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
-              <PageIcon className="size-3.5" />
-            </div>
+            <PageIcon className="size-4 shrink-0 text-primary" aria-hidden="true" />
             <nav aria-label="Ścieżka nawigacji" className="flex min-w-0 items-center gap-1.5 text-xs">
               <span className="hidden shrink-0 text-muted-foreground md:inline">{currentPage.group}</span>
               <ChevronRight className="hidden size-3 shrink-0 text-muted-foreground/60 md:inline" aria-hidden="true" />
@@ -90,7 +88,7 @@ export function AppHeader({ isLoading }: AppHeaderProps) {
         <HeaderQuickTools />
 
         {/* Skalowanie interfejsu */}
-        <div className="flex items-center gap-0.5 rounded-md border border-border bg-muted/60 p-0.5">
+        <div className="flex items-center gap-0.5 rounded-md bg-secondary p-0.5">
           <Button
             size="icon"
             variant="ghost"

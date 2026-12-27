@@ -14,15 +14,15 @@ const selectClass =
 
 export function JrwaClassificationFields({ kindField, gisCategoryField, kindError }: JrwaClassificationFieldsProps) {
   return (
-    <div className="space-y-3 p-3 bg-teal-50/60 dark:bg-teal-950/20 border border-teal-200/70 dark:border-teal-800/40 rounded-md">
+    <div className="space-y-3 p-3 bg-muted/50 border border-border rounded-md">
       {/* Rodzaj interwencji JRWA: PROGRAMOWE / NIEPROGRAMOWE (SSOT dla aplikacji) */}
       <div className="space-y-1.5">
         <label className="text-xs font-semibold text-foreground flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-teal-950 dark:text-teal-200">
-            <Bookmark className="size-3.5 text-teal-600" />
+          <span className="flex items-center gap-1.5 text-foreground">
+            <Bookmark className="size-3.5 text-primary" />
             <span>Klasyfikacja Interwencji JRWA <span className="text-destructive">*</span></span>
           </span>
-          <span className="text-[10.5px] font-mono text-teal-600 dark:text-teal-400 font-semibold">
+          <span className="text-[10.5px] font-mono text-muted-foreground font-semibold">
             Miernik Budżetowy
           </span>
         </label>
@@ -32,7 +32,7 @@ export function JrwaClassificationFields({ kindField, gisCategoryField, kindErro
           <option value="NIEPROGRAMOWE">NIEPROGRAMOWE (Akcja własna / interwencja doraźna / dzień zdrowia)</option>
         </select>
         {kindError && <p className="text-[10px] text-destructive font-semibold">{kindError}</p>}
-        <p className="text-[10.5px] text-teal-800/90 dark:text-teal-300/80 leading-tight">
+        <p className="text-[10.5px] text-muted-foreground leading-tight">
           Główne źródło prawdy (SSOT) dla całej aplikacji: decyduje czy działania z tym symbolem JRWA są zaliczane jako programowe czy nieprogramowe w mierniku budżetowym i raportach.
         </p>
       </div>
@@ -40,11 +40,11 @@ export function JrwaClassificationFields({ kindField, gisCategoryField, kindErro
       {/* Obszar kwartalnego sprawozdania GIS */}
       <div className="space-y-1.5">
         <label className="text-xs font-semibold text-foreground flex items-center justify-between">
-          <span className="flex items-center gap-1.5 text-teal-950 dark:text-teal-200">
-            <ClipboardList className="size-3.5 text-teal-600" />
+          <span className="flex items-center gap-1.5 text-foreground">
+            <ClipboardList className="size-3.5 text-primary" />
             <span>Obszar Sprawozdania GIS</span>
           </span>
-          <span className="text-[10.5px] font-mono text-teal-600 dark:text-teal-400 font-semibold">
+          <span className="text-[10.5px] font-mono text-muted-foreground font-semibold">
             Sprawozdanie kwartalne
           </span>
         </label>
@@ -56,7 +56,7 @@ export function JrwaClassificationFields({ kindField, gisCategoryField, kindErro
             </option>
           ))}
         </select>
-        <p className="text-[10.5px] text-teal-800/90 dark:text-teal-300/80 leading-tight">
+        <p className="text-[10.5px] text-muted-foreground leading-tight">
           Decyduje, w którym obszarze (Profilaktyka uzależnień, Szczepienia, Zapobieganie otyłości, STI, Inne) liczone są działania z tym symbolem w sprawozdaniu GIS (art. 6). Symbole spoza sprawozdania (np. 0442) oznacz jako „Nie wchodzi do sprawozdania GIS”.
         </p>
       </div>

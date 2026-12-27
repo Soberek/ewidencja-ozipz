@@ -201,7 +201,7 @@ export function ScanDialog({
       {/* Plik dokumentu */}
       <div className="p-3 bg-muted/20 border border-border/70 rounded-md space-y-2">
         <label htmlFor="scan-file" className="font-bold text-foreground flex items-center gap-1.5">
-          <Upload className="size-3.5 text-rose-600" />
+          <Upload className="size-3.5 text-destructive" />
           <span>Wybierz plik ze skanem (PDF / PNG / JPG)</span>
         </label>
         <Input
@@ -302,7 +302,7 @@ export function ScanDialog({
 
         <div className="space-y-1">
           <label htmlFor="scan-program" className="font-semibold text-muted-foreground flex items-center gap-1 text-xs">
-            <Award className="size-3 text-amber-600" /> Program Profilaktyczny
+            <Award className="size-3 text-warning" /> Program Profilaktyczny
           </label>
           <SearchableSelect
             id="scan-program"

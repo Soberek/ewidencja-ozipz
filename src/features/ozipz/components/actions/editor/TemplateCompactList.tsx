@@ -65,7 +65,7 @@ export function TemplateCompactList({ rows, activeId, onApply, onTogglePin, onEd
     items[Math.min(items.length - 1, Math.max(0, index + (event.key === "ArrowDown" ? 1 : -1)))]?.focus();
   };
 
-  return <div className="overflow-hidden rounded-md border border-border bg-background text-xs">
+  return <div className="overflow-hidden rounded-md border border-border bg-card text-xs">
     <div className="flex items-center border-b border-border bg-muted/60 pl-2 pr-1 text-[11px] font-medium text-muted-foreground">
       <div className={cn(GRID, "min-w-0 flex-1")}>
         {COLUMNS.map((col) => {

@@ -192,7 +192,7 @@ export function StaffDialog({
         {/* Specjalizacja */}
         <div className="space-y-1">
           <label htmlFor="staff-specialization" className="font-semibold text-foreground flex items-center gap-1">
-            <Award className="size-3.5 text-amber-600" /> Główny Obszar / Specjalizacja
+            <Award className="size-3.5 text-warning" /> Główny Obszar / Specjalizacja
           </label>
           <Input
             id="staff-specialization"
@@ -208,7 +208,7 @@ export function StaffDialog({
           <input
             type="checkbox"
             {...register("active")}
-            className="rounded border-input text-emerald-600 size-4"
+            className="rounded border-input text-success size-4"
           />
           <span>Pracownik aktywny zawodowo (dostępny na listach referentów w rejestrach)</span>
         </label>

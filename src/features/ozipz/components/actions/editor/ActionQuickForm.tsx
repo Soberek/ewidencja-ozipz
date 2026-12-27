@@ -29,7 +29,7 @@ function DraftBanner({ draft, onRestore, onDismiss }: { draft: ActionDraft; onRe
   const savedAt = new Date(draft.savedAt);
   const when = Number.isNaN(savedAt.getTime()) ? "" : savedAt.toLocaleString("pl-PL", { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" });
   const title = draft.values.title?.trim();
-  return <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-amber-500/40 bg-amber-500/10 p-3 text-sm">
+  return <div role="status" className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-warning/40 bg-warning/10 p-3 text-sm">
     <p>Masz niezapisane działanie{title ? <> „<strong>{title}</strong>”</> : null}{when ? ` z ${when}` : ""}. Przywrócić wpisane dane?</p>
     <div className="flex gap-2">
       <Button type="button" size="sm" onClick={onRestore}>Przywróć szkic</Button>
@@ -117,7 +117,7 @@ export function ActionQuickForm({ state: s, data }: {
           {reportKind && <p className="mt-1 flex items-center gap-1.5 text-xs text-muted-foreground" data-testid="program-kind-hint">
             W sprawozdaniach: <ProgramKindBadge kind={reportKind} />
           </p>}
-          {selectedProgram && !reportKind && <p className="mt-1 text-xs text-amber-700 dark:text-amber-400" data-testid="program-kind-hint">
+          {selectedProgram && !reportKind && <p className="mt-1 text-xs text-warning" data-testid="program-kind-hint">
             Program nie ma symbolu JRWA z rodzajem w słowniku – w sprawozdaniach liczy się jako nieprogramowe.
           </p>}
         </div>
@@ -160,7 +160,7 @@ export function ActionQuickForm({ state: s, data }: {
               const f = facilities.find((item) => item.id === option.value);
               if (f) selectFacility(f);
             }} placeholder="Wyszukaj lub wpisz miejsce" />
-            {facilityHint && <p className={`mt-1 text-xs ${s.facilityId ? "text-muted-foreground" : "text-amber-700 dark:text-amber-300"}`}>{facilityHint}</p>}
+            {facilityHint && <p className={`mt-1 text-xs ${s.facilityId ? "text-muted-foreground" : "text-warning"}`}>{facilityHint}</p>}
             {data.onAddFacility && <ActionQuickFacilityAdd name={s.facilityId ? "" : s.facilityName} municipality={s.municipality}
               facilities={facilities} municipalities={data.municipalities ?? []} dictionaryItems={dictionaries} onAddFacility={data.onAddFacility}
               onCreated={selectFacility} />}</>)}

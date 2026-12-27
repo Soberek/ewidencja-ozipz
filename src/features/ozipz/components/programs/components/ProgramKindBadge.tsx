@@ -5,9 +5,9 @@ export type ProgramKind = "PROGRAMOWE" | "NIEPROGRAMOWE";
 
 const KIND_BADGE: Record<ProgramKind, string> = {
   PROGRAMOWE:
-    "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
+    "bg-success/10 text-success border-transparent",
   NIEPROGRAMOWE:
-    "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800",
+    "bg-purple-500/10 text-purple-700 border-transparent dark:text-purple-300",
 };
 
 interface ProgramKindBadgeProps {

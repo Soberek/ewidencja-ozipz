@@ -289,7 +289,7 @@ export function DictionaryDialog({
         {/* Typ / Kategoria słownika */}
         <div className="space-y-1.5">
           <label className="font-bold text-foreground flex items-center gap-1.5 text-xs">
-            <BookOpen className="size-3.5 text-indigo-600" />
+            <BookOpen className="size-3.5 text-primary" />
             <span>
               Kategoria Słownika <span className="text-destructive">*</span>
             </span>
@@ -363,7 +363,7 @@ export function DictionaryDialog({
           )}
           {errors.label && <p className="text-[10px] text-destructive font-semibold">{errors.label.message}</p>}
           {duplicateLabel && (
-            <p className="text-[10.5px] text-amber-700 dark:text-amber-400 font-medium">
+            <p className="text-[10.5px] text-warning font-medium">
               W tej kategorii istnieje już pozycja o tej nazwie (kod: {duplicateLabel.code}).
             </p>
           )}
@@ -397,7 +397,7 @@ export function DictionaryDialog({
         />
 
         {renamedWhileUsed && (
-          <div className="flex gap-2 rounded-md border border-amber-300 bg-amber-50 p-2.5 text-[11px] text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+          <div className="flex gap-2 rounded-md border border-warning/25 bg-warning/10 p-2.5 text-[11px] text-warning">
             <AlertTriangle className="size-4 shrink-0" />
             <span>
               Pozycja jest używana w {editingUsage?.total} rekordach, które przechowują dotychczasową wartość (

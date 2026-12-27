@@ -78,7 +78,7 @@ export function ScheduleStatusNotesFields({
       </div>
 
       {isPostponed && (
-        <div className="rounded border border-amber-500/30 bg-amber-500/10 p-3">
+        <div className="rounded border border-warning/30 bg-warning/10 p-3">
           <Select
             id="schedule-annotation-reason"
             label="Powód odroczenia lub odwołania"

@@ -54,7 +54,7 @@ export function JrwaGeneralFieldsCard({
       {/* Tytuł sprawy */}
       <div className="space-y-1">
         <label className="text-xs font-semibold text-foreground">
-          Tytuł / Przedmiot Sprawy: <span className="text-red-500">*</span>
+          Tytuł / Przedmiot Sprawy: <span className="text-destructive">*</span>
         </label>
         <Input
           value={title}
@@ -130,7 +130,7 @@ export function JrwaGeneralFieldsCard({
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
         <div className="space-y-1">
           <label className="font-medium text-foreground flex items-center gap-1">
-            <Sparkles className="size-3.5 text-purple-600" />
+            <Sparkles className="size-3.5 text-primary" />
             <span>Powiązany Program (opcjonalnie):</span>
           </label>
           <SearchableSelect

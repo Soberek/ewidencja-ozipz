@@ -140,8 +140,8 @@ export function MonthlyTargetsComplianceTab({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-start gap-2 px-3 py-2 bg-purple-50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-900/40 rounded-md text-xs text-purple-900 dark:text-purple-300">
-        <FileCheck2 className="size-4 text-purple-600 shrink-0 mt-0.5" />
+      <div className="flex items-start gap-2 px-3 py-2 bg-info/10 border border-info/25 rounded-md text-xs text-foreground">
+        <FileCheck2 className="size-4 text-info shrink-0 mt-0.5" />
         <span>
           <strong>Zgodność ze sprawozdaniami:</strong> wpisz liczby z miesięcznych sprawozdań wysłanych do kierownictwa.
           Aplikacja porównuje je z wykonaniem zapisanym w ewidencji (tylko działania wykonane) – miesięcznie i narastająco.
@@ -161,7 +161,7 @@ export function MonthlyTargetsComplianceTab({
           >
             {isSaving ? <Loader2 className="size-3.5 animate-spin" /> : <Save className="size-3.5" />}
             <span>{isSaving ? "Zapisywanie..." : "Zapisz"}</span>
-            {isDirty && !isSaving && <span className="text-[10px] bg-red-500 rounded-full h-2 w-2" />}
+            {isDirty && !isSaving && <span className="text-[10px] bg-destructive rounded-full h-2 w-2" />}
           </Button>
 
           <Button

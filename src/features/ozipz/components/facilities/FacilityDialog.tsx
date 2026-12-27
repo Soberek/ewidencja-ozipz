@@ -218,7 +218,7 @@ export function FacilityDialog({
           />
           {errors.name && <p className="text-[10px] font-semibold text-destructive">{errors.name.message}</p>}
           {duplicate && (
-            <p className="flex items-center gap-1 text-[11px] text-amber-700 dark:text-amber-400">
+            <p className="flex items-center gap-1 text-[11px] text-warning">
               <AlertTriangle className="size-3" />
               W bazie jest już placówka o tej nazwie ({duplicate.city}). Upewnij się, że to nie duplikat.
             </p>

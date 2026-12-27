@@ -4,6 +4,7 @@ import "./actions-table.css";
 import { DataTable, type ColumnDef, type TableDensity } from "@/components/ui/data-table";
 import { EmptyState } from "@/components/ui/empty-state";
 import { Activity, RotateCcw } from "lucide-react";
+import { ACTION_DATA_COLUMNS } from "./ActionsTableColumns";
 import type { OzipzAction } from "../../../types/ozipz.types";
 import { INSTITUTION_FILE_PREFIX } from "../../../constants";
 import { cn } from "@/lib/utils";
@@ -11,11 +12,9 @@ import { cn } from "@/lib/utils";
 // Stała referencja (stan zaznaczenia przychodzi z DataTable), żeby wiersze mogły pomijać zbędne rendery.
 const actionRowClassName = (row: OzipzAction, _isExpanded: boolean, isSelected: boolean) =>
   cn(
-    isSelected
-      ? "bg-primary/10 hover:bg-primary/15 font-medium border-l-2 border-l-primary cursor-pointer transition-colors"
-      : "hover:bg-muted/40 cursor-pointer transition-colors",
+    isSelected && "is-selected bg-primary/5 hover:bg-primary/5 [&>td:first-child]:shadow-[inset_3px_0_0_hsl(var(--primary))]",
     // Dystrybucja zapisana razem z innym działaniem: pasek z lewej, żeby było widać, że to „dodatek” do tamtego wiersza.
-    row.linkedActionId && "[&>td:first-child]:shadow-[inset_3px_0_0_#b45309]"
+    row.linkedActionId && !isSelected && "[&>td:first-child]:shadow-[inset_3px_0_0_hsl(var(--warning))]"
   );
 
 export interface ActionsTableViewProps {
@@ -78,9 +77,9 @@ export function ActionsTableView({
   return (
     <div className="actions-register" style={{ "--actions-font-size": `${fontSize}px` } as CSSProperties}>
     <DataTable
-      className="[&_th]:border-r [&_th]:border-border [&_td]:border-r [&_td]:border-border/70 [&_td]:align-middle [&_tbody_tr:nth-child(even)]:bg-blue-50/60 dark:[&_tbody_tr:nth-child(even)]:bg-slate-900/40"
       data={filteredActions}
       columns={columns}
+      dataColumns={ACTION_DATA_COLUMNS}
       density={density}
       entityLabel="działań"
       defaultSortField="date"
@@ -94,12 +93,10 @@ export function ActionsTableView({
       rowClassName={actionRowClassName}
       onRowClick={onOpenEdit}
       headerRightActions={
-        <div className="flex items-center gap-1 text-[11px] text-muted-foreground" title="Czcionka tabeli">
-          <label htmlFor="actions-table-font-size" className="sr-only">Czcionka tabeli</label>
-          <Button variant="outline" size="sm" className="h-6 px-1.5 text-[11px]" aria-label="Zmniejsz czcionkę tabeli" disabled={fontSize <= 9} onClick={() => changeFontSize(fontSize - 1)}>A−</Button>
-          <input id="actions-table-font-size" type="range" min={9} max={18} step={1} value={fontSize} onChange={(event) => changeFontSize(Number(event.target.value))} className="w-16 accent-primary" />
-          <output htmlFor="actions-table-font-size" className="w-8 tabular-nums">{fontSize} px</output>
-          <Button variant="outline" size="sm" className="h-6 px-1.5 text-[11px]" aria-label="Zwiększ czcionkę tabeli" disabled={fontSize >= 18} onClick={() => changeFontSize(fontSize + 1)}>A+</Button>
+        <div role="group" aria-label="Wielkość tekstu w tabeli" className="flex h-6 items-center rounded-md bg-secondary text-[11px]">
+          <Button variant="ghost" size="sm" className="h-6 px-1.5 text-[11px]" aria-label="Zmniejsz czcionkę tabeli" title="Mniejszy tekst w tabeli" disabled={fontSize <= 9} onClick={() => changeFontSize(fontSize - 1)}>A−</Button>
+          <output aria-label="Czcionka tabeli" className="min-w-8 text-center tabular-nums text-muted-foreground">{fontSize} px</output>
+          <Button variant="ghost" size="sm" className="h-6 px-1.5 text-[11px]" aria-label="Zwiększ czcionkę tabeli" title="Większy tekst w tabeli" disabled={fontSize >= 18} onClick={() => changeFontSize(fontSize + 1)}>A+</Button>
           {fontSize !== 12 && (
             <Button variant="ghost" size="sm" className="h-6 px-1.5" aria-label="Przywróć 12 px" title="Przywróć 12 px" onClick={() => changeFontSize(12)}>
               <RotateCcw className="size-3" />

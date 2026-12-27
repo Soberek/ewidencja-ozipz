@@ -49,7 +49,7 @@ export function MunicipalityDetailedTab({
       <Card className="p-4 bg-card border shadow-none space-y-3">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between border-b pb-2.5">
           <div className="flex items-center gap-2">
-            <Building2 className="size-4 text-emerald-600" />
+            <Building2 className="size-4 text-success" />
             <h3 className="font-bold text-sm text-foreground">
               Zbiorcze Zestawienie Gminne (Teren Działania PSSE)
             </h3>
@@ -97,10 +97,10 @@ export function MunicipalityDetailedTab({
                     <td className="py-2.5 px-3 text-right">{r.facilitiesCount}</td>
                     <td className="py-2.5 px-3 text-right font-medium">{r.participationsCount}</td>
                     <td className="py-2.5 px-3 text-right font-medium text-primary">{r.actionsCount}</td>
-                    <td className="py-2.5 px-3 text-right font-bold text-emerald-700 dark:text-emerald-300">
+                    <td className="py-2.5 px-3 text-right font-bold text-success">
                       {r.pupilsCount.toLocaleString("pl-PL")}
                     </td>
-                    <td className="py-2.5 px-3 text-right text-amber-700 dark:text-amber-300 font-medium">
+                    <td className="py-2.5 px-3 text-right text-warning font-medium">
                       {r.materialsDistributed.toLocaleString("pl-PL")} szt.
                     </td>
                     <td className="py-2.5 px-3 text-right font-semibold">

@@ -1,6 +1,5 @@
 import { RegisterFooterCard } from "./components/RegisterFooterCard";
 import { useState, useMemo, useCallback } from "react";
-import { ClipboardList } from "lucide-react";
 import { useOzipzDbStore } from "../../store/useOzipzDbStore";
 import { useModalStore } from "../../store/useModalStore";
 import type { RegisterTabKey, OfficialRegisterKey, OzipzAction, OzipzFacility } from "../../types/ozipz.types";
@@ -203,10 +202,6 @@ export function RegistersSection() {
       {/* 1. Nagłówek modułu */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
         <div>
-          <h2 className="text-lg font-bold text-foreground flex items-center gap-2">
-            <ClipboardList className="size-5 text-primary" />
-            <span>Rejestry Urzędowe OZiPZ (WSSE Szczecin)</span>
-          </h2>
           <p className="text-xs text-muted-foreground">
             Oficjalny Rejestr Informacji (Załącznik nr 3), Rejestr Publikacji oraz Rejestr Wizytacji zasilane automatycznie z działań edukacyjnych.
           </p>

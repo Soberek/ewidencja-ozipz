@@ -22,7 +22,7 @@ function GroupHeader({ icon: Icon, title, note }: { icon: ElementType; title: st
         {title}
       </span>
       {note && (
-        <span className="flex items-center gap-1 rounded-sm border border-amber-200 bg-amber-50 px-2 py-0.5 text-[11px] font-semibold normal-case tracking-normal text-amber-800 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-300">
+        <span className="flex items-center gap-1 rounded-sm border border-warning/25 bg-warning/10 px-2 py-0.5 text-[11px] font-semibold normal-case tracking-normal text-warning">
           <AlertCircle className="size-3 shrink-0" />
           {note}
         </span>

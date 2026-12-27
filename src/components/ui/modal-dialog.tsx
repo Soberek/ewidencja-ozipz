@@ -43,39 +43,32 @@ const SIZE_CLASSES: Record<ModalDialogSize, string> = {
   full: "sm:max-w-[95vw] h-[92vh]",
 };
 
-const ACCENT_CLASSES: Record<NonNullable<ModalDialogProps["headerAccent"]>, { bg: string; iconBg: string; iconText: string }> = {
+const ACCENT_CLASSES: Record<NonNullable<ModalDialogProps["headerAccent"]>, { iconBg: string; iconText: string }> = {
   primary: {
-    bg: "bg-gradient-to-r from-primary/15 via-primary/5 to-transparent",
     iconBg: "bg-primary/10",
     iconText: "text-primary",
   },
   amber: {
-    bg: "bg-gradient-to-r from-amber-500/15 via-amber-500/5 to-transparent",
-    iconBg: "bg-amber-500/10",
-    iconText: "text-amber-600 dark:text-amber-400",
+    iconBg: "bg-warning/10",
+    iconText: "text-warning",
   },
   emerald: {
-    bg: "bg-gradient-to-r from-emerald-500/15 via-emerald-500/5 to-transparent",
-    iconBg: "bg-emerald-500/10",
-    iconText: "text-emerald-600 dark:text-emerald-400",
+    iconBg: "bg-success/10",
+    iconText: "text-success",
   },
   blue: {
-    bg: "bg-gradient-to-r from-blue-500/15 via-blue-500/5 to-transparent",
-    iconBg: "bg-blue-500/10",
-    iconText: "text-blue-600 dark:text-blue-400",
+    iconBg: "bg-info/10",
+    iconText: "text-info",
   },
   purple: {
-    bg: "bg-gradient-to-r from-purple-500/15 via-purple-500/5 to-transparent",
     iconBg: "bg-purple-500/10",
     iconText: "text-purple-600 dark:text-purple-400",
   },
   rose: {
-    bg: "bg-gradient-to-r from-rose-500/15 via-rose-500/5 to-transparent",
-    iconBg: "bg-rose-500/10",
-    iconText: "text-rose-600 dark:text-rose-400",
+    iconBg: "bg-destructive/10",
+    iconText: "text-destructive",
   },
   none: {
-    bg: "bg-muted/10",
     iconBg: "bg-muted",
     iconText: "text-foreground",
   },
@@ -105,12 +98,12 @@ export function ModalDialog({
   const isForm = Boolean(onSubmit);
 
   const dialogHeaderContent = (
-    <div className={cn("px-5 py-4 border-b border-border shrink-0 select-none", accent.bg)}>
+    <div className="px-5 pb-1 pt-5 shrink-0 select-none">
       <DialogHeader>
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             {icon && (
-              <div className={cn("p-2 rounded-md border border-border/50 shrink-0", accent.iconBg, accent.iconText)}>
+              <div className={cn("p-2.5 rounded-lg shrink-0", accent.iconBg, accent.iconText)}>
                 {icon}
               </div>
             )}
@@ -141,7 +134,7 @@ export function ModalDialog({
   ) : null;
 
   const defaultFooter = (
-    <DialogFooter className="p-3 px-5 border-t border-border bg-muted/30 flex items-center justify-end gap-2 shrink-0">
+    <DialogFooter className="p-3 px-5 border-t border-border flex items-center justify-end gap-2 shrink-0">
       <Button
         type="button"
         variant="outline"
@@ -173,7 +166,7 @@ export function ModalDialog({
       <DialogContent
         closeDisabled={isSubmitting}
         className={cn(
-          "p-0 overflow-hidden border border-border shadow-md max-h-[92vh] flex flex-col rounded-lg bg-card",
+          "p-0 overflow-hidden border border-border shadow-xl max-h-[92vh] flex flex-col rounded-2xl bg-card",
           SIZE_CLASSES[size],
           className
         )}

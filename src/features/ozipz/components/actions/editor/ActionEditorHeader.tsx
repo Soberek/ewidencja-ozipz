@@ -1,4 +1,4 @@
-import { Activity, ArrowLeft, Copy, Lock, AlertCircle } from "lucide-react";
+import { ArrowLeft, Copy, Lock, AlertCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { OzipzAction } from "../../../types/ozipz.types";
 import { getMonthKey } from "../../../utils/dateUtils";
@@ -27,7 +27,7 @@ export function ActionEditorHeader({
   return (
     <>
       {/* HEADER Z PRZYCISKIEM POWROTU I PRZYCISKAMI AKCJI */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border/80 pt-1">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="flex items-center gap-3">
           <Button
             type="button"
@@ -39,14 +39,10 @@ export function ActionEditorHeader({
             <ArrowLeft className="size-3.5" /> Wróć do listy
           </Button>
 
-          <h1 className="text-lg font-black tracking-tight text-foreground flex items-center gap-2">
-            <Activity className="size-5 text-primary" />
-            {editingAction?.id
-              ? isReadOnly ? "Podgląd działania" : "Edycja działania"
-              : isDuplicate
-              ? "Nowe działanie (kopia)"
-              : "Nowe działanie"}
-          </h1>
+          {/* Tytuł strony jest w nagłówku aplikacji; tutaj tylko stan, którego nagłówek nie pokazuje. */}
+          {editingAction?.id
+            ? isReadOnly && <h2 className="text-sm font-semibold text-foreground">Podgląd działania</h2>
+            : isDuplicate && <h2 className="text-sm font-semibold text-foreground">Nowe działanie (kopia)</h2>}
         </div>
 
         <div className="flex items-center gap-2">
@@ -70,8 +66,8 @@ export function ActionEditorHeader({
 
       {/* BANER BLOKADY MIESIĄCA W TRYBIE TYLKO DO ODCZYTU */}
       {isReadOnly && (
-        <div className="flex items-center gap-2.5 p-3.5 rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs font-semibold shadow-none">
-          <Lock className="size-4 text-amber-600 shrink-0" />
+        <div className="flex items-center gap-2.5 p-3.5 rounded-md border border-warning/30 bg-warning/10 text-warning text-xs font-semibold shadow-none">
+          <Lock className="size-4 text-warning shrink-0" />
           <span>
             {closedReason || `Miesiąc (${getMonthKey(date)}) jest zamknięty i rozliczony. Zadanie znajduje się w trybie tylko do odczytu (edycja i zapis są zablokowane).`}
           </span>

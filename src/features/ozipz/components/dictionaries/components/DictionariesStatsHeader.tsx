@@ -34,10 +34,10 @@ function Stat({
 }) {
   const toneClass = {
     neutral: "text-muted-foreground",
-    emerald: "text-emerald-700 dark:text-emerald-400",
-    amber: "text-amber-700 dark:text-amber-400",
-    blue: "text-blue-700 dark:text-blue-400",
-    rose: "text-rose-700 dark:text-rose-400",
+    emerald: "text-success",
+    amber: "text-warning",
+    blue: "text-info",
+    rose: "text-destructive",
   }[tone];
 
   const content = (

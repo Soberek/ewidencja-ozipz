@@ -282,7 +282,7 @@ export function DictionariesSection(props: DictionariesSectionProps) {
   return (
     <div className="space-y-4">
       <div className="grid items-start gap-4 lg:grid-cols-[250px_minmax(0,1fr)]">
-        <aside className="rounded-md border border-border bg-card p-2 lg:sticky lg:top-4">
+        <aside className="rounded-lg border border-border bg-card p-2 shadow-xs lg:sticky lg:top-0">
           <DictionariesCategoryTabs
             categories={Object.values(DICTIONARY_CATEGORIES_CONFIG)}
             selectedCategory={selectedCategory}
@@ -328,7 +328,7 @@ export function DictionariesSection(props: DictionariesSectionProps) {
           </div>
 
           {missingValues.length > 0 && (
-            <div className="rounded-md border border-amber-300 bg-amber-50 px-3 py-2 text-[11px] text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+            <div className="rounded-md border border-warning/25 bg-warning/10 px-3 py-2 text-[11px] text-warning">
               <div className="flex items-start gap-1.5">
                 <AlertTriangle className="mt-px size-3.5 shrink-0" />
                 <span>Te wartości są zapisane w rekordach, ale nie ma ich w słowniku – nie da się ich wybrać w formularzu. Kliknij, aby dodać:</span>
@@ -340,7 +340,7 @@ export function DictionariesSection(props: DictionariesSectionProps) {
                     type="button"
                     onClick={() => handleAddMissing(value)}
                     title={modules.join(", ")}
-                    className="inline-flex cursor-pointer items-center gap-1 rounded-sm border border-amber-300 bg-background px-1.5 py-px font-medium text-foreground hover:bg-muted dark:border-amber-800"
+                    className="inline-flex cursor-pointer items-center gap-1 rounded-sm border border-warning/25 bg-background px-1.5 py-px font-medium text-foreground hover:bg-muted"
                   >
                     <Plus className="size-3" />
                     {value} <span className="font-mono text-muted-foreground">{count}</span>
@@ -404,7 +404,7 @@ export function DictionariesSection(props: DictionariesSectionProps) {
                 {getCategoryDef(pendingDelete.dictType).label}”.
               </span>
               {pendingUsage && pendingUsage.total > 0 && (
-                <span className="flex gap-2 rounded-md border border-amber-300 bg-amber-50 p-2 text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+                <span className="flex gap-2 rounded-md border border-warning/25 bg-warning/10 p-2 text-warning">
                   <AlertTriangle className="size-4 shrink-0" />
                   <span className="block">
                     <span className="block font-semibold">Pozycja jest używana w {pendingUsage.total} rekordach:</span>

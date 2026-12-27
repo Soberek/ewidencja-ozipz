@@ -71,7 +71,7 @@ export function ActionsBulkToolbar({
             </span>
             {selectedMaterialsCount !== undefined && selectedMaterialsCount > 0 && (
               <span className="flex items-center gap-1 font-semibold text-foreground ml-1">
-                <Package className="size-3 text-emerald-600" /> {selectedMaterialsCount}
+                <Package className="size-3 text-success" /> {selectedMaterialsCount}
               </span>
             )}
             {selectedDoEzdCount !== undefined && selectedDoEzdCount > 0 && (
@@ -161,7 +161,7 @@ export function ActionsBulkToolbar({
             variant="outline"
             disabled={mutationsDisabled}
             onClick={() => onBulkMarkEzd("w_ezd")}
-            className="h-7 text-xs bg-card gap-1 cursor-pointer text-blue-600 border-blue-500/30 hover:bg-blue-500/10 dark:text-blue-400 font-medium"
+            className="h-7 text-xs bg-card gap-1 cursor-pointer text-info border-info/30 hover:bg-info/10 font-medium"
             title="Oznacz wybrane działania jako zarejestrowane w EZD"
           >
             <FileCheck className="size-3" />

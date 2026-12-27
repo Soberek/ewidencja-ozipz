@@ -60,12 +60,12 @@ export function ActionsMonthManagementModal({
           Rok
           <input type="number" min="2000" max="2100" value={year} onChange={(event) => setYear(event.target.value)} className="w-24 rounded border border-border bg-background px-2 py-1" />
         </label>
-        <div className="rounded-md border border-blue-500/20 bg-blue-500/10 p-3 text-xs text-blue-900 dark:text-blue-200">
+        <div className="rounded-md border border-info/20 bg-info/10 p-3 text-xs text-info">
           <div className="flex items-center gap-2 font-semibold">
-            <AlertTriangle className="size-4 text-blue-600 dark:text-blue-400 shrink-0" />
+            <AlertTriangle className="size-4 text-info shrink-0" />
             <span>Integralność Raportów MZ/GIS</span>
           </div>
-          <p className="mt-1 text-[11px] leading-relaxed text-blue-800 dark:text-blue-300">
+          <p className="mt-1 text-[11px] leading-relaxed text-info">
             Zaleca się zamykanie miesięcy po złożeniu sprawozdania okresowego do Wojewódzkiej Stacji lub GIS.
             Zamknięcie zapamiętuje też symbole JRWA programów, podział programowe/nieprogramowe i obszary GIS, więc późniejsze
             zmiany w słownikach nie zmienią sprawozdań za ten miesiąc. Aby je uwzględnić, otwórz miesiąc i zamknij go ponownie.
@@ -98,7 +98,7 @@ export function ActionsMonthManagementModal({
                     className={`mt-1 text-[10px] py-0 font-medium ${
                       isClosed
                         ? "border-destructive/30 text-destructive bg-destructive/10"
-                        : "border-emerald-500/30 text-emerald-600 bg-emerald-500/10 dark:text-emerald-400"
+                        : "border-success/30 text-success bg-success/10"
                     }`}
                   >
                     {isClosed ? "Zamknięty" : "Otwarty"}

@@ -6,7 +6,7 @@ import { ActionsBulkToolbar } from "./ActionsBulkToolbar";
 import { ActionsMonthManagementModal } from "./ActionsMonthManagementModal";
 import { ActionsAdvancedFiltersPanel } from "./ActionsAdvancedFiltersPanel";
 import { ActionsFilterChips } from "./ActionsFilterChips";
-import { createActionColumns } from "./ActionsTableColumns";
+import { ACTION_DATA_COLUMNS, createActionColumns } from "./ActionsTableColumns";
 import { ActionsTableView } from "./ActionsTableView";
 import type {
   OzipzDictionaryItem,
@@ -241,7 +241,7 @@ describe("Actions List Components", () => {
     expect(onOpenAdd).toHaveBeenCalledOnce();
   });
 
-  it("renders only the action form in the Działanie column", () => {
+  it("renders the action form first and the subject below it", () => {
     const columns = createActionColumns({
       onToggleSelect: vi.fn(),
       onSelectAll: vi.fn(),
@@ -266,9 +266,9 @@ describe("Actions List Components", () => {
 
     const { container } = render((actionCol!.cell as any)({ row: mockAction }));
     expect(screen.getByText("Prelekcja (warsztat)")).toBeDefined();
-    expect(screen.queryByText("Pogadanka o zdrowiu")).toBeNull();
+    expect(screen.getByText("Pogadanka o zdrowiu")).toBeDefined();
 
-    const typeBadge = container.querySelector(".font-medium");
+    const typeBadge = container.querySelector("[data-testid='action-form']");
     expect(typeBadge).toBeDefined();
     expect(typeBadge?.textContent).toBe("Prelekcja (warsztat)");
   });
@@ -324,7 +324,7 @@ describe("Actions List Components", () => {
     };
 
     const { container, unmount } = render((actionCol!.cell as any)({ row: mockAction1 }));
-    const typeBadge = container.querySelector(".font-medium");
+    const typeBadge = container.querySelector("[data-testid='action-form']");
     expect(typeBadge?.textContent).toBe("Prelekcja (warsztat)");
     unmount();
 
@@ -335,8 +335,8 @@ describe("Actions List Components", () => {
     };
 
     const { container: container2 } = render((actionCol!.cell as any)({ row: mockAction2 }));
-    expect(container2.querySelector(".font-medium")?.textContent).toBe("Publikacja media (Portal X)");
-    expect(screen.queryByText("Jasne, zwłaszcza białe ubrania...")).toBeNull();
+    expect(container2.querySelector("[data-testid='action-form']")?.textContent).toBe("Publikacja media (Portal X)");
+    expect(screen.getByText("Jasne, zwłaszcza białe ubrania...")).toBeDefined();
   });
 
   it("renders Kopiuj zadanie button in row actions and fires onDuplicate", () => {
@@ -370,7 +370,7 @@ describe("Actions List Components", () => {
       </TooltipProvider>
     );
 
-    const copyBtn = screen.getByTitle("Kopiuj zadanie");
+    const copyBtn = screen.getByRole("button", { name: "Kopiuj zadanie" });
     expect(copyBtn).toBeDefined();
     fireEvent.click(copyBtn);
     expect(handleDuplicate).toHaveBeenCalledWith(mockAction);
@@ -447,7 +447,7 @@ describe("Actions List Components", () => {
 
     render((facCol!.cell as any)({ row: mockAction }));
     expect(screen.getByText("Szkoła Podstawowa nr 3 w Myśliborzu")).toBeDefined();
-    expect(screen.getByText("Gmina: Myślibórz")).toBeDefined();
+    expect(screen.getByText("gm. Myślibórz")).toBeDefined();
     expect(screen.getByText("Uczniowie SP (klasy 4-8)")).toBeDefined();
   });
 
@@ -473,9 +473,9 @@ describe("Actions List Components", () => {
       materialsDistributedCount: 45,
     } as any;
 
-    render((partCol!.cell as any)({ row: mockAction }));
-    expect(screen.getByText("86 os.")).toBeDefined();
-    expect(screen.getByText("45")).toBeDefined();
+    const { container } = render((partCol!.cell as any)({ row: mockAction }));
+    expect(container.textContent).toContain("86 os.");
+    expect(container.textContent).toContain("45 szt.");
   });
 
   it("keeps notes out of the action form column", () => {
@@ -509,7 +509,7 @@ describe("Actions List Components", () => {
 
     expect(screen.getByText("Prelekcja (warsztat)")).toBeDefined();
     expect(screen.queryByText("Borelioza i KZM")).toBeNull();
-    expect(screen.queryByText("Profilaktyka chorób odkleszczowych")).toBeNull();
+    expect(screen.queryByText("Bardzo aktywna dyskusja z uczniami")).toBeNull();
     expect(columns.some((c) => c.id === "notes" || c.id === "leadEducator")).toBe(false);
   });
 
@@ -589,11 +589,11 @@ describe("Actions List Components", () => {
       participantsCount: 1500,
     } as any;
 
-    render((partCol!.cell as any)({ row: mockPubAction }));
-    expect(screen.getByText(/1[\s\u00a0]?500 wyśw\./)).toBeDefined();
+    const { container } = render((partCol!.cell as any)({ row: mockPubAction }));
+    expect(container.textContent).toMatch(/1[\s\u00a0]?500 wyśw\./);
   });
 
-  it("renders columns in the exact concise order matching official register spreadsheet", () => {
+  it("keeps the official register order for sorting and CSV while the table shows fewer columns", () => {
     const columns = createActionColumns({
       onToggleSelect: vi.fn(),
       onSelectAll: vi.fn(),
@@ -606,32 +606,24 @@ describe("Actions List Components", () => {
       onDelete: vi.fn(),
     });
 
-    const columnIds = columns.map((c) => c.id);
-    expect(columnIds).toEqual([
-      "select",
-      "izrzSign",
-      "jrwaSign",
-      "programName",
-      "actionType",
-      "numberOfActions",
-      "participantsCount",
-      "date",
-      "facilityName",
-      "actions",
+    expect(columns.map((c) => c.id)).toEqual([
+      "select", "date", "actionType", "facilityName", "participantsCount", "jrwaSign", "actions",
     ]);
-
-    expect(columns.find((c) => c.id === "izrzSign")?.header).toBe("Nr informacji");
-    expect(columns.find((c) => c.id === "jrwaSign")?.header).toBe("Numer sprawy JRWA");
-    expect(columns.find((c) => c.id === "programName")?.header).toBe("Nazwa programu");
-    expect(columns.find((c) => c.id === "actionType")?.header).toBe("Działanie");
-    expect(columns.find((c) => c.id === "numberOfActions")?.header).toBe("Liczba działań");
-    expect(columns.find((c) => c.id === "participantsCount")?.header).toBe("Liczba odbiorców");
-    expect(columns.find((c) => c.id === "date")?.header).toBe("Data");
-    expect(columns.find((c) => c.id === "facilityName")?.header).toBe("Lokalizacja");
-    expect(columns.find((c) => c.id === "actions")?.header).toBe("Akcje");
+    expect(ACTION_DATA_COLUMNS.map((c) => [c.id, c.header])).toEqual([
+      ["izrzSign", "Nr informacji"],
+      ["jrwaSign", "Numer sprawy JRWA"],
+      ["programName", "Nazwa programu"],
+      ["actionType", "Działanie"],
+      ["numberOfActions", "Liczba działań"],
+      ["participantsCount", "Liczba odbiorców"],
+      ["date", "Data"],
+      ["facilityName", "Lokalizacja"],
+    ]);
+    // Każde pole trafia do CSV, więc musi umieć podać wartość.
+    expect(ACTION_DATA_COLUMNS.every((c) => c.accessorKey || c.accessorFn)).toBe(true);
   });
 
-  it("renders izrzSign column with information card number or dash placeholder", () => {
+  it("shows the information number next to the case sign, without the IZRZ prefix", () => {
     const columns = createActionColumns({
       onToggleSelect: vi.fn(),
       onSelectAll: vi.fn(),
@@ -644,7 +636,7 @@ describe("Actions List Components", () => {
       onDelete: vi.fn(),
     });
 
-    const izrzCol = columns.find((c) => c.id === "izrzSign");
+    const izrzCol = columns.find((c) => c.id === "jrwaSign");
     expect(izrzCol).toBeDefined();
 
     const mockActionWithSign = {
@@ -669,7 +661,7 @@ describe("Actions List Components", () => {
       izrzSign: undefined,
     } as any;
     render((izrzCol!.cell as any)({ row: mockActionWithoutSign }));
-    expect(screen.getByText("-")).toBeDefined();
+    expect(screen.queryByTitle("Numer informacji (IZRZ)")).toBeNull();
   });
 
   it("renders jrwaSign column with case number and EZD status", () => {
@@ -704,7 +696,7 @@ describe("Actions List Components", () => {
     expect(handleCopySign).toHaveBeenCalledWith("act-jrwa-1", "OZiPZ.966.14.20.2026");
   });
 
-  it("renders programName in separate column and actionType column independently", () => {
+  it("shows the program and campaign under the action form", () => {
     const columns = createActionColumns({
       onToggleSelect: vi.fn(),
       onSelectAll: vi.fn(),
@@ -717,9 +709,7 @@ describe("Actions List Components", () => {
       onDelete: vi.fn(),
     });
 
-    const progCol = columns.find((c) => c.id === "programName");
     const actCol = columns.find((c) => c.id === "actionType");
-    expect(progCol).toBeDefined();
     expect(actCol).toBeDefined();
 
     const mockAction = {
@@ -730,19 +720,11 @@ describe("Actions List Components", () => {
       campaignName: "Bezpieczne wakacje",
     } as any;
 
-    const { unmount: unmountProg } = render((progCol!.cell as any)({ row: mockAction }));
-    expect(
-      screen.getByText("Bezpieczeństwo dzieci podczas wypoczynku letniego i zimowego")
-    ).toBeDefined();
-    expect(screen.getByText("Bezpieczne wakacje")).toBeDefined();
-    unmountProg();
-
     render((actCol!.cell as any)({ row: mockAction }));
     expect(screen.getByText("Prelekcja (warsztat)")).toBeDefined();
+    expect(screen.getByText("Bezpieczeństwo dzieci podczas wypoczynku letniego i zimowego")).toBeDefined();
+    expect(screen.getByText("Bezpieczne wakacje")).toBeDefined();
     expect(screen.queryByText("Pogadanka o bezpiecznych feriach")).toBeNull();
-    expect(
-      screen.queryByText("Bezpieczeństwo dzieci podczas wypoczynku letniego i zimowego")
-    ).toBeNull();
   });
 
   it("renders action forms as plain spreadsheet text", () => {
@@ -781,7 +763,7 @@ describe("Actions List Components", () => {
     expect(c2.querySelector(".bg-amber-100")).toBeNull();
   });
 
-  it("renders numberOfActions column with numeric action count", () => {
+  it("shows the action count only when it is greater than one", () => {
     const columns = createActionColumns({
       onToggleSelect: vi.fn(),
       onSelectAll: vi.fn(),
@@ -794,7 +776,7 @@ describe("Actions List Components", () => {
       onDelete: vi.fn(),
     });
 
-    const numCol = columns.find((c) => c.id === "numberOfActions");
+    const numCol = columns.find((c) => c.id === "actionType");
     expect(numCol).toBeDefined();
 
     const mockAction = {
@@ -802,24 +784,16 @@ describe("Actions List Components", () => {
       numberOfActions: 2,
     } as any;
 
-    render((numCol!.cell as any)({ row: mockAction }));
-    expect(screen.getByText("2")).toBeDefined();
+    const { unmount } = render((numCol!.cell as any)({ row: mockAction }));
+    expect(screen.getByTitle("Liczba działań: 2")).toBeDefined();
+    unmount();
+
+    render((numCol!.cell as any)({ row: { id: "act-num-2", numberOfActions: 1 } }));
+    expect(screen.queryByTitle(/Liczba działań/)).toBeNull();
   });
 
   it("sorts izrzSign naturally and places empty signs at the end", () => {
-    const columns = createActionColumns({
-      onToggleSelect: vi.fn(),
-      onSelectAll: vi.fn(),
-      isAllSelected: false,
-      closedMonths: new Set(),
-      copiedSignId: null,
-      onCopySign: vi.fn(),
-      onOpenIzrz: vi.fn(),
-      onEdit: vi.fn(),
-      onDelete: vi.fn(),
-    });
-
-    const izrzCol = columns.find((c) => c.id === "izrzSign");
+    const izrzCol = ACTION_DATA_COLUMNS.find((c) => c.id === "izrzSign");
     expect(izrzCol?.sortFn).toBeDefined();
 
     const a1 = { izrzSign: "8/2026" } as any;
@@ -834,19 +808,7 @@ describe("Actions List Components", () => {
   });
 
   it("provides numeric sorting and fallback to 1 for numberOfActions", () => {
-    const columns = createActionColumns({
-      onToggleSelect: vi.fn(),
-      onSelectAll: vi.fn(),
-      isAllSelected: false,
-      closedMonths: new Set(),
-      copiedSignId: null,
-      onCopySign: vi.fn(),
-      onOpenIzrz: vi.fn(),
-      onEdit: vi.fn(),
-      onDelete: vi.fn(),
-    });
-
-    const numCol = columns.find((c) => c.id === "numberOfActions");
+    const numCol = ACTION_DATA_COLUMNS.find((c) => c.id === "numberOfActions");
     expect(numCol?.accessorFn).toBeDefined();
     expect(numCol?.sortFn).toBeDefined();
 
@@ -859,19 +821,7 @@ describe("Actions List Components", () => {
   });
 
   it("provides numeric sorting for participantsCount", () => {
-    const columns = createActionColumns({
-      onToggleSelect: vi.fn(),
-      onSelectAll: vi.fn(),
-      isAllSelected: false,
-      closedMonths: new Set(),
-      copiedSignId: null,
-      onCopySign: vi.fn(),
-      onOpenIzrz: vi.fn(),
-      onEdit: vi.fn(),
-      onDelete: vi.fn(),
-    });
-
-    const partCol = columns.find((c) => c.id === "participantsCount");
+    const partCol = ACTION_DATA_COLUMNS.find((c) => c.id === "participantsCount");
     expect(partCol?.accessorFn).toBeDefined();
     expect(partCol?.sortFn).toBeDefined();
 
@@ -929,9 +879,8 @@ describe("Actions List Components", () => {
     expect(rows[1].textContent).toContain("Akcja 3");
     expect(rows[2].textContent).toContain("Akcja 2");
 
-    // Click "Liczba działań" header -> sorts by numberOfActions asc (1, 2, 3 -> Akcja 2, Akcja 3, Akcja 1)
-    const numHeaderBtn = screen.getByRole("button", { name: /Liczba działań/i });
-    fireEvent.click(numHeaderBtn);
+    // „Sortuj: Liczba działań” (pole bez własnej kolumny) -> sorts by numberOfActions asc (1, 2, 3 -> Akcja 2, Akcja 3, Akcja 1)
+    fireEvent.change(screen.getByLabelText("Sortuj według"), { target: { value: "numberOfActions" } });
 
     rows = screen.getAllByRole("row").slice(1);
     expect(rows[0].textContent).toContain("Akcja 2"); // 1 działanie

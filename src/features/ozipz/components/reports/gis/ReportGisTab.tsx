@@ -77,8 +77,8 @@ export function ReportGisTab({ actions, facilities, year, months }: ReportGisTab
       </Card>
 
       {stats.totalActions === 0 ? (
-        <div className="flex items-center gap-2.5 rounded-md border border-amber-200 bg-amber-50/80 p-4 text-xs font-medium text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
-          <AlertTriangle className="size-4 shrink-0 text-amber-600" />
+        <div className="flex items-center gap-2.5 rounded-md border border-warning/25 bg-warning/10 p-4 text-xs font-medium text-warning">
+          <AlertTriangle className="size-4 shrink-0 text-warning" />
           Brak działań w wybranym okresie. Zmień rok lub zakres miesięcy.
         </div>
       ) : (

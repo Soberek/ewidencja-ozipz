@@ -166,7 +166,7 @@ export function ReportSummaryTab({
                 <strong key="ta" className="font-mono text-xs text-foreground">
                   {row.totalActions}
                 </strong>,
-                <span key="pr" className="font-mono text-xs font-semibold text-indigo-700">
+                <span key="pr" className="font-mono text-xs font-semibold text-foreground">
                   {row.programRecipients.toLocaleString("pl-PL")}
                 </span>,
                 <span key="or" className="font-mono text-xs text-foreground">
