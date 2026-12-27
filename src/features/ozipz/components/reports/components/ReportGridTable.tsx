@@ -13,7 +13,7 @@ export function ReportGridTable({
   minWidth = 600,
 }: ReportGridTableProps) {
   return (
-    <div className="overflow-x-auto overscroll-x-contain scrollbar-thin rounded-[3px] border border-border bg-card">
+    <div className="overflow-x-auto overscroll-x-contain scrollbar-thin rounded-md border border-border bg-card">
       <table className="w-full border-collapse text-left text-xs" style={{ minWidth }}>
         <thead className="border-b border-border bg-muted/40">
           <tr>
@@ -22,7 +22,7 @@ export function ReportGridTable({
                 key={header}
                 scope="col"
                 className={cn(
-                  "px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground whitespace-nowrap",
+                  "px-3 py-2 text-[11px] font-semibold text-muted-foreground whitespace-nowrap",
                   index > 0 && index === headers.length - 1 ? "text-right" : ""
                 )}
               >

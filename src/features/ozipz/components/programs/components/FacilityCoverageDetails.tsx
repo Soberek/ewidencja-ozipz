@@ -72,7 +72,7 @@ export function FacilityCoverageDetails({
   return (
     <div className="grid gap-x-6 gap-y-3 md:grid-cols-2 py-1">
       <section aria-label="Zgłoszenia placówki">
-        <h4 className="mb-1 text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
+        <h4 className="mb-1 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
           Zgłoszona do · {schoolYear} ({signed.length})
         </h4>
         {signed.length === 0 ? (
@@ -94,7 +94,7 @@ export function FacilityCoverageDetails({
       </section>
 
       <section aria-label="Programy bez zgłoszenia">
-        <h4 className="mb-1 text-[11px] font-bold uppercase tracking-wider text-amber-700 dark:text-amber-400">
+        <h4 className="mb-1 text-[11px] font-semibold text-amber-700 dark:text-amber-400">
           Brak zgłoszenia ({missing.length})
         </h4>
         {missing.length === 0 ? (

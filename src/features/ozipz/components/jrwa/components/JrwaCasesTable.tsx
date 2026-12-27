@@ -53,7 +53,7 @@ export function JrwaCasesTable({
                   e.stopPropagation();
                   onCopySign(row.id, sign);
                 }}
-                className="p-1 rounded-[2px] border border-border/40 hover:border-border hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer transition-colors shrink-0"
+                className="p-1 rounded-sm border border-border/40 hover:border-border hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer transition-colors shrink-0"
                 title="Kopiuj pełny znak sprawy do schowka"
               >
                 {isCopied ? (

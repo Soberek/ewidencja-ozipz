@@ -89,7 +89,7 @@ export function ContactsGroupedView({
       <div className="space-y-5">
         {groups.map((g) => (
           <section key={g.municipality} aria-label={`Gmina ${g.municipality}`} className="space-y-2">
-            <h3 className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+            <h3 className="flex items-center gap-1.5 text-[11px] font-semibold text-muted-foreground">
               <MapPin className="size-3.5" />
               {g.municipality === NO_MUNICIPALITY ? g.municipality : `Gmina ${g.municipality}`}
               <span className="font-mono font-medium normal-case tracking-normal">
@@ -101,7 +101,7 @@ export function ContactsGroupedView({
               {g.facilities.map((f) => (
                 <article
                   key={f.key}
-                  className="rounded-[3px] border border-border bg-card"
+                  className="rounded-md border border-border bg-card"
                 >
                   <header className="flex items-start gap-1.5 border-b border-border bg-muted/30 px-3 py-2">
                     <Building2 className="size-3.5 text-muted-foreground shrink-0 mt-0.5" />

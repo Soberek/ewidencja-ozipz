@@ -52,14 +52,14 @@ export function GisReportListItem({
 
       <div className="flex min-w-[140px] shrink-0 items-center gap-1.5 sm:justify-end">
         {isManual ? (
-          <span className="inline-flex items-center gap-1.5 rounded-[2px] border border-amber-300 bg-amber-100/90 px-2.5 py-1 text-xs font-bold text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+          <span className="inline-flex items-center gap-1.5 rounded-sm border border-amber-300 bg-amber-100/90 px-2.5 py-1 text-xs font-bold text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
             <FileEdit className="size-3 shrink-0" aria-hidden="true" />
             <span>{manualBadgeText}</span>
           </span>
         ) : (
           <>
             {display ?? (
-              <span className="inline-block rounded-[2px] border border-primary/20 bg-primary/5 px-2 py-0.5 font-mono text-xs font-bold text-primary">
+              <span className="inline-block rounded-sm border border-primary/20 bg-primary/5 px-2 py-0.5 font-mono text-xs font-bold text-primary">
                 {text || "-"}
               </span>
             )}
@@ -69,7 +69,7 @@ export function GisReportListItem({
               disabled={!text}
               title="Kopiuj wartość"
               aria-label={`Kopiuj: ${label}`}
-              className="inline-flex size-6 cursor-pointer items-center justify-center rounded-[2px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
+              className="inline-flex size-6 cursor-pointer items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
             >
               <Copy className="size-3.5" />
             </button>

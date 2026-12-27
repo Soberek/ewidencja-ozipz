@@ -61,7 +61,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
             aria-label="Wyczyść wyszukiwanie"
             title="Wyczyść wyszukiwanie"
             className={cn(
-              "absolute top-1/2 -translate-y-1/2 flex items-center justify-center rounded-[2px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
+              "absolute top-1/2 -translate-y-1/2 flex items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer",
               isSmall ? "right-1 size-5" : "right-1.5 size-6"
             )}
           >

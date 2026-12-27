@@ -76,7 +76,7 @@ export function ReportFilterBar({
                 }}
                 aria-pressed={selected}
                 className={cn(
-                  "relative flex h-8 items-center justify-center gap-1 rounded-[3px] border px-1 text-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  "relative flex h-8 items-center justify-center gap-1 rounded-md border px-1 text-center transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                   selected
                     ? "border-primary/40 bg-primary/10 text-primary"
                     : "border-border bg-card text-foreground hover:bg-muted"
@@ -117,7 +117,7 @@ export function ReportFilterBar({
           {reportMode !== "miernik" && (
             <button
               type="button"
-              className="h-6 rounded-[3px] px-1.5 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50 cursor-pointer"
+              className="h-6 rounded-md px-1.5 text-[11px] text-muted-foreground hover:bg-muted hover:text-foreground disabled:opacity-50 cursor-pointer"
               onClick={() => onMonthsChange([])}
               disabled={months.length === 0}
             >

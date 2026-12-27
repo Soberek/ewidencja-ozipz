@@ -4,84 +4,84 @@
 
 @layer base {
   :root {
-    --background: 0 0% 98%;
-    --foreground: 0 0% 9%;
+    --background: 30 14% 97%;
+    --foreground: 20 12% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 9%;
+    --card-foreground: 20 12% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 9%;
+    --popover-foreground: 20 12% 11%;
 
-    /* pomarańcz marki */
-    --primary: 14 84% 52%;
+    /* pomarańcz marki; każdy kolor semantyczny czytelny także jako drobny tekst (min. 4,5:1) */
+    --primary: 15 86% 41%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 96%;
-    --secondary-foreground: 0 0% 15%;
+    --secondary: 30 12% 94%;
+    --secondary-foreground: 20 10% 18%;
 
-    --muted: 0 0% 96%;
-    --muted-foreground: 0 0% 45%;
+    --muted: 30 12% 95%;
+    --muted-foreground: 24 6% 39%;
 
-    --accent: 14 100% 96%;
-    --accent-foreground: 14 84% 52%;
+    --accent: 18 90% 95%;
+    --accent-foreground: 15 86% 36%;
 
-    --destructive: 0 72% 51%;
+    --destructive: 348 78% 42%;
     --destructive-foreground: 0 0% 100%;
 
-    --success: 152 69% 31%;
+    --success: 156 72% 27%;
     --success-foreground: 0 0% 100%;
 
-    --warning: 32 95% 44%;
+    --warning: 34 95% 31%;
     --warning-foreground: 0 0% 100%;
 
-    --info: 217 91% 50%;
+    --info: 217 80% 44%;
     --info-foreground: 0 0% 100%;
 
-    --border: 0 0% 90%;
-    --input: 0 0% 82%;
-    --ring: 14 84% 52%;
+    --border: 28 11% 88%;
+    --input: 28 9% 78%;
+    --ring: 15 86% 41%;
 
-    --radius: 3px;
+    --radius: 6px;
   }
 
   .dark {
-    --background: 0 0% 9%;
-    --foreground: 0 0% 98%;
+    --background: 20 7% 8%;
+    --foreground: 30 12% 94%;
 
-    --card: 0 0% 13%;
-    --card-foreground: 0 0% 98%;
+    --card: 20 6% 11%;
+    --card-foreground: 30 12% 94%;
 
-    --popover: 0 0% 13%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 20 6% 14%;
+    --popover-foreground: 30 12% 94%;
 
-    --primary: 14 84% 52%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 18 92% 62%;
+    --primary-foreground: 18 50% 8%;
 
-    --secondary: 0 0% 18%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 20 5% 18%;
+    --secondary-foreground: 30 12% 94%;
 
-    --muted: 0 0% 18%;
-    --muted-foreground: 0 0% 65%;
+    --muted: 20 5% 17%;
+    --muted-foreground: 28 7% 67%;
 
-    --accent: 14 60% 20%;
-    --accent-foreground: 14 84% 65%;
+    --accent: 16 45% 18%;
+    --accent-foreground: 20 92% 70%;
 
-    --destructive: 0 72% 51%;
-    --destructive-foreground: 0 0% 98%;
+    --destructive: 350 89% 71%;
+    --destructive-foreground: 350 50% 9%;
 
-    --success: 152 60% 42%;
-    --success-foreground: 0 0% 100%;
+    --success: 154 52% 52%;
+    --success-foreground: 154 60% 7%;
 
-    --warning: 38 92% 50%;
+    --warning: 40 92% 56%;
     --warning-foreground: 0 0% 9%;
 
     --info: 213 94% 62%;
-    --info-foreground: 0 0% 9%;
+    --info-foreground: 217 60% 9%;
 
-    --border: 0 0% 22%;
-    --input: 0 0% 25%;
-    --ring: 14 84% 52%;
+    --border: 20 5% 21%;
+    --input: 20 5% 30%;
+    --ring: 18 92% 62%;
   }
 }
 
@@ -97,7 +97,6 @@
   }
   body {
     @apply bg-background text-foreground antialiased;
-    font-feature-settings: "cv11", "ss01";
     text-rendering: optimizeLegibility;
   }
   ::selection {

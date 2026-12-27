@@ -140,7 +140,7 @@ export function MonthlyTargetsComplianceTab({
 
   return (
     <div className="space-y-4">
-      <div className="flex items-start gap-2 px-3 py-2 bg-purple-50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-900/40 rounded-[3px] text-xs text-purple-900 dark:text-purple-300">
+      <div className="flex items-start gap-2 px-3 py-2 bg-purple-50 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-900/40 rounded-md text-xs text-purple-900 dark:text-purple-300">
         <FileCheck2 className="size-4 text-purple-600 shrink-0 mt-0.5" />
         <span>
           <strong>Zgodność ze sprawozdaniami:</strong> wpisz liczby z miesięcznych sprawozdań wysłanych do kierownictwa.
@@ -175,7 +175,7 @@ export function MonthlyTargetsComplianceTab({
           </Button>
         </div>
 
-        <div className="inline-flex rounded-[3px] border border-border p-0.5 text-xs" role="group" aria-label="Sposób porównania">
+        <div className="inline-flex rounded-md border border-border p-0.5 text-xs" role="group" aria-label="Sposób porównania">
           {([
             ["monthly", "Miesięcznie"],
             ["cumulative", "Narastająco"],
@@ -185,7 +185,7 @@ export function MonthlyTargetsComplianceTab({
               type="button"
               onClick={() => setViewMode(mode)}
               aria-pressed={viewMode === mode}
-              className={`px-3 py-1 rounded-[2px] cursor-pointer transition-colors ${
+              className={`px-3 py-1 rounded-sm cursor-pointer transition-colors ${
                 viewMode === mode ? "bg-foreground text-background font-semibold" : "text-muted-foreground hover:text-foreground"
               }`}
             >

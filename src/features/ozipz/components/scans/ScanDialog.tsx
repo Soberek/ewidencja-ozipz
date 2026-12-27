@@ -199,7 +199,7 @@ export function ScanDialog({
       submitText="Dodaj Skan do Archiwum"
     >
       {/* Plik dokumentu */}
-      <div className="p-3 bg-muted/20 border border-border/70 rounded-[3px] space-y-2">
+      <div className="p-3 bg-muted/20 border border-border/70 rounded-md space-y-2">
         <label htmlFor="scan-file" className="font-bold text-foreground flex items-center gap-1.5">
           <Upload className="size-3.5 text-rose-600" />
           <span>Wybierz plik ze skanem (PDF / PNG / JPG)</span>
@@ -209,7 +209,7 @@ export function ScanDialog({
           type="file"
           accept=".pdf,.png,.jpg,.jpeg"
           onChange={handleFileSelect}
-          className="h-8 text-xs cursor-pointer file:mr-2 file:h-6 file:px-2 file:rounded file:border-0 file:bg-primary file:text-white file:text-xs file:font-semibold"
+          className="h-8 text-xs cursor-pointer file:mr-2 file:h-6 file:px-2 file:rounded file:border-0 file:bg-primary file:text-primary-foreground file:text-xs file:font-semibold"
         />
         {fileName && (
           <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1">

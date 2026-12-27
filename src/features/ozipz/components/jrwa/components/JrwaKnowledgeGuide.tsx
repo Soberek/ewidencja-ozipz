@@ -2,7 +2,7 @@ import { JRWA_CLASSES_DEFINITIONS } from "../../../constants";
 
 export function JrwaKnowledgeGuide() {
   return (
-    <div className="p-3.5 rounded-[3px] border border-blue-200 bg-blue-50/50 dark:border-blue-900/60 dark:bg-blue-950/20 text-xs space-y-2">
+    <div className="p-3.5 rounded-md border border-blue-200 bg-blue-50/50 dark:border-blue-900/60 dark:bg-blue-950/20 text-xs space-y-2">
       <div className="flex items-center justify-between">
         <h4 className="font-bold text-blue-900 dark:text-blue-300">
           Oficjalna Klasyfikacja Rzeczowa OZiPZ (Instrukcja Kancelaryjna)
@@ -16,13 +16,13 @@ export function JrwaKnowledgeGuide() {
         {JRWA_CLASSES_DEFINITIONS.map((def) => (
           <div
             key={def.code}
-            className="p-2.5 bg-background rounded-[2px] border border-blue-100 shadow-xs space-y-1"
+            className="p-2.5 bg-background rounded-sm border border-blue-100 shadow-xs space-y-1"
           >
             <div className="flex items-center justify-between">
               <span className="font-mono font-bold text-blue-800 dark:text-blue-400">
                 {def.code}
               </span>
-              <span className="text-[10px] bg-blue-100 text-blue-800 px-1 py-0.2 rounded-[2px] font-mono dark:bg-blue-900/60 dark:text-blue-300">
+              <span className="text-[10px] bg-blue-100 text-blue-800 px-1 py-0.2 rounded-sm font-mono dark:bg-blue-900/60 dark:text-blue-300">
                 Kat. {def.category}
               </span>
             </div>

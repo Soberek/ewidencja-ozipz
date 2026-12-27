@@ -252,7 +252,7 @@ export function RegisterFormFields({
           {...register("notes")}
           rows={2}
           placeholder="Dodatkowe informacje, wydane zaświadczenia, protokoły..."
-          className="w-full rounded-[3px] border border-border bg-background p-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
+          className="w-full rounded-md border border-border bg-background p-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-ring"
         />
       </div>
     </div>

@@ -286,7 +286,7 @@ export function ProgramDialog({
       </div>
 
       {/* Zgłoszenia szkół */}
-      <div className="space-y-1 p-2.5 bg-muted/20 border border-border/70 rounded-[3px]">
+      <div className="space-y-1 p-2.5 bg-muted/20 border border-border/70 rounded-md">
         <div className="flex items-center gap-2">
           <input
             type="checkbox"
@@ -312,7 +312,7 @@ export function ProgramDialog({
           placeholder="Główne cele, harmonogram realizacji, metodyka pracy z uczniami..."
           {...register("description")}
           rows={3}
-          className="w-full rounded-[2px] border border-input bg-background p-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
+          className="w-full rounded-sm border border-input bg-background p-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
         />
         {errors.description && <p className="text-[10px] text-destructive font-semibold">{errors.description.message}</p>}
       </div>

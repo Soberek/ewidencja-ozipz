@@ -108,7 +108,7 @@ export function ActionQuickStart({ state: s, data }: {
   return <TooltipProvider delayDuration={600}><section aria-label="Szablony" className="space-y-2 rounded-md border border-border bg-muted/30 p-3">
     <div className="flex flex-wrap items-center gap-2">
       <h2 className="text-sm font-semibold">
-        <button type="button" className="flex items-center gap-1 rounded-[2px] hover:text-primary" aria-expanded={listOpen}
+        <button type="button" className="flex items-center gap-1 rounded-sm hover:text-primary" aria-expanded={listOpen}
           onClick={() => setListOpen(!listOpen)}>
           {listOpen ? <ChevronDown className="size-4" /> : <ChevronRight className="size-4" />}Szablony
           {!listOpen && list.length > 0 && <span className="text-xs font-normal text-muted-foreground">({list.length})</span>}

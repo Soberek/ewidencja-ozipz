@@ -21,8 +21,8 @@ export function TargetsSummaryKpiCards({ summary }: TargetsSummaryKpiCardsProps)
 
   return (
     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 select-none">
-      <Card className="rounded-[3px] border border-border bg-card p-3 shadow-none">
-        <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+      <Card className="rounded-md border border-border bg-card p-3 shadow-none">
+        <p className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
           <FileText className="size-3" />
           <span>Wpisane sprawozdania</span>
         </p>
@@ -34,8 +34,8 @@ export function TargetsSummaryKpiCards({ summary }: TargetsSummaryKpiCardsProps)
         </p>
       </Card>
 
-      <Card className="rounded-[3px] border border-emerald-500/20 bg-emerald-500/5 p-3 shadow-none">
-        <p className="text-[10px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+      <Card className="rounded-md border border-emerald-500/20 bg-emerald-500/5 p-3 shadow-none">
+        <p className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
           <CheckCircle2 className="size-3" />
           <span>Miesiące zgodne</span>
         </p>
@@ -49,12 +49,12 @@ export function TargetsSummaryKpiCards({ summary }: TargetsSummaryKpiCardsProps)
       </Card>
 
       <Card
-        className={`rounded-[3px] border p-3 shadow-none ${
+        className={`rounded-md border p-3 shadow-none ${
           summary.mismatchedMonthsCount > 0 ? "border-red-500/20 bg-red-500/5" : "border-border bg-card"
         }`}
       >
         <p
-          className={`text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 ${
+          className={`text-[11px] font-semibold flex items-center gap-1 ${
             summary.mismatchedMonthsCount > 0 ? "text-red-600 dark:text-red-400" : "text-muted-foreground"
           }`}
         >
@@ -67,8 +67,8 @@ export function TargetsSummaryKpiCards({ summary }: TargetsSummaryKpiCardsProps)
         </p>
       </Card>
 
-      <Card className="rounded-[3px] border border-border bg-card p-3 shadow-none">
-        <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground flex items-center gap-1">
+      <Card className="rounded-md border border-border bg-card p-3 shadow-none">
+        <p className="text-[11px] font-semibold text-muted-foreground flex items-center gap-1">
           <Sigma className="size-3" />
           <span>Narastająco (ewidencja / sprawozd.)</span>
         </p>

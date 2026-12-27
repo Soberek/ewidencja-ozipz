@@ -110,7 +110,7 @@ export function AdnotacjaDialog({ open, onOpenChange, event, onSave }: Adnotacja
       submitText="Zapisz adnotację"
       submitIcon={<FileText className="size-3.5" />}
     >
-      <div className="p-3 rounded-[2px] bg-muted/40 border border-border text-xs space-y-1">
+      <div className="p-3 rounded-sm bg-muted/40 border border-border text-xs space-y-1">
         <div className="font-semibold text-foreground">{event.title}</div>
         <div className="text-muted-foreground flex flex-wrap gap-x-4 gap-y-1">
           <span>Termin: {event.eventDate || "—"}</span>

@@ -21,9 +21,9 @@ export function DashboardRecentActionsCard({
   onOpenAddAction,
 }: DashboardRecentActionsCardProps) {
   return (
-    <Card className="p-3.5 bg-card border border-border rounded-[3px] shadow-none space-y-2.5">
+    <Card className="p-3.5 bg-card border border-border rounded-md shadow-none space-y-2.5">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
+        <h3 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
           <FileCheck className="size-3.5 text-primary" />
           Ostatnie działania
         </h3>
@@ -31,7 +31,7 @@ export function DashboardRecentActionsCard({
           variant="ghost"
           size="sm"
           onClick={() => onNavigateTab("dzialania")}
-          className="h-6 text-[11px] text-primary hover:text-primary/80 hover:bg-primary/10 font-bold gap-0.5 px-1.5 rounded-[2px]"
+          className="h-6 text-[11px] text-primary hover:text-primary/80 hover:bg-primary/10 font-bold gap-0.5 px-1.5 rounded-sm"
         >
           Wszystkie działania ({actionsCount}) <ChevronRight className="size-3" />
         </Button>
@@ -55,7 +55,7 @@ export function DashboardRecentActionsCard({
                   type="button"
                   aria-label={`Otwórz działanie: ${act.title}`}
                   onClick={() => onOpenAction(act)}
-                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-[3px] px-1.5 py-2 text-left text-xs transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex w-full cursor-pointer items-center justify-between gap-3 rounded-md px-1.5 py-2 text-left text-xs transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <span className="min-w-0 flex-1">
                     <span className="block truncate font-bold text-foreground" title={act.title}>{act.title}</span>

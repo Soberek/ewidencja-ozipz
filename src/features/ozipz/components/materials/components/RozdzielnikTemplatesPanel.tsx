@@ -109,7 +109,7 @@ export function RozdzielnikTemplatesPanel({ programName, items, onApply }: Rozdz
           <Loader2 className="size-4 animate-spin" />
         </div>
       ) : templates.length === 0 ? (
-        <p className="rounded-[3px] border border-dashed border-border p-3 text-center text-[11px] text-muted-foreground">
+        <p className="rounded-md border border-dashed border-border p-3 text-center text-[11px] text-muted-foreground">
           Brak szablonów. Ułóż zestaw w formularzu i zapisz go poniżej.
         </p>
       ) : (
@@ -124,7 +124,7 @@ export function RozdzielnikTemplatesPanel({ programName, items, onApply }: Rozdz
                   onClick={() => apply(template)}
                   title={template.items.map((item) => `${item.title}${item.quantity ? ` — ${item.quantity} szt.` : ""}`).join("\n")}
                   className={cn(
-                    "w-full rounded-[3px] border px-2.5 py-1.5 pr-14 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                    "w-full rounded-md border px-2.5 py-1.5 pr-14 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                     isActive ? "border-primary/50 bg-primary/10" : "border-border hover:border-primary/30 hover:bg-muted/60"
                   )}
                 >

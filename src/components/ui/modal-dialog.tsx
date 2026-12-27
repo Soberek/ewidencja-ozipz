@@ -110,7 +110,7 @@ export function ModalDialog({
         <div className="flex items-center justify-between gap-3">
           <div className="flex min-w-0 items-center gap-3">
             {icon && (
-              <div className={cn("p-2 rounded-[3px] border border-border/50 shrink-0", accent.iconBg, accent.iconText)}>
+              <div className={cn("p-2 rounded-md border border-border/50 shrink-0", accent.iconBg, accent.iconText)}>
                 {icon}
               </div>
             )}
@@ -134,7 +134,7 @@ export function ModalDialog({
   );
 
   const errorBanner = error ? (
-    <div role="alert" className="p-2.5 text-xs text-destructive bg-destructive/10 rounded-[3px] border border-destructive/20 font-medium flex items-center gap-2 mb-3 shrink-0">
+    <div role="alert" className="p-2.5 text-xs text-destructive bg-destructive/10 rounded-md border border-destructive/20 font-medium flex items-center gap-2 mb-3 shrink-0">
       <AlertCircle className="size-4 shrink-0 text-destructive" />
       <span>{error}</span>
     </div>
@@ -173,7 +173,7 @@ export function ModalDialog({
       <DialogContent
         closeDisabled={isSubmitting}
         className={cn(
-          "p-0 overflow-hidden border border-border shadow-md max-h-[92vh] flex flex-col rounded-[4px] bg-card",
+          "p-0 overflow-hidden border border-border shadow-md max-h-[92vh] flex flex-col rounded-lg bg-card",
           SIZE_CLASSES[size],
           className
         )}

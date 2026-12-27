@@ -96,7 +96,7 @@ export function ScheduleFilterBar({
               id="schedule-year"
               value={selectedYear}
               onChange={(event) => onSelectYear(Number(event.target.value))}
-              className="mr-1 h-6 rounded-[3px] border border-input bg-background px-1.5 text-[11px] font-semibold text-foreground cursor-pointer hover:border-muted-foreground/40 focus:outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
+              className="mr-1 h-6 rounded-md border border-input bg-background px-1.5 text-[11px] font-semibold text-foreground cursor-pointer hover:border-muted-foreground/40 focus:outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
             >
               {availableYears.map((year) => <option key={year} value={year}>{year}</option>)}
             </select>

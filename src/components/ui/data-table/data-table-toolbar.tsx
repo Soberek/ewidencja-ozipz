@@ -57,7 +57,7 @@ export function DataTableToolbar({
       <div className="flex flex-wrap items-center gap-2 flex-1 min-w-0">
         {presetFilters && presetFilters.presets.length > 0 ? (
           <div className="flex flex-wrap items-center gap-1">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground mr-1">
+            <span className="text-[11px] font-semibold text-muted-foreground mr-1">
               Filtr:
             </span>
             {presetFilters.presets.map((preset) => {
@@ -71,7 +71,7 @@ export function DataTableToolbar({
                     onResetPage?.();
                   }}
                   className={cn(
-                    "px-2 py-0.5 rounded-[2px] text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer",
+                    "px-2 py-0.5 rounded-sm text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer",
                     isActive
                       ? preset.activeClass || "bg-foreground text-background shadow-none"
                       : preset.badgeClass || "bg-muted hover:bg-accent text-muted-foreground hover:text-foreground"

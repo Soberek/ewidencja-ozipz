@@ -64,7 +64,7 @@ export function MiernikBudgetPlanTable({
   ];
 
   return (
-    <Card className="rounded-[3px] border border-border/80 bg-card shadow-none">
+    <Card className="rounded-md border border-border/80 bg-card shadow-none">
       <CardContent className="space-y-2 p-3.5">
         <div className="flex items-center justify-between">
           <div>
@@ -75,14 +75,14 @@ export function MiernikBudgetPlanTable({
               Wartości planowane zapisują się w bazie dla wybranego roku. Wykonanie dotyczy wybranego okresu.
             </p>
           </div>
-          <Badge variant="outline" className="rounded-[2px] font-mono text-[10px]">
+          <Badge variant="outline" className="rounded-sm font-mono text-[10px]">
             Rok {year}
           </Badge>
         </div>
 
-        <div className="overflow-x-auto rounded-[3px] border border-border/80 bg-card">
+        <div className="overflow-x-auto rounded-md border border-border/80 bg-card">
           <table className="w-full min-w-[720px] border-collapse text-left text-xs">
-            <thead className="border-b border-border bg-muted/40 text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground">
+            <thead className="border-b border-border bg-muted/40 text-[11px] font-semibold text-muted-foreground">
               <tr>
                 <th scope="col" className="px-3 py-2">
                   Składowa Miernika
@@ -146,7 +146,7 @@ export function MiernikBudgetPlanTable({
                     ) : (
                       <Badge
                         variant={row.actionsPct >= 100 ? "default" : "secondary"}
-                        className="rounded-[2px] font-mono text-[10px]"
+                        className="rounded-sm font-mono text-[10px]"
                       >
                         {row.actionsPct.toLocaleString("pl-PL", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                       </Badge>
@@ -181,7 +181,7 @@ export function MiernikBudgetPlanTable({
                     ) : (
                       <Badge
                         variant={row.peoplePct >= 100 ? "default" : "secondary"}
-                        className="rounded-[2px] font-mono text-[10px]"
+                        className="rounded-sm font-mono text-[10px]"
                       >
                         {row.peoplePct.toLocaleString("pl-PL", { minimumFractionDigits: 1, maximumFractionDigits: 1 })}%
                       </Badge>

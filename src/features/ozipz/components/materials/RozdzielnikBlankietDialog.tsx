@@ -37,7 +37,7 @@ export function RozdzielnikBlankietDialog({
         <DialogHeader>
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <div className="p-2 rounded-[3px] bg-primary/10 text-primary">
+              <div className="p-2 rounded-md bg-primary/10 text-primary">
                 <FileText className="size-5" />
               </div>
               <div>
@@ -52,7 +52,7 @@ export function RozdzielnikBlankietDialog({
         </DialogHeader>
 
         {/* Czysty urzędowy blankiet gotowy do druku */}
-        <div className="p-6 rounded-[3px] border bg-card text-foreground space-y-6 shadow-none font-sans text-xs">
+        <div className="p-6 rounded-md border bg-card text-foreground space-y-6 shadow-none font-sans text-xs">
           <div className="flex justify-between items-start border-b pb-4">
             <div>
               <div className="font-bold text-xs uppercase text-muted-foreground">
@@ -77,7 +77,7 @@ export function RozdzielnikBlankietDialog({
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 p-3 rounded-[2px] bg-muted/30 border">
+          <div className="grid grid-cols-2 gap-4 p-3 rounded-sm bg-muted/30 border">
             <div>
               <span className="font-semibold text-muted-foreground block text-[11px]">Nazwa materiału:</span>
               <span className="font-bold text-sm text-foreground">
@@ -100,7 +100,7 @@ export function RozdzielnikBlankietDialog({
               <Building2 className="size-4 text-primary" />
               Odbiorca / Placówka:
             </div>
-            <div className="p-3 rounded-[2px] bg-muted/20 border text-xs space-y-1">
+            <div className="p-3 rounded-sm bg-muted/20 border text-xs space-y-1">
               <div className="font-bold text-foreground">
                 {distribution.recipientName || facility?.name || "—"}
               </div>

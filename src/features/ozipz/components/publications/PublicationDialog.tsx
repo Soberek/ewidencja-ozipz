@@ -310,7 +310,7 @@ export function PublicationDialog({
             placeholder="Dodatkowe informacje..."
             {...register("notes")}
             rows={2}
-            className="w-full rounded-[2px] border border-input bg-background p-2.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
+            className="w-full rounded-sm border border-input bg-background p-2.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
           />
         </div>
       </div>

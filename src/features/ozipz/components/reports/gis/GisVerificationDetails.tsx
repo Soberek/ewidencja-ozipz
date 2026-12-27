@@ -16,7 +16,7 @@ export function GisVerificationDetails({ label, items }: GisVerificationDetailsP
           <span>{label}</span>
           <span className="rounded-full bg-muted px-1.5 font-mono text-[10px] text-foreground">{items.length}</span>
         </summary>
-        <ul className="mt-2 list-disc columns-1 gap-4 space-y-1 rounded-[2px] border border-border bg-card py-2 pl-5 pr-2 text-xs text-muted-foreground sm:columns-2">
+        <ul className="mt-2 list-disc columns-1 gap-4 space-y-1 rounded-sm border border-border bg-card py-2 pl-5 pr-2 text-xs text-muted-foreground sm:columns-2">
           {items.map((item) => (
             <li key={item} className="break-inside-avoid py-0.5 leading-snug">
               {item}

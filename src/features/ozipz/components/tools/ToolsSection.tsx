@@ -28,10 +28,10 @@ function ToolsOverview() {
           <Link
             key={id}
             to={path}
-            className="group rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="group rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Card className="flex h-full items-start gap-3 p-4 transition-colors group-hover:border-primary/40 group-hover:bg-primary/5">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-[3px] bg-primary/10 text-primary">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
                 <Icon className="size-4" />
               </div>
               <div className="min-w-0 flex-1 space-y-0.5">

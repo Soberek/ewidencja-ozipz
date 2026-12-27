@@ -29,7 +29,7 @@ export function LetterHeaderKancelariaCard({
 }: LetterHeaderKancelariaCardProps) {
   return (
     <>
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 bg-muted/20 border border-border/70 rounded-[3px]">
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 p-3 bg-muted/20 border border-border/70 rounded-md">
         <div className="space-y-1">
           <label htmlFor="letter-direction" className="font-bold text-foreground flex items-center gap-1 text-xs">
             {direction === "wychodzace" ? (

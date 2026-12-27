@@ -23,13 +23,13 @@ export function CampaignFormCard({ breakdown, heading }: CampaignFormCardProps) 
   if (!sections.length) return null;
 
   return (
-    <Card className="rounded-[3px] border border-border bg-card shadow-none">
+    <Card className="rounded-md border border-border bg-card shadow-none">
       <CardContent className="space-y-3 p-3.5">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2">
             <ClipboardList className="size-4 text-primary" />
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">Formularz sprawozdania kampanii</h3>
+              <h3 className="text-sm font-semibold text-foreground">Formularz sprawozdania kampanii</h3>
               <p className="text-[11px] text-muted-foreground">
                 Tylko wypełnione pozycje — numeracja jak w formularzu. Pozostałe wpisz jako 0.
               </p>
@@ -41,11 +41,11 @@ export function CampaignFormCard({ breakdown, heading }: CampaignFormCardProps) 
           </Button>
         </div>
 
-        <div className="divide-y divide-border/60 rounded-[3px] border border-border">
+        <div className="divide-y divide-border/60 rounded-md border border-border">
           {sections.map((section) => (
             <div key={section.category}>
               <div className="flex flex-wrap items-baseline gap-x-2 bg-muted/40 px-3 py-1.5">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-foreground">{section.title}</span>
+                <span className="text-[11px] font-semibold text-foreground">{section.title}</span>
                 <span className="text-[11px] text-muted-foreground">z ewidencji: {section.sources.join(", ")}</span>
               </div>
               {section.items.map((item) => (

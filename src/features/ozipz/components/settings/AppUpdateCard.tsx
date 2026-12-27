@@ -40,7 +40,7 @@ export function AppUpdateCard() {
 
   return (
     <Card className="p-4 bg-card border-border shadow-none space-y-3">
-      <h4 className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
+      <h4 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
         <ArrowUpCircle className="size-3.5" /> Wersja i aktualizacje
       </h4>
       {desktop ? (

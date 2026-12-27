@@ -92,7 +92,7 @@ function ImportRowCardInner({ row, programs, campaigns, canLink, onToggle, onUpd
             aria-label="Tytuł publikacji"
             rows={Math.min(3, Math.max(1, Math.ceil(row.title.length / 95)))}
             className={cn(
-              "-mx-1 block w-[calc(100%+0.5rem)] resize-none rounded-[3px] border border-transparent bg-transparent px-1 py-0.5 text-[13px] font-semibold leading-snug text-foreground transition-colors hover:border-input focus:border-ring focus:bg-background focus:outline-none",
+              "-mx-1 block w-[calc(100%+0.5rem)] resize-none rounded-md border border-transparent bg-transparent px-1 py-0.5 text-[13px] font-semibold leading-snug text-foreground transition-colors hover:border-input focus:border-ring focus:bg-background focus:outline-none",
               !row.title.trim() && "border-warning/60 bg-warning/5"
             )}
           />
@@ -126,7 +126,7 @@ function ImportRowCardInner({ row, programs, campaigns, canLink, onToggle, onUpd
         {showMatch && row.match && (
           <div
             className={cn(
-              "flex flex-wrap items-center gap-x-2 gap-y-1 rounded-[3px] border px-2 py-1.5 text-[11px]",
+              "flex flex-wrap items-center gap-x-2 gap-y-1 rounded-md border px-2 py-1.5 text-[11px]",
               row.status === "linked" ? "border-success/25 bg-success/5" : "border-warning/30 bg-warning/5"
             )}
           >

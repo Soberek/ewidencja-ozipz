@@ -166,7 +166,7 @@ export function OzipzSidebar(props: OzipzSidebarProps) {
           onFocus={() => onHoverItem?.(item.path)}
           onClick={() => setSearch("")}
           className={cn(
-            "group relative flex h-8 w-full items-center gap-2.5 rounded-[3px] px-2.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            "group relative flex h-8 w-full items-center gap-2.5 rounded-md px-2.5 text-xs transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
             isCollapsed && "justify-center px-0",
             isActive
               ? "bg-primary/10 font-semibold text-primary before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-r-full before:bg-primary"
@@ -197,8 +197,8 @@ export function OzipzSidebar(props: OzipzSidebarProps) {
         {/* Nagłówek */}
         <div className={cn("flex h-11 shrink-0 items-center border-b border-border px-3", isCollapsed ? "justify-center" : "justify-between gap-2")}>
           {!isCollapsed && (
-            <Link to="/" className="flex min-w-0 items-center gap-2 rounded-[3px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-              <div className="flex size-6 shrink-0 items-center justify-center rounded-[3px] bg-primary text-[11px] font-black text-primary-foreground">
+            <Link to="/" className="flex min-w-0 items-center gap-2 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary text-[11px] font-black text-primary-foreground">
                 OZ
               </div>
               <div className="min-w-0 leading-tight">
@@ -213,7 +213,7 @@ export function OzipzSidebar(props: OzipzSidebarProps) {
               onClick={onToggleCollapse}
               aria-label={isCollapsed ? "Rozwiń menu" : "Zwiń menu"}
               title={isCollapsed ? undefined : "Zwiń menu (Ctrl+B)"}
-              className="flex size-7 shrink-0 items-center justify-center rounded-[3px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+              className="flex size-7 shrink-0 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
             >
               {isCollapsed ? <PanelLeftOpen className="size-4" /> : <PanelLeftClose className="size-4" />}
             </button>
@@ -228,7 +228,7 @@ export function OzipzSidebar(props: OzipzSidebarProps) {
               aria-label={isCollapsed ? "Nowe działanie" : undefined}
               onMouseEnter={() => onHoverItem?.(NEW_ACTION_PATH)}
               className={cn(
-                "flex h-8 items-center justify-center gap-1.5 rounded-[3px] bg-primary text-xs font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
+                "flex h-8 items-center justify-center gap-1.5 rounded-md bg-primary text-xs font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
                 isCollapsed ? "size-8" : "w-full"
               )}
             >
@@ -243,7 +243,7 @@ export function OzipzSidebar(props: OzipzSidebarProps) {
                 type="button"
                 onClick={openSearchFromCollapsed}
                 aria-label="Szukaj modułu"
-                className="flex size-8 items-center justify-center rounded-[3px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                className="flex size-8 items-center justify-center rounded-md text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
               >
                 <Search className="size-4" />
               </button>
@@ -259,7 +259,7 @@ export function OzipzSidebar(props: OzipzSidebarProps) {
                 onKeyDown={handleSearchKeyDown}
                 placeholder="Przejdź do modułu…"
                 aria-label="Szukaj modułu"
-                className="h-7 w-full rounded-[3px] border border-border bg-muted/40 pl-7 pr-7 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary/50 focus:bg-background focus:outline-none focus:ring-2 focus:ring-ring/30 [&::-webkit-search-cancel-button]:hidden"
+                className="h-7 w-full rounded-md border border-border bg-muted/40 pl-7 pr-7 text-xs text-foreground placeholder:text-muted-foreground focus:border-primary/50 focus:bg-background focus:outline-none focus:ring-2 focus:ring-ring/30 [&::-webkit-search-cancel-button]:hidden"
               />
               {search && (
                 <button
@@ -269,7 +269,7 @@ export function OzipzSidebar(props: OzipzSidebarProps) {
                     searchRef.current?.focus();
                   }}
                   aria-label="Wyczyść wyszukiwanie"
-                  className="absolute right-1 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-[2px] text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+                  className="absolute right-1 top-1/2 flex size-5 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
                 >
                   <X className="size-3" />
                 </button>
@@ -296,7 +296,7 @@ export function OzipzSidebar(props: OzipzSidebarProps) {
                     disabled={!!query}
                     aria-expanded={isGroupOpen}
                     aria-controls={listId}
-                    className="group/heading mb-1 flex w-full items-center gap-1 rounded-[3px] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/70 transition-colors hover:text-foreground disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+                    className="group/heading mb-1 flex w-full items-center gap-1 rounded-md px-2.5 py-0.5 text-[11px] font-semibold text-muted-foreground transition-colors hover:text-foreground disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
                   >
                     <span className="flex-1 truncate text-left">{group.label}</span>
                     {!isGroupOpen && containsActive && <span className="size-1.5 rounded-full bg-primary" aria-hidden="true" />}

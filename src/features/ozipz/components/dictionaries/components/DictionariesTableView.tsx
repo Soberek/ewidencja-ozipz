@@ -175,7 +175,7 @@ export function DictionariesTableView({
           return (
             <Tooltip>
               <TooltipTrigger asChild>
-                <span className="inline-flex cursor-help items-center rounded-[2px] bg-blue-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
+                <span className="inline-flex cursor-help items-center rounded-sm bg-blue-50 px-1.5 py-0.5 font-mono text-[11px] font-semibold tabular-nums text-blue-700 dark:bg-blue-950/60 dark:text-blue-300">
                   {usage.total}
                 </span>
               </TooltipTrigger>

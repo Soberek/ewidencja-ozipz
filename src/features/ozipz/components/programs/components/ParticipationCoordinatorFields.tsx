@@ -85,7 +85,7 @@ export function ParticipationCoordinatorFields({
   };
 
   return (
-    <div className="space-y-2.5 rounded-[3px] border border-border/70 bg-muted/20 p-3">
+    <div className="space-y-2.5 rounded-md border border-border/70 bg-muted/20 p-3">
       <div className="space-y-1">
         <div className="flex items-center justify-between gap-2">
           <label htmlFor={selectId} className="flex items-center gap-1.5 text-xs font-bold text-foreground">
@@ -193,7 +193,7 @@ export function ParticipationCoordinatorFields({
       )}
 
       {!draft && unlinkedName && (
-        <div role="status" className="space-y-1.5 rounded-[3px] border border-amber-500/30 bg-amber-500/5 p-2 text-[11px] text-amber-800 dark:text-amber-300">
+        <div role="status" className="space-y-1.5 rounded-md border border-amber-500/30 bg-amber-500/5 p-2 text-[11px] text-amber-800 dark:text-amber-300">
           <p className="flex items-start gap-1.5">
             <AlertTriangle className="mt-0.5 size-3.5 shrink-0" />
             <span>

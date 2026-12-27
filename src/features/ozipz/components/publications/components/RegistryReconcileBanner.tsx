@@ -44,7 +44,7 @@ export function RegistryReconcileBanner() {
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-3 rounded-[3px] border border-info/25 bg-info/5 px-3 py-2 text-xs">
+      <div className="flex flex-wrap items-center gap-3 rounded-md border border-info/25 bg-info/5 px-3 py-2 text-xs">
         <DatabaseZap className="size-4 shrink-0 text-info" />
         <p className="min-w-0 flex-1 text-foreground">
           <strong>{plan.create.length}</strong> publikacji jest zapisanych tylko jako działania „Publikacja media”, bez wpisu w tej ewidencji

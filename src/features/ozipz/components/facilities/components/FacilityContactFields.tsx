@@ -14,7 +14,7 @@ const labelClass = "flex items-center gap-1 text-[11px] font-semibold text-muted
 export function FacilityContactFields({ register, errors }: FacilityContactFieldsProps) {
   return (
     <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-      <fieldset className="space-y-2 rounded-[3px] border border-border/70 p-3">
+      <fieldset className="space-y-2 rounded-md border border-border/70 p-3">
         <legend className="px-1 text-xs font-bold text-foreground">Kontakt placówki (sekretariat)</legend>
         <div className="space-y-1">
           <label htmlFor="facility-email" className={labelClass}><Mail className="size-3" />E-mail</label>
@@ -27,7 +27,7 @@ export function FacilityContactFields({ register, errors }: FacilityContactField
         </div>
       </fieldset>
 
-      <fieldset className="space-y-2 rounded-[3px] border border-border/70 p-3">
+      <fieldset className="space-y-2 rounded-md border border-border/70 p-3">
         <legend className="px-1 text-xs font-bold text-foreground">Koordynator programów OZiPZ</legend>
         <div className="space-y-1">
           <label htmlFor="facility-coordinator" className={labelClass}><User className="size-3" />Imię i nazwisko</label>

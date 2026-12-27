@@ -75,11 +75,11 @@ export function ReportSummaryTab({
       )}
 
       {/* 2. Monthly Breakdown Table */}
-      <Card className="rounded-[3px] border border-border bg-card shadow-none">
+      <Card className="rounded-md border border-border bg-card shadow-none">
         <CardContent className="space-y-2 p-3.5">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+              <h3 className="text-sm font-semibold text-foreground">
                 Podsumowanie miesięczne
               </h3>
               <p className="text-[11px] text-muted-foreground">
@@ -121,11 +121,11 @@ export function ReportSummaryTab({
       </Card>
 
       {/* 3. Program Breakdown Table */}
-      <Card className="rounded-[3px] border border-border bg-card shadow-none">
+      <Card className="rounded-md border border-border bg-card shadow-none">
         <CardContent className="space-y-2 p-3.5">
           <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+              <h3 className="text-sm font-semibold text-foreground">
                 Statystyki programowe
               </h3>
               <p className="text-[11px] text-muted-foreground">

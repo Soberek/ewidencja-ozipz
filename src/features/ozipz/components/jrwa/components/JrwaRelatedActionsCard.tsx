@@ -14,9 +14,9 @@ export function JrwaRelatedActionsCard({ relatedActions }: JrwaRelatedActionsCar
   );
 
   return (
-    <div className="p-3.5 bg-muted/20 border border-border/80 rounded-[3px] space-y-2">
+    <div className="p-3.5 bg-muted/20 border border-border/80 rounded-md space-y-2">
       <div className="flex items-center justify-between">
-        <span className="font-bold text-[11px] text-muted-foreground uppercase tracking-wider block">
+        <span className="font-semibold text-[11px] text-muted-foreground block">
           Powiązane Działania Edukacyjne ({relatedActions.length})
         </span>
         {requiresEzd ? (
@@ -40,7 +40,7 @@ export function JrwaRelatedActionsCard({ relatedActions }: JrwaRelatedActionsCar
         {relatedActions.map((act) => (
           <div
             key={act.id}
-            className="flex items-center justify-between p-2 rounded-[2px] bg-background border border-border text-xs"
+            className="flex items-center justify-between p-2 rounded-sm bg-background border border-border text-xs"
           >
             <div className="min-w-0 flex-1 mr-2">
               <p className="font-semibold text-foreground truncate">{act.title}</p>

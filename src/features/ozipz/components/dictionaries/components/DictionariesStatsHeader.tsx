@@ -53,7 +53,7 @@ function Stat({
       <button
         type="button"
         onClick={onClick}
-        className="flex items-center gap-1.5 rounded-[3px] px-1.5 py-0.5 -mx-1.5 hover:bg-muted cursor-pointer"
+        className="flex items-center gap-1.5 rounded-md px-1.5 py-0.5 -mx-1.5 hover:bg-muted cursor-pointer"
         title="Pokaż tylko nieużywane pozycje"
       >
         {content}
@@ -79,9 +79,9 @@ export function DictionariesStatsHeader({
   const unusedCount = usedCount === undefined ? undefined : totalCount - usedCount;
 
   return (
-    <header className="rounded-[3px] border border-border bg-card p-4 select-none">
+    <header className="rounded-md border border-border bg-card p-4 select-none">
       <div className="flex items-start gap-3">
-        <div className="rounded-[3px] bg-muted p-2 text-foreground">
+        <div className="rounded-md bg-muted p-2 text-foreground">
           <Icon className="size-5" />
         </div>
         <div className="min-w-0 flex-1">
@@ -96,7 +96,7 @@ export function DictionariesStatsHeader({
                 <Link
                   key={m.module}
                   to={m.route}
-                  className="inline-flex items-center gap-0.5 rounded-[2px] border border-border px-1.5 py-px font-medium text-foreground hover:bg-muted"
+                  className="inline-flex items-center gap-0.5 rounded-sm border border-border px-1.5 py-px font-medium text-foreground hover:bg-muted"
                 >
                   {m.module}
                   <ArrowUpRight className="size-3 text-muted-foreground" />

@@ -31,7 +31,7 @@ export function DataTablePagination({
               onPageSizeChange(Number(e.target.value));
               onPageChange(1);
             }}
-            className="h-7 px-1.5 py-0.5 rounded-[2px] border border-input bg-background text-xs text-foreground cursor-pointer focus:outline-none focus:ring-1 focus:ring-ring"
+            className="h-7 px-1.5 py-0.5 rounded-sm border border-input bg-card text-xs text-foreground cursor-pointer focus:outline-none focus:ring-1 focus:ring-ring"
           >
             {pageSizeOptions.map((opt) => (
               <option key={opt} value={opt}>

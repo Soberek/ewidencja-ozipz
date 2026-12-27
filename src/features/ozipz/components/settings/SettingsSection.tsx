@@ -118,7 +118,7 @@ export function SettingsSection() {
         )}
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-          <div className="p-3 bg-muted/40 rounded-[3px] border border-border/80 space-y-1 text-xs">
+          <div className="p-3 bg-muted/40 rounded-md border border-border/80 space-y-1 text-xs">
             <span className="font-bold block text-foreground flex items-center gap-1.5">
               <HardDrive className="size-3.5 text-primary" /> Lokalizacja Pliku Bazy
             </span>
@@ -137,7 +137,7 @@ export function SettingsSection() {
             )}
           </div>
 
-          <div className="p-3 bg-muted/40 rounded-[3px] border border-border/80 space-y-1 text-xs">
+          <div className="p-3 bg-muted/40 rounded-md border border-border/80 space-y-1 text-xs">
             <span className="font-bold block text-foreground flex items-center gap-1.5">
               <Database className="size-3.5 text-primary" /> Integralność Referencyjna
             </span>
@@ -157,7 +157,7 @@ export function SettingsSection() {
       {databaseInfo?.mode === "tauri-sqlite" && <AutoBackupCard />}
 
       <Card className="p-4 bg-card border-border shadow-none space-y-3">
-        <h4 className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
+        <h4 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
           <Download className="size-3.5" /> Kopia zapasowa i odzyskiwanie
         </h4>
         <p className="text-xs text-muted-foreground">

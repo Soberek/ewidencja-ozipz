@@ -193,7 +193,7 @@ export function DataTable<T>({
   const total = totalCount ?? data.length;
 
   return (
-    <div className={cn("border border-border rounded-[3px] overflow-hidden bg-card shadow-none select-none", className)}>
+    <div className={cn("border border-border rounded-lg overflow-hidden bg-card shadow-xs select-none", className)}>
       {/* Top Toolbar */}
       <DataTableToolbar
         presetFilters={presetFilters}
@@ -221,7 +221,7 @@ export function DataTable<T>({
       {isLoading ? (
         <div className="p-6 space-y-2">
           {Array.from({ length: 5 }).map((_, i) => (
-            <div key={i} className="h-8 bg-muted/40 animate-pulse rounded-[2px]" />
+            <div key={i} className="h-8 bg-muted/40 animate-pulse rounded-sm" />
           ))}
         </div>
       ) : paginatedData.length === 0 ? (

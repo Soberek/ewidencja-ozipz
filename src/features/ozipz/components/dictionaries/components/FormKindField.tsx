@@ -25,7 +25,7 @@ interface FormKindFieldProps {
 
 export function FormKindField({ field, error, kind, changedWhileUsed }: FormKindFieldProps) {
   return (
-    <div className="space-y-1.5 p-3 bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-800/40 rounded-[3px]">
+    <div className="space-y-1.5 p-3 bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-800/40 rounded-md">
       <label htmlFor="dictionary-form-kind" className="text-xs font-semibold text-foreground flex items-center gap-1.5">
         <ClipboardList className="size-3.5 text-blue-600" />
         <span>Rodzaj formy <span className="text-destructive">*</span></span>
@@ -33,7 +33,7 @@ export function FormKindField({ field, error, kind, changedWhileUsed }: FormKind
       <select
         id="dictionary-form-kind"
         {...field}
-        className="w-full h-8 rounded-[2px] border border-input bg-background px-2.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary font-medium"
+        className="w-full h-8 rounded-sm border border-input bg-background px-2.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary font-medium"
       >
         <option value="">-- Wybierz rodzaj formy --</option>
         {FORM_KIND_IDS.map((id) => <option key={id} value={id}>{FORM_KINDS[id].label}</option>)}

@@ -32,7 +32,7 @@ const PROGRAM_TYPES: ReadonlyArray<{ value: GisProgramType; label: string }> = [
 
 const pillClass = (active: boolean) =>
   cn(
-    "inline-flex cursor-pointer items-center gap-1.5 rounded-[2px] px-2.5 py-1 text-xs font-semibold transition-colors",
+    "inline-flex cursor-pointer items-center gap-1.5 rounded-sm px-2.5 py-1 text-xs font-semibold transition-colors",
     active ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-muted hover:text-foreground"
   );
 
@@ -57,27 +57,27 @@ export function ReportGisTab({ actions, facilities, year, months }: ReportGisTab
 
   return (
     <div className="space-y-3">
-      <Card className="rounded-[3px] border border-border shadow-none">
+      <Card className="rounded-md border border-border shadow-none">
         <CardContent className="flex flex-col gap-2 p-3.5 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-[3px] border border-primary/30 bg-primary/10 text-primary">
+            <div className="flex size-9 items-center justify-center rounded-md border border-primary/30 bg-primary/10 text-primary">
               <ClipboardList className="size-5" />
             </div>
             <div>
-              <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">Sprawozdanie kwartalne GIS</h3>
+              <h3 className="text-sm font-semibold text-foreground">Sprawozdanie kwartalne GIS</h3>
               <p className="text-[11px] text-muted-foreground">
                 Art. 6 · okres: {periodLabel} · kwartał wybierz w polu „Zakres” powyżej
               </p>
             </div>
           </div>
-          <Badge variant="outline" className="h-7 rounded-[2px] px-3 font-mono text-xs font-bold">
+          <Badge variant="outline" className="h-7 rounded-sm px-3 font-mono text-xs font-bold">
             {stats.categorizedActions} działań · {stats.categorizedRecipients.toLocaleString("pl-PL")} odbiorców
           </Badge>
         </CardContent>
       </Card>
 
       {stats.totalActions === 0 ? (
-        <div className="flex items-center gap-2.5 rounded-[3px] border border-amber-200 bg-amber-50/80 p-4 text-xs font-medium text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+        <div className="flex items-center gap-2.5 rounded-md border border-amber-200 bg-amber-50/80 p-4 text-xs font-medium text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
           <AlertTriangle className="size-4 shrink-0 text-amber-600" />
           Brak działań w wybranym okresie. Zmień rok lub zakres miesięcy.
         </div>
@@ -85,10 +85,10 @@ export function ReportGisTab({ actions, facilities, year, months }: ReportGisTab
         <>
           <GisCategorizationPanel stats={stats} />
 
-          <Card className="rounded-[3px] border border-border shadow-none">
+          <Card className="rounded-md border border-border shadow-none">
             <CardContent className="space-y-4 p-3.5">
               <div className="flex flex-col gap-2">
-                <div role="tablist" aria-label="Obszar sprawozdania" className="flex flex-wrap gap-0.5 rounded-[3px] border border-border bg-muted/40 p-0.5">
+                <div role="tablist" aria-label="Obszar sprawozdania" className="flex flex-wrap gap-0.5 rounded-md border border-border bg-muted/40 p-0.5">
                   {GIS_REPORT_CATEGORIES.map((category) => {
                     const count = reports[category.id].programowe.liczbaDzialan + reports[category.id].nieprogramowe.liczbaDzialan;
                     const active = category.id === activeConfig.id;
@@ -110,7 +110,7 @@ export function ReportGisTab({ actions, facilities, year, months }: ReportGisTab
                     );
                   })}
                 </div>
-                <div role="tablist" aria-label="Typ interwencji" className="inline-flex w-fit gap-0.5 rounded-[3px] border border-border bg-muted/40 p-0.5">
+                <div role="tablist" aria-label="Typ interwencji" className="inline-flex w-fit gap-0.5 rounded-md border border-border bg-muted/40 p-0.5">
                   {PROGRAM_TYPES.map((type) => (
                     <button
                       key={type.value}

@@ -8,7 +8,7 @@ export interface IzrzSheetEditorProps {
 }
 
 const FIELD_CLASS =
-  "w-full resize-y rounded-[3px] border border-dashed border-gray-300 bg-transparent px-2 py-1.5 text-xs leading-relaxed text-gray-900 placeholder:text-gray-400 hover:border-gray-400 focus:border-solid focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
+  "w-full resize-y rounded-md border border-dashed border-gray-300 bg-transparent px-2 py-1.5 text-xs leading-relaxed text-gray-900 placeholder:text-gray-400 hover:border-gray-400 focus:border-solid focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20";
 
 function rowsFor(value: string, min: number): number {
   const estimated = value.split("\n").reduce((acc, line) => acc + Math.max(1, Math.ceil(line.length / 95)), 0);
@@ -68,7 +68,7 @@ export function IzrzSheetEditor({ data, onChange }: IzrzSheetEditorProps) {
           <div className="flex items-center justify-end gap-1 text-xs font-medium">
             <input
               aria-label="Miejscowość"
-              className="w-36 rounded-[3px] border border-dashed border-gray-300 bg-transparent px-1.5 py-0.5 text-right text-xs text-gray-900 hover:border-gray-400 focus:border-solid focus:border-primary focus:outline-none"
+              className="w-36 rounded-md border border-dashed border-gray-300 bg-transparent px-1.5 py-0.5 text-right text-xs text-gray-900 hover:border-gray-400 focus:border-solid focus:border-primary focus:outline-none"
               value={data.city}
               onChange={(e) => onChange({ city: e.target.value })}
             />
@@ -134,7 +134,7 @@ export function IzrzSheetEditor({ data, onChange }: IzrzSheetEditorProps) {
                 type="number"
                 min={0}
                 aria-label="Liczba osób objętych zadaniem"
-                className="w-20 rounded-[3px] border border-dashed border-gray-300 bg-transparent px-1.5 py-0.5 font-black text-emerald-800 hover:border-gray-400 focus:border-solid focus:border-primary focus:outline-none"
+                className="w-20 rounded-md border border-dashed border-gray-300 bg-transparent px-1.5 py-0.5 font-black text-emerald-800 hover:border-gray-400 focus:border-solid focus:border-primary focus:outline-none"
                 value={data.viewerCount}
                 onChange={(e) => onChange({ viewerCount: Math.max(0, Number(e.target.value) || 0) })}
               />

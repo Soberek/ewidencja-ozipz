@@ -77,10 +77,10 @@ export function TargetsComplianceTable({ rows, viewMode, onCellChange, summary }
   const lastMonth = summary.lastReportedMonth;
 
   return (
-    <div className="overflow-x-auto rounded-[3px] border border-border bg-background shadow-xs select-none">
+    <div className="overflow-x-auto rounded-md border border-border bg-background shadow-xs select-none">
       <table className="w-full text-xs text-left border-collapse min-w-[900px]">
         <thead>
-          <tr className="bg-muted/50 border-b border-border text-[11px] font-bold uppercase tracking-wider text-muted-foreground">
+          <tr className="bg-muted/50 border-b border-border text-[11px] font-semibold text-muted-foreground">
             <th rowSpan={3} className="py-2.5 px-3 w-32 border-r border-border">
               {isCumulative ? "Od stycznia do" : "Miesiąc"}
             </th>

@@ -13,7 +13,7 @@ export function FacilityEducationTypesField({ selected, onChange }: FacilityEduc
   const toggle = (type: string) => onChange(selected.includes(type) ? selected.filter((t) => t !== type) : [...selected, type]);
 
   return (
-    <div className="space-y-1.5 rounded-[3px] border border-border/70 bg-muted/20 p-3">
+    <div className="space-y-1.5 rounded-md border border-border/70 bg-muted/20 p-3">
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-1.5 text-xs font-bold text-foreground">
           <GraduationCap className="size-3.5 text-primary" />

@@ -33,25 +33,25 @@ export function MiernikAnnexProgramsTable({ aggregatedData }: MiernikAnnexProgra
   }, [aggregatedData]);
 
   return (
-    <Card className="rounded-[3px] border border-border/80 bg-card shadow-none">
+    <Card className="rounded-md border border-border/80 bg-card shadow-none">
       <CardContent className="space-y-2 p-3.5">
         <div className="flex items-center justify-between">
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+            <h3 className="text-sm font-semibold text-foreground">
               Zestawienie Programów i Akcji Zdrowotnych (Dane do Załącznika nr 1 / Edu-Report)
             </h3>
             <p className="text-[11px] text-muted-foreground">
               Programy profilaktyczne oraz interwencje nieprogramowe.
             </p>
           </div>
-          <Badge variant="outline" className="rounded-[2px] font-mono text-[10px]">
+          <Badge variant="outline" className="rounded-sm font-mono text-[10px]">
             {rows.length} pozycji
           </Badge>
         </div>
 
-        <div className="overflow-x-auto rounded-[3px] border border-border/80 bg-card">
+        <div className="overflow-x-auto rounded-md border border-border/80 bg-card">
           <table className="w-full min-w-[720px] border-collapse text-left text-xs">
-            <thead className="border-b border-border bg-muted/40 text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground">
+            <thead className="border-b border-border bg-muted/40 text-[11px] font-semibold text-muted-foreground">
               <tr>
                 <th scope="col" className="w-12 px-3 py-2 text-center">
                   Lp.
@@ -95,7 +95,7 @@ export function MiernikAnnexProgramsTable({ aggregatedData }: MiernikAnnexProgra
             </tbody>
             <tfoot className="border-t-2 border-border bg-muted/30 font-bold">
               <tr>
-                <td colSpan={3} className="px-3 py-2.5 text-xs uppercase tracking-wider text-foreground">
+                <td colSpan={3} className="px-3 py-2.5 text-xs text-foreground">
                   Razem Działania Edukacyjne (20.5.1.W)
                 </td>
                 <td className="px-3 py-2.5 text-right font-mono text-sm text-foreground">

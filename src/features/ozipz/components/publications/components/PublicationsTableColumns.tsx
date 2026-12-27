@@ -115,7 +115,7 @@ export function createPublicationColumns({
               onOpenAction?.(row);
             }}
             disabled={!onOpenAction}
-            className="inline-flex items-center gap-1 rounded-[2px] border border-success/25 bg-success/10 px-1.5 py-0.5 text-[10px] font-bold text-success hover:bg-success/20 disabled:cursor-default"
+            className="inline-flex items-center gap-1 rounded-sm border border-success/25 bg-success/10 px-1.5 py-0.5 text-[10px] font-bold text-success hover:bg-success/20 disabled:cursor-default"
             title="Publikacja ma powiązane działanie edukacyjne – kliknij, aby je otworzyć"
           >
             <ClipboardCheck className="size-3" /> Powiązane

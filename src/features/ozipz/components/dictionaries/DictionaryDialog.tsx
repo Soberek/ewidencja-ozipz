@@ -273,7 +273,7 @@ export function DictionaryDialog({
     >
       <div className="space-y-4">
         {editingItem && (
-          <div className="flex items-center gap-2 rounded-[3px] border border-border bg-muted/30 px-3 py-2 text-[11px] text-muted-foreground">
+          <div className="flex items-center gap-2 rounded-md border border-border bg-muted/30 px-3 py-2 text-[11px] text-muted-foreground">
             <Info className="size-3.5 shrink-0" />
             {editingUsage?.total ? (
               <span>
@@ -397,7 +397,7 @@ export function DictionaryDialog({
         />
 
         {renamedWhileUsed && (
-          <div className="flex gap-2 rounded-[3px] border border-amber-300 bg-amber-50 p-2.5 text-[11px] text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+          <div className="flex gap-2 rounded-md border border-amber-300 bg-amber-50 p-2.5 text-[11px] text-amber-900 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
             <AlertTriangle className="size-4 shrink-0" />
             <span>
               Pozycja jest używana w {editingUsage?.total} rekordach, które przechowują dotychczasową wartość (
@@ -416,7 +416,7 @@ export function DictionaryDialog({
             placeholder="Dodatkowy opis kontekstu użycia, grupy docelowej lub wytycznych metodycznych..."
             {...register("description")}
             rows={3}
-            className="w-full rounded-[2px] border border-input bg-background p-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
+            className="w-full rounded-sm border border-input bg-background p-2 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
           />
         </div>
 

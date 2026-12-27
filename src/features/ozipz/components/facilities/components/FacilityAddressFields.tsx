@@ -44,7 +44,7 @@ export function FacilityAddressFields({
   }, [locationTypes, currentType]);
 
   return (
-    <div className="space-y-3 rounded-[3px] border border-border/70 p-3">
+    <div className="space-y-3 rounded-md border border-border/70 p-3">
       <p className="flex items-center gap-1.5 text-xs font-bold text-foreground">
         <MapPin className="size-3.5 text-primary" />
         Typ, lokalizacja i organ prowadzący

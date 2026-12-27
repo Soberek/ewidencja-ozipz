@@ -28,7 +28,7 @@ interface SpreadsheetImportDialogProps<T> {
 function IssueList({ issues, tone }: { issues: ImportIssue[]; tone: "error" | "warning" }) {
   if (issues.length === 0) return null;
   return (
-    <ul className={`max-h-40 overflow-y-auto rounded-[3px] border p-2 text-xs space-y-0.5 ${tone === "error" ? "border-destructive/30 bg-destructive/5" : "border-amber-500/30 bg-amber-500/5"}`}>
+    <ul className={`max-h-40 overflow-y-auto rounded-md border p-2 text-xs space-y-0.5 ${tone === "error" ? "border-destructive/30 bg-destructive/5" : "border-amber-500/30 bg-amber-500/5"}`}>
       {issues.map((issue) => (
         <li key={`${issue.row}-${issue.message}`}>Wiersz {issue.row}: {issue.message}</li>
       ))}

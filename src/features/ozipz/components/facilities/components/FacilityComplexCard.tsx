@@ -33,7 +33,7 @@ export function FacilityComplexCard({
   }, [availableComplexes]);
 
   return (
-    <div className="p-3 bg-muted/40 rounded-[3px] border border-border/70 space-y-3">
+    <div className="p-3 bg-muted/40 rounded-md border border-border/70 space-y-3">
       <div className="flex items-center justify-between">
         <label className="text-xs font-bold text-foreground flex items-center gap-1.5">
           <Layers className="size-3.5 text-primary" />
@@ -43,7 +43,7 @@ export function FacilityComplexCard({
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="flex items-center gap-2 p-2 rounded-[2px] bg-background border border-border/60">
+        <div className="flex items-center gap-2 p-2 rounded-sm bg-background border border-border/60">
           <input
             type="checkbox"
             id="isComplexCheckbox"
@@ -79,7 +79,7 @@ export function FacilityComplexCard({
       </div>
 
       {parentFacilityId && !isComplex && (
-        <div className="flex items-center gap-1.5 text-[11px] text-primary bg-primary/10 p-2 rounded-[2px]">
+        <div className="flex items-center gap-1.5 text-[11px] text-primary bg-primary/10 p-2 rounded-sm">
           <Sparkles className="size-3.5 shrink-0" />
           <span>
             Dane adresowe mogą zostać automatycznie zsynchronizowane z wybranym Zespołem Szkół.

@@ -70,7 +70,7 @@ export function HistorySection() {
       <FilterBar
         actions={entries && <ResultsCount shown={entries.length} total={entries.length} label={view === "trash" ? "W koszu" : "Zmian"} />}
       >
-        <div role="tablist" aria-label="Widok historii" className="inline-flex rounded-[3px] border border-border p-0.5">
+        <div role="tablist" aria-label="Widok historii" className="inline-flex rounded-md border border-border p-0.5">
           {([["trash", "Kosz", Trash2], ["all", "Wszystkie zmiany", History]] as const).map(([id, label, Icon]) => (
             <button
               key={id}
@@ -78,7 +78,7 @@ export function HistorySection() {
               role="tab"
               aria-selected={view === id}
               onClick={() => { setView(id); setLimit(PAGE_SIZE); }}
-              className={`flex h-7 items-center gap-1.5 rounded-[2px] px-2.5 text-xs font-semibold cursor-pointer ${view === id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
+              className={`flex h-7 items-center gap-1.5 rounded-sm px-2.5 text-xs font-semibold cursor-pointer ${view === id ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"}`}
             >
               <Icon className="size-3.5" /> {label}
             </button>
@@ -104,7 +104,7 @@ export function HistorySection() {
         />
       ) : (
         <>
-          <ul className="divide-y divide-border rounded-[3px] border border-border bg-card">
+          <ul className="divide-y divide-border rounded-md border border-border bg-card">
             {entries.map((entry) => (
               <ChangeLogRow key={entry.id} entry={entry} isBusy={isBusy} onRestore={(item) => void askRestore(item)} />
             ))}

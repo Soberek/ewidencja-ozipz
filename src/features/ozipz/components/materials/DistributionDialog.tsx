@@ -224,7 +224,7 @@ export function DistributionDialog({
     >
       <div className="space-y-4 text-xs">
         {actions.length > 0 && (
-          <div className="p-3 bg-primary/5 border border-primary/20 rounded-[3px] space-y-1.5">
+          <div className="p-3 bg-primary/5 border border-primary/20 rounded-md space-y-1.5">
             <label htmlFor="distribution-action" className="font-bold text-foreground flex items-center gap-1.5 text-xs">
               <Layers className="size-3.5 text-primary" />
               <span>Powiązane Zadanie Źródłowe (Działanie Edukacyjne)</span>

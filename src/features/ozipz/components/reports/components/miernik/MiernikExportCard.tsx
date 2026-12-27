@@ -48,14 +48,14 @@ export function MiernikExportCard({
   onExportFullWorkbook,
 }: MiernikExportCardProps) {
   return (
-    <Card className="rounded-[3px] border border-border/80 bg-gradient-to-br from-card via-card to-muted/20 shadow-none p-4 space-y-3.5">
+    <Card className="rounded-md border border-border/80 bg-gradient-to-br from-card via-card to-muted/20 shadow-none p-4 space-y-3.5">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border/60 pb-2.5">
         <div className="flex items-center gap-2">
           <div className="p-1.5 bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300 rounded">
             <FileSpreadsheet className="size-4" />
           </div>
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+            <h3 className="text-sm font-semibold text-foreground">
               Pliki Excel i załączniki
             </h3>
             <p className="text-[11px] text-muted-foreground">
@@ -83,7 +83,7 @@ export function MiernikExportCard({
             aria-label="Stacja Sanitarno-Epidemiologiczna"
             value={stationName}
             onChange={(e) => onStationNameChange(e.target.value)}
-            className="h-8 px-2 rounded-[2px] border border-input bg-background text-xs font-medium text-foreground w-full focus:outline-none"
+            className="h-8 px-2 rounded-sm border border-input bg-background text-xs font-medium text-foreground w-full focus:outline-none"
           >
             {STATION_COUNTIES.map((c) => (
               <option key={c} value={c}>

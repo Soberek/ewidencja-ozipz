@@ -335,7 +335,7 @@ export function ContactDialog({
         {duplicates.length > 0 && (
           <div
             role="status"
-            className="rounded-[3px] border border-amber-500/30 bg-amber-500/5 p-2.5 text-[11px] text-amber-800 dark:text-amber-300"
+            className="rounded-md border border-amber-500/30 bg-amber-500/5 p-2.5 text-[11px] text-amber-800 dark:text-amber-300"
           >
             <p className="flex items-center gap-1.5 font-semibold">
               <AlertTriangle className="size-3.5 shrink-0" />
@@ -362,7 +362,7 @@ export function ContactDialog({
             placeholder="Dni i godziny kontaktu, preferowana forma kontaktu, koordynowane programy..."
             {...register("notes")}
             rows={2}
-            className="w-full rounded-[2px] border border-input bg-background p-2.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
+            className="w-full rounded-sm border border-input bg-background p-2.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary resize-none"
           />
         </div>
       </div>

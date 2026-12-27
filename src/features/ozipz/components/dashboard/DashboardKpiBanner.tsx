@@ -95,7 +95,7 @@ export function DashboardKpiBanner({ actions, programs, participations, schedule
             type="button"
             aria-label={actionLabel}
             onClick={() => onNavigateTab(tab)}
-            className="absolute inset-0 cursor-pointer rounded-[3px] focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            className="absolute inset-0 cursor-pointer rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           />
         </Card>
       ))}

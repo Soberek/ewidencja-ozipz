@@ -30,9 +30,9 @@ export function DashboardDeadlinesCard({ deadlines }: DashboardDeadlinesCardProp
   };
 
   return (
-    <Card className="p-3.5 bg-card border border-border rounded-[3px] shadow-none space-y-2.5">
+    <Card className="p-3.5 bg-card border border-border rounded-md shadow-none space-y-2.5">
       <div className="flex items-center justify-between gap-2">
-        <h3 className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
+        <h3 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
           <AlarmClock className="size-3.5 text-primary" />
           Terminy
         </h3>
@@ -53,7 +53,7 @@ export function DashboardDeadlinesCard({ deadlines }: DashboardDeadlinesCardProp
                   type="button"
                   onClick={() => open(item)}
                   title={item.detail}
-                  className="flex w-full cursor-pointer items-start gap-2 rounded-[3px] px-1.5 py-2 text-left text-xs transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring"
+                  className="flex w-full cursor-pointer items-start gap-2 rounded-md px-1.5 py-2 text-left text-xs transition-colors hover:bg-muted/40 focus-visible:ring-2 focus-visible:ring-ring"
                 >
                   <Icon className="mt-0.5 size-3.5 shrink-0 text-muted-foreground" />
                   <span className="min-w-0 flex-1 space-y-1">

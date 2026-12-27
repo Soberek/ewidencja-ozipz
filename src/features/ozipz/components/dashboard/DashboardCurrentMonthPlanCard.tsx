@@ -150,19 +150,19 @@ export function DashboardCurrentMonthPlanCard({
   };
 
   return (
-    <Card className="p-3.5 bg-card border border-border rounded-[3px] shadow-none space-y-2.5">
+    <Card className="p-3.5 bg-card border border-border rounded-md shadow-none space-y-2.5">
       {/* Header with Month Navigation */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-1.5">
           <Calendar className="size-3.5 shrink-0 text-primary" />
-          <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+          <h3 className="text-sm font-semibold text-foreground">
             Plan pracy
           </h3>
         </div>
 
         <div className="flex items-center flex-wrap gap-1">
           {!isCurrentMonth && (
-            <Button variant="ghost" size="sm" onClick={showCurrentMonth} className="h-6 px-2 text-[11px] font-semibold rounded-[2px]">
+            <Button variant="ghost" size="sm" onClick={showCurrentMonth} className="h-6 px-2 text-[11px] font-semibold rounded-sm">
               Bieżący miesiąc
             </Button>
           )}
@@ -170,7 +170,7 @@ export function DashboardCurrentMonthPlanCard({
             variant="ghost"
             size="sm"
             onClick={handlePrevMonth}
-            className="h-6 w-6 p-0 rounded-[2px]"
+            className="h-6 w-6 p-0 rounded-sm"
             title="Poprzedni miesiąc"
             aria-label="Poprzedni miesiąc"
           >
@@ -183,7 +183,7 @@ export function DashboardCurrentMonthPlanCard({
             variant="ghost"
             size="sm"
             onClick={handleNextMonth}
-            className="h-6 w-6 p-0 rounded-[2px]"
+            className="h-6 w-6 p-0 rounded-sm"
             title="Następny miesiąc"
             aria-label="Następny miesiąc"
           >
@@ -194,7 +194,7 @@ export function DashboardCurrentMonthPlanCard({
             variant="ghost"
             size="sm"
             onClick={() => onNavigateTab("harmonogram")}
-            className="h-6 text-[11px] text-primary hover:bg-primary/10 font-bold gap-0.5 px-1.5 rounded-[2px]"
+            className="h-6 text-[11px] text-primary hover:bg-primary/10 font-bold gap-0.5 px-1.5 rounded-sm"
           >
             Pełny plan <ChevronRight className="size-3" />
           </Button>
@@ -249,7 +249,7 @@ export function DashboardCurrentMonthPlanCard({
       {/* Task List for Selected Month */}
       <div className="space-y-1.5">
         {monthEvents.length === 0 ? (
-          <div className="py-6 text-center text-xs text-muted-foreground border border-dashed border-border rounded-[3px]">
+          <div className="py-6 text-center text-xs text-muted-foreground border border-dashed border-border rounded-md">
             Brak zadań w planie na ten miesiąc.
           </div>
         ) : (

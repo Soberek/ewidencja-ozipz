@@ -30,7 +30,7 @@ function NavButton({ catKey, label, count, isActive, onSelect, icon }: NavButton
       onClick={() => onSelect(catKey)}
       aria-current={isActive ? "page" : undefined}
       className={cn(
-        "group relative flex w-full items-center gap-2 rounded-[3px] px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        "group relative flex w-full items-center gap-2 rounded-md px-2.5 py-1.5 text-left text-xs transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
         isActive
           ? "bg-primary/10 font-semibold text-primary before:absolute before:inset-y-1.5 before:left-0 before:w-[3px] before:rounded-r-full before:bg-primary"
           : "text-foreground hover:bg-muted"
@@ -40,7 +40,7 @@ function NavButton({ catKey, label, count, isActive, onSelect, icon }: NavButton
       <span className="flex-1 font-medium leading-tight">{label}</span>
       <span
         className={cn(
-          "min-w-[1.75rem] rounded-[2px] px-1 py-px text-center font-mono text-[10px] tabular-nums",
+          "min-w-[1.75rem] rounded-sm px-1 py-px text-center font-mono text-[10px] tabular-nums",
           isActive
             ? "bg-primary/15 text-primary"
             : "bg-muted text-muted-foreground"
@@ -95,7 +95,7 @@ export function DictionariesCategoryTabs({
 
       {groups.map((group) => (
         <div key={group.id} className="space-y-0.5">
-          <p className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+          <p className="px-2.5 pb-1 text-[11px] font-semibold text-muted-foreground">
             {group.label}
           </p>
           {group.items.map((item) => (

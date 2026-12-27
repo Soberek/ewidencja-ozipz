@@ -20,7 +20,7 @@ export interface FilterBarProps extends Omit<React.HTMLAttributes<HTMLDivElement
 export function FilterBar({ children, actions, rows, className, ...props }: FilterBarProps) {
   return (
     <div
-      className={cn("rounded-[3px] border border-border bg-card p-2.5 space-y-2 select-none", className)}
+      className={cn("rounded-md border border-border bg-card p-2.5 space-y-2 select-none", className)}
       {...props}
     >
       {(children || actions) && (

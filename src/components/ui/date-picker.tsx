@@ -173,7 +173,7 @@ export function DatePicker({
           aria-required={required || undefined}
           onClick={() => !disabled && setIsOpen((prev) => !prev)}
           className={cn(
-            "flex w-full items-center justify-between gap-1.5 rounded-[3px] border border-input bg-background font-mono transition-colors text-left shadow-none",
+            "flex w-full items-center justify-between gap-1.5 rounded-md border border-input bg-card font-mono transition-colors text-left shadow-none",
             sizeClasses[size],
             disabled
               ? "cursor-not-allowed bg-muted opacity-60 text-muted-foreground"
@@ -206,7 +206,7 @@ export function DatePicker({
             type="button"
             aria-label="Wyczyść datę"
             onClick={handleClear}
-            className="absolute right-7 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-[2px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="absolute right-7 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X className="size-3" />
           </button>

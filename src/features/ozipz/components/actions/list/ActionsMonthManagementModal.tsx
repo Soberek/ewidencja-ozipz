@@ -60,7 +60,7 @@ export function ActionsMonthManagementModal({
           Rok
           <input type="number" min="2000" max="2100" value={year} onChange={(event) => setYear(event.target.value)} className="w-24 rounded border border-border bg-background px-2 py-1" />
         </label>
-        <div className="rounded-[3px] border border-blue-500/20 bg-blue-500/10 p-3 text-xs text-blue-900 dark:text-blue-200">
+        <div className="rounded-md border border-blue-500/20 bg-blue-500/10 p-3 text-xs text-blue-900 dark:text-blue-200">
           <div className="flex items-center gap-2 font-semibold">
             <AlertTriangle className="size-4 text-blue-600 dark:text-blue-400 shrink-0" />
             <span>Integralność Raportów MZ/GIS</span>
@@ -83,7 +83,7 @@ export function ActionsMonthManagementModal({
             return (
               <div
                 key={monthKey}
-                className={`flex items-center justify-between p-2.5 rounded-[3px] border transition-colors ${
+                className={`flex items-center justify-between p-2.5 rounded-md border transition-colors ${
                   isClosed
                     ? "border-destructive/30 bg-destructive/5"
                     : "border-border bg-card"

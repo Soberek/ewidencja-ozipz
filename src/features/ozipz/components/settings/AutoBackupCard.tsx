@@ -50,7 +50,7 @@ export function AutoBackupCard() {
 
   return (
     <Card className="p-4 bg-card border-border shadow-none space-y-3">
-      <h4 className="text-xs font-bold uppercase tracking-wider text-foreground flex items-center gap-1.5">
+      <h4 className="text-sm font-semibold text-foreground flex items-center gap-1.5">
         <History className="size-3.5" /> Kopie automatyczne
       </h4>
       <p className="text-xs text-muted-foreground">
@@ -77,7 +77,7 @@ export function AutoBackupCard() {
       {status && status.backups.length === 0 ? (
         <p className="text-xs text-muted-foreground">Pierwsza kopia powstanie kilkadziesiąt sekund po uruchomieniu aplikacji.</p>
       ) : (
-        <ul className="divide-y divide-border rounded-[3px] border border-border text-xs">
+        <ul className="divide-y divide-border rounded-md border border-border text-xs">
           {status?.backups.map((backup) => (
             <li key={backup.path} className="flex items-center justify-between gap-3 px-3 py-1.5">
               <span className="font-semibold text-foreground">{formatDate(backup.date)}</span>

@@ -133,13 +133,13 @@ export function JrwaCaseDetailsDialog({
       footer={customFooter}
     >
       {/* Ramka ze Znakiem Sprawy i Kopiowaniem */}
-      <div className="p-3 rounded-[3px] bg-background border border-primary/40 flex items-center justify-between gap-3 shadow-none">
+      <div className="p-3 rounded-md bg-background border border-primary/40 flex items-center justify-between gap-3 shadow-none">
             <div className="flex items-center gap-2.5 min-w-0">
-              <div className="p-1.5 rounded-[2px] bg-primary/10 text-primary shrink-0">
+              <div className="p-1.5 rounded-sm bg-primary/10 text-primary shrink-0">
                 <Sparkles className="size-4" />
               </div>
               <div className="min-w-0">
-                <span className="text-[10px] text-muted-foreground font-semibold block uppercase tracking-wider">
+                <span className="text-[11px] text-muted-foreground font-semibold block">
                   Oficjalny Znak Sprawy
                 </span>
                 <span className="font-mono font-black text-base text-primary tracking-wide select-all block truncate">
@@ -169,8 +169,8 @@ export function JrwaCaseDetailsDialog({
       {/* Szczegóły sprawy */}
       <div className="space-y-4 text-xs">
         {/* Tytuł i Przedmiot */}
-        <div className="p-3.5 bg-muted/20 border border-border/80 rounded-[3px] space-y-2">
-            <span className="font-bold text-[11px] text-muted-foreground uppercase tracking-wider block">
+        <div className="p-3.5 bg-muted/20 border border-border/80 rounded-md space-y-2">
+            <span className="font-semibold text-[11px] text-muted-foreground block">
               Przedmiot Sprawy / Tytuł
             </span>
             <p className="text-xs font-semibold text-foreground leading-relaxed">
@@ -180,28 +180,28 @@ export function JrwaCaseDetailsDialog({
 
           {/* Siatka parametrów */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-            <div className="p-2.5 bg-muted/10 border border-border/60 rounded-[3px]">
+            <div className="p-2.5 bg-muted/10 border border-border/60 rounded-md">
               <span className="text-[10px] text-muted-foreground font-semibold block">Hasło JRWA</span>
               <span className="font-mono font-bold text-xs text-foreground mt-0.5 block">
                 {jrwaCase.jrwaSymbol}
               </span>
             </div>
 
-            <div className="p-2.5 bg-muted/10 border border-border/60 rounded-[3px]">
+            <div className="p-2.5 bg-muted/10 border border-border/60 rounded-md">
               <span className="text-[10px] text-muted-foreground font-semibold block">Kolejny Nr w Teczce</span>
               <span className="font-mono font-bold text-xs text-primary mt-0.5 block">
                 #{jrwaCase.caseNumber} / {jrwaCase.year}
               </span>
             </div>
 
-            <div className="p-2.5 bg-muted/10 border border-border/60 rounded-[3px]">
+            <div className="p-2.5 bg-muted/10 border border-border/60 rounded-md">
               <span className="text-[10px] text-muted-foreground font-semibold block">Kategoria Archiwalna</span>
               <span className="font-bold text-xs text-foreground mt-0.5 block">
                 {jrwaCase.archivalCategory || "B5"}
               </span>
             </div>
 
-            <div className="p-2.5 bg-muted/10 border border-border/60 rounded-[3px]">
+            <div className="p-2.5 bg-muted/10 border border-border/60 rounded-md">
               <span className="text-[10px] text-muted-foreground font-semibold block flex items-center gap-1">
                 <Calendar className="size-3 text-primary" /> Data Wszczęcia
               </span>
@@ -210,7 +210,7 @@ export function JrwaCaseDetailsDialog({
               </span>
             </div>
 
-            <div className="p-2.5 bg-muted/10 border border-border/60 rounded-[3px]">
+            <div className="p-2.5 bg-muted/10 border border-border/60 rounded-md">
               <span className="text-[10px] text-muted-foreground font-semibold block flex items-center gap-1">
                 <Clock className="size-3 text-primary" /> Data Zakończenia
               </span>
@@ -219,7 +219,7 @@ export function JrwaCaseDetailsDialog({
               </span>
             </div>
 
-            <div className="p-2.5 bg-muted/10 border border-border/60 rounded-[3px]">
+            <div className="p-2.5 bg-muted/10 border border-border/60 rounded-md">
               <span className="text-[10px] text-muted-foreground font-semibold block flex items-center gap-1">
                 <User className="size-3 text-primary" /> Referent Prowadzący
               </span>
@@ -231,7 +231,7 @@ export function JrwaCaseDetailsDialog({
 
           {/* Podmiot / Placówka i Program */}
           {(jrwaCase.facilityName || jrwaCase.programName) && (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-muted/15 border border-border/70 rounded-[3px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-muted/15 border border-border/70 rounded-md">
               {jrwaCase.facilityName && (
                 <div className="space-y-0.5">
                   <span className="text-[10px] text-muted-foreground font-semibold flex items-center gap-1">
@@ -258,8 +258,8 @@ export function JrwaCaseDetailsDialog({
 
           {/* Dokument Wszczynający */}
           {jrwaCase.initiatingDocument && (
-            <div className="p-3 bg-muted/20 border border-border/60 rounded-[3px] space-y-1">
-              <span className="text-[10px] text-muted-foreground font-bold uppercase tracking-wider flex items-center gap-1">
+            <div className="p-3 bg-muted/20 border border-border/60 rounded-md space-y-1">
+              <span className="text-[11px] text-muted-foreground font-semibold flex items-center gap-1">
                 <FileText className="size-3 text-primary" /> Dokument wszczynający postępowanie
               </span>
               <p className="text-xs font-medium text-foreground">{jrwaCase.initiatingDocument}</p>
@@ -276,7 +276,7 @@ export function JrwaCaseDetailsDialog({
           {jrwaCase.notes && (
             <div className="space-y-1">
               <span className="text-[11px] font-semibold text-muted-foreground">Uwagi do akt:</span>
-              <p className="p-2.5 rounded-[3px] bg-muted/20 border border-border/50 text-xs text-foreground italic">
+              <p className="p-2.5 rounded-md bg-muted/20 border border-border/50 text-xs text-foreground italic">
                 {jrwaCase.notes}
               </p>
             </div>

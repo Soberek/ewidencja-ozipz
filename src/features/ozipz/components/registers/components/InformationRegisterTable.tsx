@@ -99,7 +99,7 @@ export function InformationRegisterTable({
         return (
           <Badge
             variant={isProg ? "default" : "secondary"}
-            className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0"
+            className="text-[11px] font-semibold px-1.5 py-0"
           >
             {isProg ? "programowa" : "nieprogramowa"}
           </Badge>

@@ -44,7 +44,7 @@ export function HealthPromotionPagination({
   const pageItems = getPageItems(currentPage, pageCount);
 
   return (
-    <Card className="rounded-[3px] border border-border bg-card shadow-none">
+    <Card className="rounded-md border border-border bg-card shadow-none">
       <CardContent className="flex flex-col gap-3 p-2.5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs text-muted-foreground">
           {label} <span className="font-semibold text-foreground">{rangeStart}–{rangeEnd}</span> z <span className="font-semibold text-foreground">{itemCount}</span>
@@ -55,7 +55,7 @@ export function HealthPromotionPagination({
             <select
               value={String(pageSize)}
               onChange={(e) => onPageSizeChange(Number(e.target.value))}
-              className="h-7 rounded-[3px] border border-input bg-background px-2 text-xs font-semibold text-foreground"
+              className="h-7 rounded-md border border-input bg-background px-2 text-xs font-semibold text-foreground"
             >
               {pageSizeOptions.map((opt) => (
                 <option key={opt} value={String(opt)}>
@@ -68,7 +68,7 @@ export function HealthPromotionPagination({
             <Button
               size="icon"
               variant="outline"
-              className="size-7 rounded-[2px] border-input bg-background text-foreground hover:bg-muted"
+              className="size-7 rounded-sm border-input bg-background text-foreground hover:bg-muted"
               aria-label="Pierwsza strona"
               onClick={() => onPageChange(1)}
               disabled={currentPage === 1}
@@ -78,7 +78,7 @@ export function HealthPromotionPagination({
             <Button
               size="icon"
               variant="outline"
-              className="size-7 rounded-[2px] border-input bg-background text-foreground hover:bg-muted"
+              className="size-7 rounded-sm border-input bg-background text-foreground hover:bg-muted"
               aria-label="Poprzednia strona"
               onClick={() => onPageChange(currentPage - 1)}
               disabled={currentPage === 1}
@@ -97,7 +97,7 @@ export function HealthPromotionPagination({
                     size="sm"
                     variant={item === currentPage ? "default" : "outline"}
                     className={cn(
-                      "size-7 rounded-[2px] p-0 text-xs font-semibold transition-colors",
+                      "size-7 rounded-sm p-0 text-xs font-semibold transition-colors",
                       item === currentPage
                         ? "bg-foreground text-background hover:bg-foreground/90"
                         : "border-input bg-background text-foreground hover:bg-muted",
@@ -114,7 +114,7 @@ export function HealthPromotionPagination({
             <Button
               size="icon"
               variant="outline"
-              className="size-7 rounded-[2px] border-input bg-background text-foreground hover:bg-muted"
+              className="size-7 rounded-sm border-input bg-background text-foreground hover:bg-muted"
               aria-label="Następna strona"
               onClick={() => onPageChange(currentPage + 1)}
               disabled={currentPage === pageCount}
@@ -124,7 +124,7 @@ export function HealthPromotionPagination({
             <Button
               size="icon"
               variant="outline"
-              className="size-7 rounded-[2px] border-input bg-background text-foreground hover:bg-muted"
+              className="size-7 rounded-sm border-input bg-background text-foreground hover:bg-muted"
               aria-label="Ostatnia strona"
               onClick={() => onPageChange(pageCount)}
               disabled={currentPage === pageCount}

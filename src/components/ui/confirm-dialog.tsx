@@ -90,12 +90,12 @@ export function ConfirmDialog({
 
   return (
     <Dialog open={isOpen} onOpenChange={(open) => !open && !isExecuting && onClose()}>
-      <DialogContent closeDisabled={isExecuting} className="sm:max-w-[420px] p-0 overflow-hidden border border-border shadow-md rounded-[3px] select-none">
+      <DialogContent closeDisabled={isExecuting} className="sm:max-w-[420px] p-0 overflow-hidden border border-border shadow-md rounded-md select-none">
         <DialogHeader className="p-4 pr-10 border-b border-border bg-muted/20">
           <div className="flex items-center gap-2.5">
             <div
               className={cn(
-                "size-8 rounded-[3px] flex items-center justify-center border shrink-0",
+                "size-8 rounded-md flex items-center justify-center border shrink-0",
                 iconBgClass
               )}
             >

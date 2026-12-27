@@ -7,7 +7,7 @@ import type { OzipzDictionaryItem } from "../../../types/ozipz.types";
 /** Domyślny kod pocztowy gminy (słownik gmin). */
 export function DictionaryPostalCodeField({ field }: { field: UseFormRegisterReturn }) {
   return (
-      <div className="space-y-1.5 p-3 bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-800/40 rounded-[3px]">
+      <div className="space-y-1.5 p-3 bg-blue-50/60 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-800/40 rounded-md">
         <label className="text-xs font-semibold text-foreground flex items-center justify-between">
           <span className="flex items-center gap-1.5 text-blue-950 dark:text-blue-200">
             <MapPin className="size-3.5 text-blue-600" />
@@ -90,7 +90,7 @@ export function DictionaryCodeField({ codeField, isCodeLocked, codeError, duplic
 /** Przełącznik pozycji systemowej (chronionej przed usunięciem i zmianą kodu). */
 export function DictionarySystemToggle({ field, checked }: { field: UseFormRegisterReturn; checked: boolean }) {
   return (
-    <div className="flex items-center justify-between p-3 rounded-[3px] border border-border/80 bg-muted/30">
+    <div className="flex items-center justify-between p-3 rounded-md border border-border/80 bg-muted/30">
       <div>
         <div className="text-xs font-semibold text-foreground">Pozycja systemowa</div>
         <div className="text-[11px] text-muted-foreground">

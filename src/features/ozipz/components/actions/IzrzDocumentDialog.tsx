@@ -89,7 +89,7 @@ export function IzrzDocumentDialog({ isOpen, onClose, action }: IzrzDocumentDial
       <DialogContent className="max-w-4xl max-h-[92vh] overflow-y-auto p-0 border-border bg-card [&>button]:z-20">
         <div className="p-4 pr-14 border-b border-border flex flex-wrap items-center justify-between gap-3 sticky top-0 bg-background/95 backdrop-blur-xs z-10">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="p-2 rounded-[3px] bg-primary/10 text-primary">
+            <div className="p-2 rounded-md bg-primary/10 text-primary">
               <FileText className="size-5" />
             </div>
             <div className="min-w-0">

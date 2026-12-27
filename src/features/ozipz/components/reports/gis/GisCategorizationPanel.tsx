@@ -21,11 +21,11 @@ export function GisCategorizationPanel({ stats }: GisCategorizationPanelProps) {
   const fullyCategorized = stats.categorizedActions === stats.totalActions;
 
   return (
-    <Card className="rounded-[3px] border border-border shadow-none">
+    <Card className="rounded-md border border-border shadow-none">
       <CardContent className="space-y-2 p-3.5">
         <div className="flex items-center gap-2">
           <ShieldCheck className="size-4 shrink-0 text-primary" />
-          <h4 className="text-xs font-bold uppercase tracking-wider text-foreground">
+          <h4 className="text-sm font-semibold text-foreground">
             Nadzór kategoryzacji (wszystkie działania okresu vs przypisane do obszarów GIS)
           </h4>
         </div>
@@ -42,7 +42,7 @@ export function GisCategorizationPanel({ stats }: GisCategorizationPanelProps) {
         </p>
 
         {problems.length > 0 && (
-          <div className="flex items-start gap-2.5 rounded-[3px] border border-amber-200 bg-amber-50/80 p-3 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
+          <div className="flex items-start gap-2.5 rounded-md border border-amber-200 bg-amber-50/80 p-3 text-xs text-amber-900 dark:border-amber-900 dark:bg-amber-950/30 dark:text-amber-200">
             <AlertTriangle className="mt-0.5 size-4 shrink-0 text-amber-600" />
             <span>
               <strong>{problems.length}</strong> działań nie trafiło do żadnego obszaru — uzupełnij symbol JRWA lub kategorię GIS w Słownikach.
@@ -50,7 +50,7 @@ export function GisCategorizationPanel({ stats }: GisCategorizationPanelProps) {
           </div>
         )}
         {excludedCount > 0 && (
-          <div className="flex items-start gap-2.5 rounded-[3px] border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
+          <div className="flex items-start gap-2.5 rounded-md border border-border bg-muted/40 p-3 text-xs text-muted-foreground">
             <Info className="mt-0.5 size-4 shrink-0" />
             <span>
               <strong className="text-foreground">{excludedCount}</strong> działań ma symbol JRWA oznaczony w Słownikach jako „nie wchodzi do
@@ -70,7 +70,7 @@ export function GisCategorizationPanel({ stats }: GisCategorizationPanelProps) {
               {showRows ? "Ukryj" : "Pokaż"} działania spoza obszarów GIS ({stats.unclassified.length})
             </button>
             {showRows && (
-              <div className="max-h-64 space-y-1.5 overflow-y-auto rounded-[3px] border border-border bg-muted/30 p-3 font-mono text-xs">
+              <div className="max-h-64 space-y-1.5 overflow-y-auto rounded-md border border-border bg-muted/30 p-3 font-mono text-xs">
                 {stats.unclassified.map((row) => (
                   <div key={row.action.id} className="truncate border-b border-border/60 py-0.5 last:border-0">
                     <span className="text-muted-foreground">{row.action.date} · </span>

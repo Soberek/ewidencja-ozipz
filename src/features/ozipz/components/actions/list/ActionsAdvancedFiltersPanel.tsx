@@ -128,12 +128,12 @@ export function ActionsAdvancedFiltersPanel({
   };
 
   return (
-    <div className="p-3 bg-muted/20 border border-border/80 rounded-[3px] space-y-2.5 transition-all">
+    <div className="p-3 bg-muted/20 border border-border/80 rounded-md space-y-2.5 transition-all">
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5 text-xs">
         {/* 1. Gmina */}
         <div className="space-y-1">
           <div className="flex items-center justify-between">
-            <label htmlFor={`${filterId}-municipality`} className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+            <label htmlFor={`${filterId}-municipality`} className="text-[11px] font-semibold text-muted-foreground">
               Gmina {selectedMunicipalities.length > 0 && `(${selectedMunicipalities.length})`}
             </label>
           </div>
@@ -169,7 +169,7 @@ export function ActionsAdvancedFiltersPanel({
 
         {/* 2. Program profilaktyczny */}
         <div className="space-y-1">
-          <label htmlFor={`${filterId}-program`} className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+          <label htmlFor={`${filterId}-program`} className="text-[11px] font-semibold text-muted-foreground">
             Program {selectedPrograms.length > 0 && `(${selectedPrograms.length})`}
           </label>
           <Select
@@ -207,7 +207,7 @@ export function ActionsAdvancedFiltersPanel({
 
         {/* 3. Forma działania */}
         <div className="space-y-1">
-          <label htmlFor={`${filterId}-activity-type`} className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+          <label htmlFor={`${filterId}-activity-type`} className="text-[11px] font-semibold text-muted-foreground">
             Forma {selectedActivityTypes.length > 0 && `(${selectedActivityTypes.length})`}
           </label>
           <Select
@@ -242,7 +242,7 @@ export function ActionsAdvancedFiltersPanel({
 
         {/* 4. Edukator */}
         <div className="space-y-1">
-          <label htmlFor={`${filterId}-educator`} className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+          <label htmlFor={`${filterId}-educator`} className="text-[11px] font-semibold text-muted-foreground">
             Edukator
           </label>
           <Select
@@ -256,7 +256,7 @@ export function ActionsAdvancedFiltersPanel({
 
         {/* 5. Status EZD */}
         <div className="space-y-1">
-          <label htmlFor={`${filterId}-ezd-status`} className="text-[11px] font-bold text-muted-foreground uppercase tracking-wider">
+          <label htmlFor={`${filterId}-ezd-status`} className="text-[11px] font-semibold text-muted-foreground">
             Status EZD
           </label>
           <Select

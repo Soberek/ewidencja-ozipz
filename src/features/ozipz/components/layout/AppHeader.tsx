@@ -59,7 +59,7 @@ export function AppHeader({ isLoading }: AppHeaderProps) {
       <div className="flex min-w-0 items-center gap-2">
         {currentPage && PageIcon ? (
           <>
-            <div className="flex size-6 shrink-0 items-center justify-center rounded-[3px] bg-primary/10 text-primary">
+            <div className="flex size-6 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
               <PageIcon className="size-3.5" />
             </div>
             <nav aria-label="Ścieżka nawigacji" className="flex min-w-0 items-center gap-1.5 text-xs">
@@ -90,7 +90,7 @@ export function AppHeader({ isLoading }: AppHeaderProps) {
         <HeaderQuickTools />
 
         {/* Skalowanie interfejsu */}
-        <div className="flex items-center gap-0.5 rounded-[3px] border border-border bg-muted/60 p-0.5">
+        <div className="flex items-center gap-0.5 rounded-md border border-border bg-muted/60 p-0.5">
           <Button
             size="icon"
             variant="ghost"
@@ -108,7 +108,7 @@ export function AppHeader({ isLoading }: AppHeaderProps) {
             aria-expanded={isFontPopoverOpen}
             aria-controls="font-size-controls"
             onClick={() => setIsFontPopoverOpen(!isFontPopoverOpen)}
-            className="min-w-[38px] rounded-[2px] px-1 font-mono text-[11px] font-bold tabular-nums text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
+            className="min-w-[38px] rounded-sm px-1 font-mono text-[11px] font-bold tabular-nums text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring cursor-pointer"
           >
             {fontSizePercent}%
           </button>
@@ -147,7 +147,7 @@ export function AppHeader({ isLoading }: AppHeaderProps) {
           title={isDark ? "Włącz jasny motyw" : "Włącz ciemny motyw"}
           className="size-7 text-muted-foreground"
         >
-          {isDark ? <Sun className="size-4 text-amber-500" /> : <Moon className="size-4" />}
+          {isDark ? <Sun className="size-4 text-warning" /> : <Moon className="size-4" />}
         </Button>
 
         {isFontPopoverOpen && (
@@ -155,7 +155,7 @@ export function AppHeader({ isLoading }: AppHeaderProps) {
             <div className="fixed inset-0 z-40" aria-hidden="true" onClick={() => setIsFontPopoverOpen(false)} />
             <div
               id="font-size-controls"
-              className="absolute right-0 top-9 z-50 w-64 space-y-2 rounded-[3px] border border-border bg-popover p-3 text-xs shadow-lg animate-in fade-in-0 zoom-in-95"
+              className="absolute right-0 top-9 z-50 w-64 space-y-2 rounded-md border border-border bg-popover p-3 text-xs shadow-lg animate-in fade-in-0 zoom-in-95"
             >
               <div className="flex items-center justify-between border-b border-border/60 pb-1.5">
                 <span className="font-bold">Skalowanie interfejsu ({fontSizePercent}%)</span>
@@ -172,7 +172,7 @@ export function AppHeader({ isLoading }: AppHeaderProps) {
                 step={5}
                 value={fontSizePercent}
                 onChange={(e) => setFontSizePercent(Number(e.target.value))}
-                className="h-1.5 w-full cursor-pointer appearance-none rounded-[3px] bg-muted accent-primary"
+                className="h-1.5 w-full cursor-pointer appearance-none rounded-md bg-muted accent-primary"
               />
               <div className="flex justify-between text-[10px] text-muted-foreground">
                 <span>{MIN_FONT_SIZE}% (Kompaktowy)</span>

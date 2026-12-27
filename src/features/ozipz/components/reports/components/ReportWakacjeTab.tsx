@@ -40,21 +40,21 @@ export function ReportWakacjeTab({
 
   return (
     <div className="space-y-3">
-      <Card className="rounded-[3px] border border-border bg-card shadow-none">
+      <Card className="rounded-md border border-border bg-card shadow-none">
         <CardContent className="p-3.5">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="flex size-9 items-center justify-center rounded-[3px] border border-amber-300 bg-amber-50 text-amber-800">
+              <div className="flex size-9 items-center justify-center rounded-md border border-amber-300 bg-amber-50 text-amber-800">
                 <Sun className="size-5" />
               </div>
               <div>
                 <div className="flex items-center gap-1.5">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
+                  <h3 className="text-sm font-semibold text-foreground">
                     Bezpieczne Wakacje
                   </h3>
                   <Badge
                     variant="outline"
-                    className="rounded-[2px] border-primary/25 bg-primary/10 font-mono text-[10px] font-bold text-primary"
+                    className="rounded-sm border-primary/25 bg-primary/10 font-mono text-[10px] font-bold text-primary"
                   >
                     JRWA {vacationJrwaSymbols().join(", ")}
                   </Badge>
@@ -66,7 +66,7 @@ export function ReportWakacjeTab({
             </div>
             <Badge
               variant="outline"
-              className="h-7 rounded-[2px] border-primary/25 bg-primary/10 px-3 font-mono text-xs font-bold text-primary"
+              className="h-7 rounded-sm border-primary/25 bg-primary/10 px-3 font-mono text-xs font-bold text-primary"
             >
               {summary.recipients.toLocaleString("pl-PL")} odbiorców
             </Badge>
@@ -103,11 +103,11 @@ export function ReportWakacjeTab({
         </StatsGrid>
       )}
 
-      <Card className="rounded-[3px] border border-border bg-card shadow-none">
+      <Card className="rounded-md border border-border bg-card shadow-none">
         <CardContent className="space-y-3 p-3.5">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+              <h3 className="text-sm font-semibold text-foreground">
                 Szczegółowe tabele analityczne
               </h3>
               <p className="text-[11px] text-muted-foreground">Rozbicie na formy, wiek, grupy, materiały i typy.</p>
@@ -115,7 +115,7 @@ export function ReportWakacjeTab({
             <Button
               size="sm"
               variant="outline"
-              className="h-7 rounded-[3px] border-input text-xs font-medium cursor-pointer"
+              className="h-7 rounded-md border-input text-xs font-medium cursor-pointer"
               onClick={() => setVacationDetailsOpen((open) => !open)}
             >
               {vacationDetailsOpen ? <ChevronUp className="size-3.5 mr-1" /> : <ChevronDown className="size-3.5 mr-1" />}
@@ -126,7 +126,7 @@ export function ReportWakacjeTab({
           {vacationDetailsOpen && (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 border-t border-border/60 pt-3">
               <div className="space-y-1.5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-foreground">Formy działań</p>
+                <p className="text-[11px] font-semibold text-foreground">Formy działań</p>
                 <ReportGridTable
                   minWidth={220}
                   headers={["Forma", "Działania"]}
@@ -141,7 +141,7 @@ export function ReportWakacjeTab({
                 />
               </div>
               <div className="space-y-1.5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-foreground">Grupy odbiorców</p>
+                <p className="text-[11px] font-semibold text-foreground">Grupy odbiorców</p>
                 <ReportGridTable
                   minWidth={220}
                   headers={["Grupa", "Osoby"]}
@@ -156,7 +156,7 @@ export function ReportWakacjeTab({
                 />
               </div>
               <div className="space-y-1.5">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-foreground">Materiały</p>
+                <p className="text-[11px] font-semibold text-foreground">Materiały</p>
                 <ReportGridTable
                   minWidth={220}
                   headers={["Materiał", "Sztuki"]}

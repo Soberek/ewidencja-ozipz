@@ -273,7 +273,7 @@ export function FacilitiesTableView({
           const units = childrenMap.get(row.id) || [];
           if (units.length === 0) return null;
           return (
-            <div className="ml-6 space-y-1.5 rounded-[3px] border border-dashed border-border bg-muted/30 p-3">
+            <div className="ml-6 space-y-1.5 rounded-md border border-dashed border-border bg-muted/30 p-3">
               <p className="text-[11px] font-semibold text-purple-900 dark:text-purple-300">
                 Jednostki w składzie zespołu ({units.length}):
               </p>
@@ -286,7 +286,7 @@ export function FacilitiesTableView({
                       e.stopPropagation();
                       onEdit(unit);
                     }}
-                    className="rounded-[2px] border border-border bg-background p-2 text-left text-xs hover:border-primary/50"
+                    className="rounded-sm border border-border bg-background p-2 text-left text-xs hover:border-primary/50"
                   >
                     <p className="truncate font-medium text-foreground">{unit.name}</p>
                     <p className="truncate text-[10px] text-muted-foreground">

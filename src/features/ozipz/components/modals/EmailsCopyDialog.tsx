@@ -106,7 +106,7 @@ export function EmailsCopyDialog({ open, onOpenChange, emails, description, cont
         placeholder="Brak adresów do skopiowania"
         aria-label="Lista adresów e-mail"
         onFocus={(e) => e.currentTarget.select()}
-        className="h-40 w-full resize-none rounded-[3px] border border-input bg-muted/30 p-2 font-mono text-xs focus:outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
+        className="h-40 w-full resize-none rounded-md border border-input bg-muted/30 p-2 font-mono text-xs focus:outline-none focus:border-ring focus:ring-2 focus:ring-ring/20"
       />
       <p className="text-[11px] text-muted-foreground">
         {emailCountLabel(emails.length)}

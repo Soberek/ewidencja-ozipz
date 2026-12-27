@@ -63,7 +63,7 @@ export function renderHighlightedText(text: string, query: string, highlightMatc
   return (
     <>
       {before}
-      <strong className="text-primary font-bold bg-primary/10 rounded-[1px] px-0.5">
+      <strong className="text-primary font-bold bg-primary/10 rounded-xs px-0.5">
         {match}
       </strong>
       {after}

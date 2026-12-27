@@ -29,11 +29,11 @@ interface ReportHierarchyCardProps {
 
 export function ReportHierarchyCard({ reportHierarchy }: ReportHierarchyCardProps) {
   return (
-    <Card className="rounded-[3px] border border-border bg-card shadow-none">
+    <Card className="rounded-md border border-border bg-card shadow-none">
       <CardContent className="space-y-2 p-3.5">
         <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+            <h3 className="text-sm font-semibold text-foreground">
               Hierarchia programów i działań
             </h3>
             <p className="text-[11px] text-muted-foreground">
@@ -46,7 +46,7 @@ export function ReportHierarchyCard({ reportHierarchy }: ReportHierarchyCardProp
                 key={section.kind}
                 variant="outline"
                 className={cn(
-                  "rounded-[2px] text-[10px] font-bold",
+                  "rounded-sm text-[10px] font-bold",
                   section.kind === "programowe"
                     ? "border-primary/25 bg-primary/10 text-primary"
                     : "border-input text-foreground"
@@ -58,31 +58,31 @@ export function ReportHierarchyCard({ reportHierarchy }: ReportHierarchyCardProp
           </div>
         </div>
 
-        <div className="overflow-x-auto overscroll-x-contain scrollbar-thin rounded-[3px] border border-border bg-card">
+        <div className="overflow-x-auto overscroll-x-contain scrollbar-thin rounded-md border border-border bg-card">
           <table className="w-full min-w-[700px] border-collapse text-left text-xs">
             <thead className="border-b border-border bg-muted/40">
               <tr>
                 <th
                   scope="col"
-                  className="px-3 py-2 text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
+                  className="px-3 py-2 text-[11px] font-semibold text-muted-foreground"
                 >
                   Program / Działanie
                 </th>
                 <th
                   scope="col"
-                  className="w-24 px-3 py-2 text-right text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
+                  className="w-24 px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground"
                 >
                   Działania
                 </th>
                 <th
                   scope="col"
-                  className="w-24 px-3 py-2 text-right text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
+                  className="w-24 px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground"
                 >
                   Wizytacje
                 </th>
                 <th
                   scope="col"
-                  className="w-24 px-3 py-2 text-right text-[10px] font-bold uppercase tracking-wider text-muted-foreground"
+                  className="w-24 px-3 py-2 text-right text-[11px] font-semibold text-muted-foreground"
                 >
                   Odbiorcy
                 </th>
@@ -91,7 +91,7 @@ export function ReportHierarchyCard({ reportHierarchy }: ReportHierarchyCardProp
             <tbody className="divide-y divide-border/60">
               {reportHierarchy.flatMap((section) => [
                 <tr key={`section-${section.kind}`} className="bg-muted/40 font-bold">
-                  <td colSpan={4} className="px-3 py-2 text-xs text-foreground uppercase tracking-wider">
+                  <td colSpan={4} className="px-3 py-2 text-xs text-foreground">
                     {section.label} ({section.totalActions + section.totalVisits} dz.,{" "}
                     {section.totalPeople.toLocaleString("pl-PL")} os.)
                   </td>

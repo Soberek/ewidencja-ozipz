@@ -300,7 +300,7 @@ export function Select({
           aria-invalid={hasError || undefined}
           aria-describedby={errorMessage || helperText ? `${selectId}-hint` : undefined}
           className={cn(
-            "w-full flex items-center justify-between rounded-[3px] border bg-background text-foreground transition-colors duration-150 select-none text-left",
+            "w-full flex items-center justify-between rounded-md border bg-card text-foreground transition-colors duration-150 select-none text-left",
             "focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-ring",
             hasError
               ? "border-destructive text-destructive focus:ring-destructive/20 focus:border-destructive"
@@ -322,7 +322,7 @@ export function Select({
             {selectedOption?.badge && (
               <Badge
                 variant={selectedOption.badgeVariant || "secondary"}
-                className="text-[10px] px-1.5 py-0 shrink-0 uppercase tracking-wider"
+                className="text-[11px] px-1.5 py-0 shrink-0"
               >
                 {selectedOption.badge}
               </Badge>
@@ -344,7 +344,7 @@ export function Select({
             type="button"
             aria-label="Wyczyść wybór"
             onClick={handleClear}
-            className="absolute right-7 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-[2px] text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="absolute right-7 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-sm text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <X className="size-3" />
           </button>

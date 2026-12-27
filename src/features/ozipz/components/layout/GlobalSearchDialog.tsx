@@ -74,7 +74,7 @@ export function GlobalSearchDialog() {
         <DialogPrimitive.Content
           aria-describedby={undefined}
           onKeyDown={onKeyDown}
-          className="fixed left-1/2 top-[12vh] z-50 flex max-h-[70vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 flex-col overflow-hidden rounded-[4px] border border-border bg-background shadow-xl"
+          className="fixed left-1/2 top-[12vh] z-50 flex max-h-[70vh] w-[calc(100%-2rem)] max-w-2xl -translate-x-1/2 flex-col overflow-hidden rounded-lg border border-border bg-background shadow-xl"
         >
           <DialogPrimitive.Title className="sr-only">Szukaj w ewidencji</DialogPrimitive.Title>
           <div className="flex items-center gap-2 border-b border-border px-3">
@@ -89,7 +89,7 @@ export function GlobalSearchDialog() {
               aria-activedescendant={results[activeIndex] ? `global-search-${results[activeIndex].key}` : undefined}
               className="h-11 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-muted-foreground"
             />
-            <kbd className="hidden rounded-[2px] border border-border px-1.5 text-[10px] text-muted-foreground sm:inline">Esc</kbd>
+            <kbd className="hidden rounded-sm border border-border px-1.5 text-[10px] text-muted-foreground sm:inline">Esc</kbd>
           </div>
 
           <ul ref={listRef} id="global-search-results" role="listbox" className="flex-1 overflow-y-auto p-1.5">
@@ -104,7 +104,7 @@ export function GlobalSearchDialog() {
                 const showGroup = position === 0 || results[position - 1].group !== item.group;
                 return (
                   <li key={item.key} role="presentation">
-                    {showGroup && <p className="px-2 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider text-muted-foreground">{item.group}</p>}
+                    {showGroup && <p className="px-2 pb-1 pt-2 text-[11px] font-semibold text-muted-foreground">{item.group}</p>}
                     <button
                       type="button"
                       role="option"
@@ -114,7 +114,7 @@ export function GlobalSearchDialog() {
                       onMouseMove={() => setActiveIndex(position)}
                       onClick={() => choose(item)}
                       className={cn(
-                        "flex w-full items-center gap-2 rounded-[3px] px-2 py-1.5 text-left text-xs cursor-pointer",
+                        "flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs cursor-pointer",
                         position === activeIndex ? "bg-primary/10 text-foreground" : "text-foreground"
                       )}
                     >

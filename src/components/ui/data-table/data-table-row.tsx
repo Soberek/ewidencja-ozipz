@@ -55,7 +55,7 @@ function DataTableRowInner<T>({
         aria-description={onRowClick ? "Naciśnij Enter lub spację, aby otworzyć wiersz" : undefined}
         className={cn(
           "border-b border-border/60 transition-colors text-xs group",
-          index % 2 === 1 ? "bg-muted/10" : "bg-card",
+          "bg-card",
           isSelected && "bg-primary/5 dark:bg-primary/10",
           onRowClick && "cursor-pointer hover:bg-muted/40 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary",
           !onRowClick && "hover:bg-muted/20",
@@ -75,7 +75,7 @@ function DataTableRowInner<T>({
                 event.stopPropagation();
                 onToggleSelectRow(rowKey);
               }}
-              className="size-7 rounded-[2px] text-muted-foreground hover:text-foreground inline-flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="size-7 rounded-sm text-muted-foreground hover:text-foreground inline-flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {isSelected ? (
                 <CheckSquare className="size-4 text-primary" />
@@ -99,7 +99,7 @@ function DataTableRowInner<T>({
                 event.stopPropagation();
                 onToggleRow(rowKey);
               }}
-              className="size-7 text-muted-foreground hover:text-foreground inline-flex items-center justify-center rounded-[2px] cursor-pointer hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="size-7 text-muted-foreground hover:text-foreground inline-flex items-center justify-center rounded-sm cursor-pointer hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             >
               {isExpanded ? (
                 <ChevronDown className="size-3.5" />

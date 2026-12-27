@@ -44,7 +44,7 @@ export function DataTableHeader<T>({
   };
 
   return (
-    <thead className="border-b border-border bg-muted/40 font-semibold text-muted-foreground text-xs uppercase tracking-wider">
+    <thead className="border-b border-border bg-muted/40 font-semibold text-muted-foreground text-xs">
       <tr>
         {selectable && (
           <th scope="col" className={cn(isCompact ? "w-8 px-2 py-1.5" : "w-9 px-2.5 py-2", "text-center")}>
@@ -54,7 +54,7 @@ export function DataTableHeader<T>({
               aria-label="Zaznacz wszystkie wiersze na stronie"
               aria-checked={isSomeSelected ? "mixed" : isAllSelected}
               onClick={onToggleSelectAll}
-              className="size-7 rounded-[2px] text-muted-foreground hover:text-foreground inline-flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className="size-7 rounded-sm text-muted-foreground hover:text-foreground inline-flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               title={isAllSelected ? "Odznacz wszystkie" : "Zaznacz wszystkie"}
             >
               {isAllSelected ? (
@@ -81,8 +81,8 @@ export function DataTableHeader<T>({
                 maxWidth: col.maxWidth,
               }}
               className={cn(
-                isCompact ? "px-2.5 py-1.5 text-[10px]" : "px-3 py-2 text-[11px]",
-                "text-left font-bold",
+                isCompact ? "px-2.5 py-1.5 text-[11px]" : "px-3 py-2 text-xs",
+                "text-left font-semibold",
                 col.align === "center" && "text-center",
                 col.align === "right" && "text-right",
                 col.id === "actions" && "sticky right-0 z-10 border-l border-border/60 bg-muted",
@@ -94,7 +94,7 @@ export function DataTableHeader<T>({
                   type="button"
                   onClick={() => onSort(col.id, col)}
                   className={cn(
-                    "group flex items-center gap-1.5 hover:text-foreground font-bold transition-colors cursor-pointer text-left w-full",
+                    "group flex items-center gap-1.5 hover:text-foreground font-semibold transition-colors cursor-pointer text-left w-full",
                     col.align === "center" && "justify-center",
                     col.align === "right" && "justify-end"
                   )}

@@ -136,7 +136,7 @@ export function ScheduleKanbanView({
   return (
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
       {/* Kolumna 1: Zaplanowane */}
-      <div className="space-y-3 bg-muted/30 p-3 rounded-[3px] border">
+      <div className="space-y-3 bg-muted/30 p-3 rounded-md border">
         <div className="flex items-center justify-between font-bold text-xs text-sky-800 dark:text-sky-300">
           <span className="flex items-center gap-1.5">
             <Clock className="size-4 text-sky-600" /> Do Realizacji
@@ -147,7 +147,7 @@ export function ScheduleKanbanView({
         </div>
         <div className="space-y-2.5">
           {plannedEvents.length === 0 ? (
-            <div className="p-4 text-center text-xs text-muted-foreground italic border border-dashed rounded-[2px]">
+            <div className="p-4 text-center text-xs text-muted-foreground italic border border-dashed rounded-sm">
               Brak zadań
             </div>
           ) : (
@@ -157,7 +157,7 @@ export function ScheduleKanbanView({
       </div>
 
       {/* Kolumna 2: Zrealizowane */}
-      <div className="space-y-3 bg-muted/30 p-3 rounded-[3px] border">
+      <div className="space-y-3 bg-muted/30 p-3 rounded-md border">
         <div className="flex items-center justify-between font-bold text-xs text-emerald-800 dark:text-emerald-300">
           <span className="flex items-center gap-1.5">
             <CheckCircle2 className="size-4 text-emerald-600" /> Zrealizowane
@@ -168,7 +168,7 @@ export function ScheduleKanbanView({
         </div>
         <div className="space-y-2.5">
           {doneEvents.length === 0 ? (
-            <div className="p-4 text-center text-xs text-muted-foreground italic border border-dashed rounded-[2px]">
+            <div className="p-4 text-center text-xs text-muted-foreground italic border border-dashed rounded-sm">
               Brak zadań
             </div>
           ) : (
@@ -178,7 +178,7 @@ export function ScheduleKanbanView({
       </div>
 
       {/* Kolumna 3: Odroczone */}
-      <div className="space-y-3 bg-muted/30 p-3 rounded-[3px] border">
+      <div className="space-y-3 bg-muted/30 p-3 rounded-md border">
         <div className="flex items-center justify-between font-bold text-xs text-amber-800 dark:text-amber-300">
           <span className="flex items-center gap-1.5">
             <AlertTriangle className="size-4 text-amber-600" /> Odroczone / Odwołane
@@ -189,7 +189,7 @@ export function ScheduleKanbanView({
         </div>
         <div className="space-y-2.5">
           {postponedEvents.length === 0 ? (
-            <div className="p-4 text-center text-xs text-muted-foreground italic border border-dashed rounded-[2px]">
+            <div className="p-4 text-center text-xs text-muted-foreground italic border border-dashed rounded-sm">
               Brak zadań
             </div>
           ) : (

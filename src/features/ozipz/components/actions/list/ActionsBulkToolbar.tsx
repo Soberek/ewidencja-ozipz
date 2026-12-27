@@ -53,7 +53,7 @@ export function ActionsBulkToolbar({
   if (selectedCount === 0) return null;
 
   return (
-    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 rounded-[3px] border border-primary/40 bg-primary/10 px-3 py-2 text-xs select-none shadow-sm">
+    <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 rounded-md border border-primary/40 bg-primary/10 px-3 py-2 text-xs select-none shadow-sm">
       {/* Informacje o wyborze i metryki */}
       <div className="flex flex-wrap items-center gap-2">
         <Badge className="bg-primary text-primary-foreground font-mono text-xs px-2">

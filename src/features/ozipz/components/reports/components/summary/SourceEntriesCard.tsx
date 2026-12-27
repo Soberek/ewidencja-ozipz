@@ -47,11 +47,11 @@ export function SourceEntriesCard({ actions }: SourceEntriesCardProps) {
   }, [filteredSourceActions, currentSourcePage, sourcePageSize]);
 
   return (
-    <Card className="rounded-[3px] border border-border bg-card shadow-none">
+    <Card className="rounded-md border border-border bg-card shadow-none">
       <CardContent className="space-y-3 p-3.5">
         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">
+            <h3 className="text-sm font-semibold text-foreground">
               Wpisy źródłowe sprawozdania
             </h3>
             <p className="text-[11px] text-muted-foreground">
@@ -61,7 +61,7 @@ export function SourceEntriesCard({ actions }: SourceEntriesCardProps) {
           <Button
             size="sm"
             variant="outline"
-            className="h-7 rounded-[3px] border-input text-xs font-medium cursor-pointer"
+            className="h-7 rounded-md border-input text-xs font-medium cursor-pointer"
             onClick={() => setSourceEntriesOpen((open) => !open)}
           >
             {sourceEntriesOpen ? <ChevronUp className="size-3.5 mr-1" /> : <ChevronDown className="size-3.5 mr-1" />}
@@ -77,7 +77,7 @@ export function SourceEntriesCard({ actions }: SourceEntriesCardProps) {
                 placeholder="Filtruj wpisy..."
                 value={sourceSearch}
                 onChange={(e) => setSourceSearch(e.target.value)}
-                className="h-7 w-full sm:w-64 rounded-[3px] border-input text-xs"
+                className="h-7 w-full sm:w-64 rounded-md border-input text-xs"
               />
             </div>
 
@@ -107,7 +107,7 @@ export function SourceEntriesCard({ actions }: SourceEntriesCardProps) {
                   key="s"
                   variant="outline"
                   className={cn(
-                    "h-5 rounded-[2px] text-[9.5px] font-bold",
+                    "h-5 rounded-sm text-[9.5px] font-bold",
                     statusBadgeClasses[action.status || "wykonane"] ||
                       "border-border text-muted-foreground"
                   )}

@@ -46,7 +46,7 @@ export function ParticipationMetricsStatusFields({
       </div>
 
       {/* Statusy Deklaracji i Sprawozdania */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-muted/20 border border-border/70 rounded-[3px]">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 bg-muted/20 border border-border/70 rounded-md">
         <div className="flex items-center gap-2">
           <input
             type="checkbox"

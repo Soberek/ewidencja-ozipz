@@ -135,7 +135,7 @@ function SchoolList({ row }: { row: ProgramStatisticsRow }) {
   return (
     <table className="w-full text-xs">
       <thead>
-        <tr className="text-left text-[10px] uppercase tracking-wider text-muted-foreground">
+        <tr className="text-left text-[11px] text-muted-foreground">
           <th className="py-1 pr-3 font-semibold">Placówka</th>
           <th className="py-1 pr-3 font-semibold">Gmina</th>
           <th className="py-1 pr-3 font-semibold">Typ</th>

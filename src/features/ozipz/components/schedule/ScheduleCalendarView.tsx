@@ -33,7 +33,7 @@ export function ScheduleCalendarView({
 
   if (dayGroups.length === 0) {
     return (
-      <div className="p-8 text-center text-sm text-muted-foreground italic border rounded-[3px]">
+      <div className="p-8 text-center text-sm text-muted-foreground italic border rounded-md">
         Brak zaplanowanych zadań w wybranym filtrze.
       </div>
     );
@@ -64,13 +64,13 @@ export function ScheduleCalendarView({
                 <div
                   key={e.id}
                   onClick={() => onOpenEdit(e)}
-                  className="p-2.5 rounded-[2px] border bg-background/80 hover:bg-accent/30 hover:border-primary/50 cursor-pointer transition-colors text-xs space-y-1.5 flex flex-col justify-between"
+                  className="p-2.5 rounded-sm border bg-background/80 hover:bg-accent/30 hover:border-primary/50 cursor-pointer transition-colors text-xs space-y-1.5 flex flex-col justify-between"
                 >
                   <div className="space-y-1">
                     {progLabel && (
                       <div className="pt-0.5">
                         {isProgrammatic ? (
-                          <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-[2px] bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 text-[10px] font-bold max-w-full">
+                          <div className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-sm bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-500/20 text-[10px] font-bold max-w-full">
                             <ShieldCheck className="size-3 text-indigo-600 dark:text-indigo-400 shrink-0" />
                             <span className="truncate">{progLabel}</span>
                           </div>

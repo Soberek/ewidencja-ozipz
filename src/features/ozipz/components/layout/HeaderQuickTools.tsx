@@ -32,7 +32,7 @@ export function HeaderQuickTools() {
       >
         <Search className="size-3.5" />
         <span className="hidden md:inline">Szukaj</span>
-        <kbd className="hidden rounded-[2px] border border-border px-1 text-[10px] lg:inline">Ctrl K</kbd>
+        <kbd className="hidden rounded-sm border border-border px-1 text-[10px] lg:inline">Ctrl K</kbd>
       </Button>
       {urgent > 0 && (
         <Button

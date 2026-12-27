@@ -19,7 +19,7 @@ async function takeOver() {
 /** Baza jest otwarta na innym komputerze — nie otwieramy jej, dopóki użytkownik świadomie jej nie przejmie. */
 export function DatabaseLockedPanel({ holder, onRetry }: { holder: DatabaseLockHolder; onRetry: () => void }) {
   return (
-    <div role="alert" className="mx-auto mt-16 max-w-2xl space-y-3 rounded-[3px] border border-amber-500/50 bg-amber-500/10 p-4 text-sm">
+    <div role="alert" className="mx-auto mt-16 max-w-2xl space-y-3 rounded-md border border-amber-500/50 bg-amber-500/10 p-4 text-sm">
       <p className="flex items-center gap-2 font-bold text-foreground">
         <Lock className="size-4 shrink-0 text-amber-600" /> Baza jest otwarta na innym komputerze
       </p>
@@ -55,7 +55,7 @@ export function DatabaseTakeoverOverlay({ enabled }: { enabled: boolean }) {
   if (!holder) return null;
   return (
     <div role="alertdialog" aria-modal="true" aria-labelledby="takeover-title" className="fixed inset-0 z-[100] flex items-center justify-center bg-background/80 p-4 backdrop-blur-sm">
-      <div className="max-w-md space-y-3 rounded-[3px] border border-border bg-card p-5 shadow-lg">
+      <div className="max-w-md space-y-3 rounded-md border border-border bg-card p-5 shadow-lg">
         <p id="takeover-title" className="flex items-center gap-2 text-sm font-bold text-foreground">
           <Lock className="size-4 text-amber-600" /> Bazę przejął inny komputer
         </p>

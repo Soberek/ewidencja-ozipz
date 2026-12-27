@@ -81,11 +81,11 @@ export function ReportHeaderCard({
   }, [dbStaff, persons]);
 
   return (
-    <Card className="rounded-[3px] border border-border bg-card shadow-none select-none">
+    <Card className="rounded-md border border-border bg-card shadow-none select-none">
       <CardContent className="space-y-3.5 p-4">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="flex size-9 items-center justify-center rounded-[3px] border border-primary/30 bg-primary/10 text-primary">
+            <div className="flex size-9 items-center justify-center rounded-md border border-primary/30 bg-primary/10 text-primary">
               <BarChart3 className="size-5" />
             </div>
             <div>
@@ -107,7 +107,7 @@ export function ReportHeaderCard({
               type="button"
               size="sm"
               variant="outline"
-              className="h-8 rounded-[3px] border-border bg-background px-2.5 text-xs font-semibold text-foreground shadow-none hover:bg-muted cursor-pointer"
+              className="h-8 rounded-md border-border bg-card px-2.5 text-xs font-semibold text-foreground shadow-none hover:bg-muted cursor-pointer"
               disabled={exportPending !== null || actions.length === 0}
               onClick={onExportWorkbook}
               title="Pobierz skoroszyt sprawozdawczy ze wszystkimi arkuszami"
@@ -124,7 +124,7 @@ export function ReportHeaderCard({
               type="button"
               size="sm"
               variant="outline"
-              className="h-8 rounded-[3px] border-border bg-background px-2.5 text-xs font-semibold text-foreground shadow-none hover:bg-muted cursor-pointer"
+              className="h-8 rounded-md border-border bg-card px-2.5 text-xs font-semibold text-foreground shadow-none hover:bg-muted cursor-pointer"
               disabled={exportPending !== null || actions.length === 0}
               onClick={() => onExportAnnex(1)}
               title="Pobierz Załącznik nr 1 do sprawozdania"
@@ -141,7 +141,7 @@ export function ReportHeaderCard({
               type="button"
               size="sm"
               variant="outline"
-              className="h-8 rounded-[3px] border-border bg-background px-2.5 text-xs font-semibold text-foreground shadow-none hover:bg-muted cursor-pointer"
+              className="h-8 rounded-md border-border bg-card px-2.5 text-xs font-semibold text-foreground shadow-none hover:bg-muted cursor-pointer"
               disabled={exportPending !== null || actions.length === 0}
               onClick={() => onExportAnnex(2)}
               title="Pobierz Załącznik nr 2 do sprawozdania"
@@ -158,7 +158,7 @@ export function ReportHeaderCard({
               type="button"
               size="sm"
               variant="outline"
-              className="h-8 rounded-[3px] border-border bg-background px-2.5 text-xs font-semibold text-foreground shadow-none hover:bg-muted cursor-pointer"
+              className="h-8 rounded-md border-border bg-card px-2.5 text-xs font-semibold text-foreground shadow-none hover:bg-muted cursor-pointer"
               disabled={actions.length === 0}
               onClick={() => downloadHealthPromotionReportCsv(actions, year, months)}
             >
@@ -171,7 +171,7 @@ export function ReportHeaderCard({
         {/* Form Controls: Year and Responsible Person */}
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 md:grid-cols-3 border-t border-border/70 pt-3">
           <div className="space-y-1">
-            <Label htmlFor="report-year" className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground">
+            <Label htmlFor="report-year" className="text-[11px] font-semibold text-muted-foreground">
               Rok sprawozdawczy
             </Label>
             <div className="relative">
@@ -179,7 +179,7 @@ export function ReportHeaderCard({
                 id="report-year"
                 value={year}
                 onChange={(e) => onYearChange(Number(e.target.value))}
-                className="h-8 w-full rounded-[3px] border border-border bg-background pl-8 pr-3 text-xs font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-ring cursor-pointer"
+                className="h-8 w-full rounded-md border border-border bg-card pl-8 pr-3 text-xs font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-ring cursor-pointer"
               >
                 {yearOptions.map((option) => (
                   <option key={option} value={option}>{option}</option>
@@ -190,7 +190,7 @@ export function ReportHeaderCard({
           </div>
 
           {!miernikMode && <div className="space-y-1 sm:col-span-1 md:col-span-2">
-            <Label htmlFor="report-person" className="text-[10.5px] font-bold uppercase tracking-wider text-muted-foreground">
+            <Label htmlFor="report-person" className="text-[11px] font-semibold text-muted-foreground">
               Osoba sporządzająca sprawozdanie
             </Label>
             <div className="relative">
@@ -198,7 +198,7 @@ export function ReportHeaderCard({
                 id="report-person"
                 value={preparedPersonId}
                 onChange={(e) => onPreparedPersonChange(e.target.value)}
-                className="h-8 w-full rounded-[3px] border border-border bg-background pl-8 pr-3 text-xs font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-ring cursor-pointer"
+                className="h-8 w-full rounded-md border border-border bg-card pl-8 pr-3 text-xs font-semibold text-foreground focus:outline-none focus:ring-1 focus:ring-ring cursor-pointer"
               >
                 <option value="">-- Wybierz osobę sporządzającą --</option>
                 {staffOptions.map((name) => (
@@ -213,12 +213,12 @@ export function ReportHeaderCard({
         </div>
 
         {exportError && (
-          <Alert variant="destructive" className="mt-2.5 rounded-[3px] py-1.5 text-xs">
+          <Alert variant="destructive" className="mt-2.5 rounded-md py-1.5 text-xs">
             <AlertDescription>{exportError}</AlertDescription>
           </Alert>
         )}
         {exportSuccess && (
-          <Alert className="mt-2.5 rounded-[3px] border-emerald-500/30 bg-emerald-500/10 py-1.5 text-xs text-emerald-800 dark:text-emerald-300">
+          <Alert className="mt-2.5 rounded-md border-emerald-500/30 bg-emerald-500/10 py-1.5 text-xs text-emerald-800 dark:text-emerald-300">
             <Check className="size-3.5 text-emerald-600 dark:text-emerald-400 mr-1 inline" />
             <AlertDescription className="text-emerald-800 dark:text-emerald-300 font-medium inline">
               {exportSuccess}

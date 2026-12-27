@@ -45,7 +45,7 @@ export function AutocompleteDropdown({
   return (
     <div
       className={cn(
-        "absolute z-50 mt-1 w-full min-w-[240px] rounded-[3px] border border-border bg-popover text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 duration-100",
+        "absolute z-50 mt-1 w-full min-w-[240px] rounded-md border border-border bg-popover text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 duration-100",
         dropdownClassName
       )}
     >
@@ -58,7 +58,7 @@ export function AutocompleteDropdown({
         {groupedOptions.map((group, gIdx) => (
               <div key={group.name || `group-${gIdx}`} role={group.name ? "group" : undefined} aria-label={group.name} className="space-y-0.5">
                 {group.name && (
-                  <div className="px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/70 bg-muted/30 rounded">
+                  <div className="px-2.5 py-1 text-[11px] font-semibold text-muted-foreground bg-muted/30 rounded">
                     {group.name}
                   </div>
                 )}

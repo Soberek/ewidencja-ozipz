@@ -93,7 +93,7 @@ export function CoordinatorQuickAddPanel({
       role="group"
       aria-label="Nowy kontakt – szkolny koordynator"
       onKeyDown={handleKeyDown}
-      className="space-y-2.5 rounded-[3px] border border-primary/40 bg-primary/5 p-3"
+      className="space-y-2.5 rounded-md border border-primary/40 bg-primary/5 p-3"
     >
       <div className="flex items-center justify-between gap-2">
         <p className="flex items-center gap-1.5 text-xs font-bold text-foreground">
@@ -104,7 +104,7 @@ export function CoordinatorQuickAddPanel({
           type="button"
           onClick={onCancel}
           aria-label="Zamknij dodawanie kontaktu"
-          className="rounded-[2px] p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+          className="rounded-sm p-0.5 text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
         >
           <X className="size-3.5" />
         </button>
@@ -177,7 +177,7 @@ export function CoordinatorQuickAddPanel({
       </p>
 
       {duplicates.length > 0 && (
-        <div role="status" className="rounded-[3px] border border-amber-500/30 bg-amber-500/5 p-2 text-[11px] text-amber-800 dark:text-amber-300">
+        <div role="status" className="rounded-md border border-amber-500/30 bg-amber-500/5 p-2 text-[11px] text-amber-800 dark:text-amber-300">
           <p className="flex items-center gap-1.5 font-semibold">
             <AlertTriangle className="size-3.5 shrink-0" />
             Ta osoba może już być w spisie:

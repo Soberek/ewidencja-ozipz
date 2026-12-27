@@ -137,7 +137,7 @@ export function ContactProgramsBadge({ programs }: { programs?: string[] }) {
     <Tooltip>
       <TooltipTrigger asChild>
         <span
-          className="inline-flex items-center gap-1 rounded-[3px] bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary"
+          className="inline-flex items-center gap-1 rounded-md bg-primary/10 px-1.5 py-0.5 text-[10px] font-semibold text-primary"
           onClick={(e) => e.stopPropagation()}
         >
           <ClipboardList className="size-2.5" />

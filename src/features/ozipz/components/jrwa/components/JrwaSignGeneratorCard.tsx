@@ -49,7 +49,7 @@ export function JrwaSignGeneratorCard({
   };
 
   return (
-    <div className="p-3 bg-muted/40 rounded-[3px] border border-border space-y-3">
+    <div className="p-3 bg-muted/40 rounded-md border border-border space-y-3">
       {/* Szybkie wybory symbolu JRWA */}
       <div>
         <label className="text-[11px] font-semibold text-muted-foreground block mb-1">
@@ -62,7 +62,7 @@ export function JrwaSignGeneratorCard({
               type="button"
               onClick={() => onSelectQuickSymbol(c.code)}
               disabled={isReadOnly}
-              className={`rounded-[3px] px-2 py-1 text-xs transition-colors cursor-pointer flex items-center gap-1 ${
+              className={`rounded-md px-2 py-1 text-xs transition-colors cursor-pointer flex items-center gap-1 ${
         jrwaSymbol === c.code
          ? "bg-blue-600 text-white font-bold shadow-xs"
          : "bg-background text-foreground hover:bg-muted border border-border"
@@ -132,7 +132,7 @@ export function JrwaSignGeneratorCard({
       </div>
 
       {/* Podgląd wygenerowanego pełnego znaku sprawy */}
-      <div className="flex items-center justify-between p-2 rounded-[2px] bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
+      <div className="flex items-center justify-between p-2 rounded-sm bg-blue-50/80 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-800">
         <div className="flex items-center gap-1.5 min-w-0">
           <Bookmark className="size-4 text-blue-600 dark:text-blue-400 shrink-0" />
           <span className="text-xs text-foreground shrink-0">Pełny znak sprawy:</span>
@@ -144,7 +144,7 @@ export function JrwaSignGeneratorCard({
           type="button"
           onClick={handleCopySign}
           disabled={!fullCaseSign}
-          className="px-2 py-0.5 text-[11px] font-semibold rounded-[2px] bg-background border border-border hover:bg-muted flex items-center gap-1 cursor-pointer transition-colors shrink-0"
+          className="px-2 py-0.5 text-[11px] font-semibold rounded-sm bg-background border border-border hover:bg-muted flex items-center gap-1 cursor-pointer transition-colors shrink-0"
           title="Kopiuj pełny znak sprawy do schowka"
         >
           {copied ? (

@@ -43,7 +43,7 @@ function SummaryTable({ title, firstHeader, rows }: { title: string; firstHeader
   if (!rows.length) return null;
   return (
     <div className="space-y-1.5">
-      <p className="text-[11px] font-bold uppercase tracking-wider text-foreground">{title}</p>
+      <p className="text-[11px] font-semibold text-foreground">{title}</p>
       <ReportGridTable
         minWidth={260}
         headers={[firstHeader, "Dz.", "Odb."]}
@@ -118,11 +118,11 @@ export function ReportActionBreakdownTab({
 
   return (
     <div className="space-y-3">
-      <Card className="rounded-[3px] border border-border bg-card shadow-none">
+      <Card className="rounded-md border border-border bg-card shadow-none">
         <CardContent className="space-y-3 p-3.5">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between">
             <div className="flex min-w-0 flex-1 items-end gap-2.5">
-              <div className="flex size-9 shrink-0 items-center justify-center rounded-[3px] border border-primary/25 bg-primary/10 text-primary">
+              <div className="flex size-9 shrink-0 items-center justify-center rounded-md border border-primary/25 bg-primary/10 text-primary">
                 <ListChecks className="size-5" />
               </div>
               <Select
@@ -197,14 +197,14 @@ export function ReportActionBreakdownTab({
 
           <CampaignFormCard breakdown={breakdown} heading={`Sprawozdanie z kampanii: ${label} (${period})`} />
 
-          <Card className="rounded-[3px] border border-border bg-card shadow-none">
+          <Card className="rounded-md border border-border bg-card shadow-none">
             <CardContent className="grid grid-cols-1 gap-3 p-3.5 sm:grid-cols-2 xl:grid-cols-3">
               <SummaryTable title="Miesiące" firstHeader="Miesiąc" rows={breakdown.byMonth} />
               <SummaryTable title="Formy działań" firstHeader="Forma" rows={breakdown.byForm} />
               <SummaryTable title="Gminy" firstHeader="Gmina" rows={breakdown.byMunicipality} />
               {breakdown.materials.length > 0 && (
                 <div className="space-y-1.5">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-foreground">Materiały</p>
+                  <p className="text-[11px] font-semibold text-foreground">Materiały</p>
                   <ReportGridTable
                     minWidth={260}
                     headers={["Tytuł", "Szt."]}
@@ -219,7 +219,7 @@ export function ReportActionBreakdownTab({
                 <SummaryTable title="Prowadzący" firstHeader="Osoba" rows={breakdown.byEducator} />
               )}
               <div className="space-y-1.5 sm:col-span-2 xl:col-span-3">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-foreground">Placówki</p>
+                <p className="text-[11px] font-semibold text-foreground">Placówki</p>
                 <ReportGridTable
                   minWidth={480}
                   headers={["Placówka", "Gmina", "Dz.", "Odb."]}
@@ -234,16 +234,16 @@ export function ReportActionBreakdownTab({
             </CardContent>
           </Card>
 
-          <Card className="rounded-[3px] border border-border bg-card shadow-none">
+          <Card className="rounded-md border border-border bg-card shadow-none">
             <CardContent className="space-y-2 p-3.5">
               <div className="flex items-center justify-between">
-                <h3 className="text-xs font-bold uppercase tracking-wider text-foreground">Wykaz działań</h3>
+                <h3 className="text-sm font-semibold text-foreground">Wykaz działań</h3>
                 <Badge variant="muted" className="font-mono text-[10px] tabular-nums">{plural(breakdown.entries.length, ENTRY_FORMS)}</Badge>
               </div>
-              <div className="overflow-x-auto overscroll-x-contain scrollbar-thin rounded-[3px] border border-border">
+              <div className="overflow-x-auto overscroll-x-contain scrollbar-thin rounded-md border border-border">
                 <table className="w-full min-w-[860px] border-collapse text-left text-xs">
                   <thead className="border-b border-border bg-muted/40">
-                    <tr className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
+                    <tr className="text-[11px] font-semibold text-muted-foreground">
                       <th scope="col" className="px-3 py-2 whitespace-nowrap">Data</th>
                       <th scope="col" className="px-3 py-2">Działanie</th>
                       <th scope="col" className="px-3 py-2">Miejsce</th>
@@ -264,7 +264,7 @@ export function ReportActionBreakdownTab({
                         <Fragment key={entry.id}>
                           {monthHeader && (
                             <tr className="bg-muted/25">
-                              <td colSpan={7} className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-foreground">
+                              <td colSpan={7} className="px-3 py-1.5 text-[11px] font-semibold text-foreground">
                                 {entry.month ? POLISH_MONTHS[entry.month - 1] : "Bez daty"}
                               </td>
                             </tr>

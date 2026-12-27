@@ -43,7 +43,7 @@ export function ParticipationApplicationFileField({
       {!supported ? (
         <p className="text-[10px] text-muted-foreground">Dołączanie plików jest dostępne w aplikacji desktopowej.</p>
       ) : (
-        <div className="flex flex-wrap items-center gap-2 p-2 border border-border/70 rounded-[3px] bg-muted/20">
+        <div className="flex flex-wrap items-center gap-2 p-2 border border-border/70 rounded-md bg-muted/20">
           {pendingSource ? (
             <>
               <span className="text-xs font-medium truncate max-w-[22rem]" title={pendingSource}>

@@ -10,11 +10,11 @@ interface JrwaClassificationFieldsProps {
 }
 
 const selectClass =
-  "w-full h-8 rounded-[2px] border border-input bg-background px-2.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary font-medium";
+  "w-full h-8 rounded-sm border border-input bg-background px-2.5 text-xs text-foreground focus:outline-none focus:ring-1 focus:ring-primary font-medium";
 
 export function JrwaClassificationFields({ kindField, gisCategoryField, kindError }: JrwaClassificationFieldsProps) {
   return (
-    <div className="space-y-3 p-3 bg-teal-50/60 dark:bg-teal-950/20 border border-teal-200/70 dark:border-teal-800/40 rounded-[3px]">
+    <div className="space-y-3 p-3 bg-teal-50/60 dark:bg-teal-950/20 border border-teal-200/70 dark:border-teal-800/40 rounded-md">
       {/* Rodzaj interwencji JRWA: PROGRAMOWE / NIEPROGRAMOWE (SSOT dla aplikacji) */}
       <div className="space-y-1.5">
         <label className="text-xs font-semibold text-foreground flex items-center justify-between">

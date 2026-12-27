@@ -70,7 +70,7 @@ export function ActionEditorHeader({
 
       {/* BANER BLOKADY MIESIĄCA W TRYBIE TYLKO DO ODCZYTU */}
       {isReadOnly && (
-        <div className="flex items-center gap-2.5 p-3.5 rounded-[3px] border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs font-semibold shadow-none">
+        <div className="flex items-center gap-2.5 p-3.5 rounded-md border border-amber-500/30 bg-amber-500/10 text-amber-900 dark:text-amber-200 text-xs font-semibold shadow-none">
           <Lock className="size-4 text-amber-600 shrink-0" />
           <span>
             {closedReason || `Miesiąc (${getMonthKey(date)}) jest zamknięty i rozliczony. Zadanie znajduje się w trybie tylko do odczytu (edycja i zapis są zablokowane).`}
@@ -80,7 +80,7 @@ export function ActionEditorHeader({
 
       {/* BANER BŁĘDU WALIDACJI */}
       {errorMessage && (
-        <div className="p-3 text-xs text-destructive bg-destructive/10 rounded-[3px] border border-destructive/20 font-bold flex items-center gap-2">
+        <div className="p-3 text-xs text-destructive bg-destructive/10 rounded-md border border-destructive/20 font-bold flex items-center gap-2">
           <AlertCircle className="size-4 shrink-0 text-destructive" />
           <span>Błąd walidacji: {errorMessage}</span>
         </div>

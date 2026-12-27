@@ -159,14 +159,14 @@ function AppContent() {
           </div>
         )}
 
-        <main id="main-content" tabIndex={-1} className="flex-1 overflow-y-auto p-3 md:p-4 bg-muted/20">
+        <main id="main-content" tabIndex={-1} className="flex-1 overflow-y-auto p-3 md:p-4">
           <ErrorBoundary FallbackComponent={ViewErrorFallback} resetKeys={[pathname]}>
           {pathname === "/ustawienia" ? (
             <Suspense fallback={<ViewLoadingFallback />}><SettingsSection /></Suspense>
           ) : lockConflict ? (
             <DatabaseLockedPanel holder={lockConflict} onRetry={() => void loadAll().then(() => getDatabaseInfo().then(setDatabaseInfo).catch(() => undefined))} />
           ) : loadError ? (
-            <div role="alert" className="mx-auto mt-16 flex max-w-2xl items-center justify-between gap-4 rounded-[3px] border border-destructive/40 bg-destructive/10 p-4 text-sm">
+            <div role="alert" className="mx-auto mt-16 flex max-w-2xl items-center justify-between gap-4 rounded-md border border-destructive/40 bg-destructive/10 p-4 text-sm">
               <div className="flex items-start gap-2">
                 <AlertTriangle className="mt-0.5 size-4 shrink-0 text-destructive" />
                 <div>

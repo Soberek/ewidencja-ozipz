@@ -164,7 +164,7 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(
                 .join(" ") || undefined
             }
             className={cn(
-              "w-full rounded-[3px] border bg-background text-foreground transition-colors duration-150",
+              "w-full rounded-md border bg-card text-foreground transition-colors duration-150",
               "focus:outline-none focus:ring-2 focus:ring-ring/20 focus:border-ring",
               "placeholder:text-muted-foreground",
               hasError
@@ -185,7 +185,7 @@ export const Autocomplete = forwardRef<HTMLInputElement, AutocompleteProps>(
                 type="button"
                 aria-label="Wyczyść pole"
                 onClick={handleClear}
-                className="size-7 inline-flex items-center justify-center rounded-[2px] hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="size-7 inline-flex items-center justify-center rounded-sm hover:bg-muted text-muted-foreground hover:text-foreground cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <X className="size-3.5" />
               </button>

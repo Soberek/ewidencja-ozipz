@@ -19,7 +19,7 @@ const plural = (n: number) => (n === 1 ? "publikację" : n % 10 >= 2 && n % 10 <
 /** Dolny pasek akcji – widoczny zawsze, gdy lista jest przewijana. */
 export function ImportActionBar({ selectedCount, author, onAuthorChange, staff, isSaving, onSkipSelected, onImport }: ImportActionBarProps) {
   return (
-    <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-2 rounded-[3px] border border-border bg-card/95 px-3 py-2 shadow-[0_-4px_12px_-6px_rgba(0,0,0,0.15)] backdrop-blur">
+    <div className="sticky bottom-0 z-10 flex flex-wrap items-center gap-2 rounded-md border border-border bg-card/95 px-3 py-2 shadow-[0_-4px_12px_-6px_rgba(0,0,0,0.15)] backdrop-blur">
       <span className="text-xs text-muted-foreground">
         Zaznaczono: <strong className="font-mono text-sm text-foreground tabular-nums">{selectedCount}</strong>
       </span>

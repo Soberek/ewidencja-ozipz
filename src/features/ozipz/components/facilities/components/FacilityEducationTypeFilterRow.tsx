@@ -57,7 +57,7 @@ export function FacilityEducationTypeFilterRow({
             type="button"
             onClick={() => setIsExpanded((prev) => !prev)}
             aria-expanded={showDetails}
-            className="inline-flex h-6 items-center gap-1 rounded-[3px] px-1.5 text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
+            className="inline-flex h-6 items-center gap-1 rounded-md px-1.5 text-[11px] font-medium text-muted-foreground hover:bg-muted hover:text-foreground cursor-pointer"
           >
             {showDetails ? <ChevronUp className="size-3" /> : <ChevronDown className="size-3" />}
             Szczegółowe typy ({visibleTypes.length})

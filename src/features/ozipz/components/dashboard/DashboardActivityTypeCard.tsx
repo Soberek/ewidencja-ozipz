@@ -20,7 +20,7 @@ export function DashboardActivityTypeCard({ typeStats }: DashboardActivityTypeCa
 
   return (
     <Card className="space-y-2.5 p-3.5">
-      <h3 className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-foreground">
+      <h3 className="flex items-center gap-1.5 text-sm font-semibold text-foreground">
         <BarChart3 className="size-3.5 shrink-0 text-primary" />
         Formy działań {new Date().getFullYear()}
       </h3>

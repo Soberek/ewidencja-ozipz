@@ -127,18 +127,22 @@ export default {
       },
       borderRadius: {
         none: "0px",
-        xs: "2px",
-        sm: "2px",
-        DEFAULT: "3px",
-        md: "3px",
-        lg: "4px",
-        xl: "4px",
-        "2xl": "4px",
-        "3xl": "4px",
+        // Jedno źródło zaokrągleń: --radius w index.css. sm – elementy wewnątrz pól, md – pola i przyciski, lg – karty i okna.
+        xs: "calc(var(--radius) - 3px)",
+        sm: "calc(var(--radius) - 2px)",
+        DEFAULT: "var(--radius)",
+        md: "var(--radius)",
+        lg: "calc(var(--radius) + 2px)",
+        xl: "calc(var(--radius) + 2px)",
+        "2xl": "calc(var(--radius) + 4px)",
+        "3xl": "calc(var(--radius) + 4px)",
         full: "9999px",
       },
       boxShadow: {
         xs: "0 1px 2px 0 rgb(0 0 0 / 0.05)",
+      },
+      fontFamily: {
+        sans: ['"Segoe UI Variable Text"', '"Segoe UI"', "system-ui", "-apple-system", "sans-serif"],
       },
       backdropBlur: {
         xs: "2px",

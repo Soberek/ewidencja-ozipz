@@ -149,7 +149,7 @@ export function WorkDayRequestTool() {
               <CalendarDays className="size-3.5" />
               Zaplanowane w dni wolne (harmonogram)
             </p>
-            <ul className="max-h-36 divide-y divide-border overflow-y-auto rounded-[3px] border border-border text-[11px]">
+            <ul className="max-h-36 divide-y divide-border overflow-y-auto rounded-md border border-border text-[11px]">
               {plannedDaysOff.map(({ event, day }) => (
                 <li key={event.id} className="flex items-baseline gap-2 px-2 py-1">
                   <span className="shrink-0 font-mono tabular-nums">{formatDatePl(event.eventDate)}</span>
@@ -335,7 +335,7 @@ export function WorkDayRequestTool() {
           <FieldIssues issues={issuesFor("employees")} />
         </div>
 
-        <details className="rounded-[3px] border border-border px-3 py-2 text-xs">
+        <details className="rounded-md border border-border px-3 py-2 text-xs">
           <summary className="cursor-pointer font-bold">Nagłówek i adresat</summary>
           <div className="mt-2 space-y-2">
             <Input aria-label="Komórka nadawcy" value={request.senderUnit} onChange={(e) => update("senderUnit", e.target.value)} />
@@ -347,7 +347,7 @@ export function WorkDayRequestTool() {
 
         <div
           className={cn(
-            "flex items-start gap-2 rounded-[3px] border p-2.5 text-xs",
+            "flex items-start gap-2 rounded-md border p-2.5 text-xs",
             errors.length > 0
               ? "border-destructive/40 bg-destructive/5 text-destructive"
               : warnings.length > 0

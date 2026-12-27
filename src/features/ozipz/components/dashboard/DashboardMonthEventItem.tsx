@@ -29,7 +29,7 @@ export function DashboardMonthEventItem({ event, jrwaInfo, onRegisterAction, onS
   const isRange = Boolean(event.endDate) && event.endDate!.slice(0, 10) !== event.eventDate.slice(0, 10);
 
   return (
-    <div className="flex flex-col justify-between gap-2 rounded-[3px] border border-border bg-card p-2.5 text-xs transition-colors hover:bg-muted/30 sm:flex-row sm:items-center">
+    <div className="flex flex-col justify-between gap-2 rounded-md border border-border bg-card p-2.5 text-xs transition-colors hover:bg-muted/30 sm:flex-row sm:items-center">
       <div className="min-w-0 space-y-1">
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
           <span className="min-w-0 break-words font-bold text-foreground">{event.title}</span>
@@ -50,11 +50,11 @@ export function DashboardMonthEventItem({ event, jrwaInfo, onRegisterAction, onS
       </div>
 
       {event.effectiveStatus === "wykonane" ? (
-        <Button size="sm" variant="ghost" onClick={onShowActions} className="h-7 shrink-0 gap-1 self-start rounded-[2px] px-2 text-[11px] sm:self-center">
+        <Button size="sm" variant="ghost" onClick={onShowActions} className="h-7 shrink-0 gap-1 self-start rounded-sm px-2 text-[11px] sm:self-center">
           Zobacz w działaniach <ArrowRight className="size-3" />
         </Button>
       ) : event.effectiveStatus !== "odwolane" ? (
-        <Button size="sm" variant="outline" onClick={() => onRegisterAction(event)} className="h-7 shrink-0 gap-1 self-start rounded-[2px] px-2 text-[11px] sm:self-center">
+        <Button size="sm" variant="outline" onClick={() => onRegisterAction(event)} className="h-7 shrink-0 gap-1 self-start rounded-sm px-2 text-[11px] sm:self-center">
           <Plus className="size-3" /> Zarejestruj wykonanie
         </Button>
       ) : null}

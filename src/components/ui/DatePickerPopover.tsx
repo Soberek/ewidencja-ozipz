@@ -45,7 +45,7 @@ export function DatePickerPopover({
       role="dialog"
       aria-label="Wybierz datę"
       className={cn(
-        "absolute z-50 mt-1 min-w-[280px] max-w-[calc(100vw-2rem)] p-2.5 rounded-[3px] border border-border bg-popover text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 duration-100 [&_button]:focus-visible:outline-none [&_button]:focus-visible:ring-2 [&_button]:focus-visible:ring-ring",
+        "absolute z-50 mt-1 min-w-[280px] max-w-[calc(100vw-2rem)] p-2.5 rounded-md border border-border bg-popover text-popover-foreground shadow-lg animate-in fade-in-0 zoom-in-95 duration-100 [&_button]:focus-visible:outline-none [&_button]:focus-visible:ring-2 [&_button]:focus-visible:ring-ring",
         align === "right" ? "right-0" : "left-0"
       )}
     >

@@ -15,7 +15,7 @@ export function SourceHeader({ icon: Icon, title, href, description, actions, ch
   return (
     <Card className="space-y-3 border-border/80 p-3 shadow-none">
       <div className="flex flex-wrap items-start gap-3">
-        <div className="flex size-9 shrink-0 items-center justify-center rounded-[3px] bg-primary/10 text-primary">
+        <div className="flex size-9 shrink-0 items-center justify-center rounded-md bg-primary/10 text-primary">
           <Icon className="size-4.5" />
         </div>
         <div className="min-w-0 flex-1">
